@@ -190,6 +190,8 @@ button{font:inherit}
       <a class="nav-item" href="#unit3"><span class="nav-item-num">11</span>3. Ünite: Uygulama Katmanı</a>
       <div class="nav-section-label">Ağ Güvenliği</div>
       <a class="nav-item" href="#guvenlik"><span class="nav-item-num">12</span>Ağ Güvenliği</a>
+      <div class="nav-section-label">IPv4 Adresleme ve Alt Ağlar</div>
+      <a class="nav-item" href="#unit6"><span class="nav-item-num">13</span>Bölüm 6: IPv4 Adresleme</a>
     </nav>
   </aside>
 
@@ -708,6 +710,237 @@ button{font:inherit}
       <h3>SMB (Server Message Block) ve Telnet</h3>
       <p><strong>SMB (Server Message Block):</strong> Bir client-server uygulamasıdır. Yazıcı, dosya ve klasör gibi kaynakların paylaşımını tanımlar. Windows'ta SMB kullanılır. Linux ve UNIX ise Samba kullanır.</p>
       <p><strong>Telnet:</strong> Başka yerdeki sunucu veya ağ cihazının komut ekranına, sanki karşısında oturuyormuşuz gibi bağlanırız.</p>
+    </section>
+
+    <section class="unit" id="unit6">
+      <h2><strong>Bölüm 6: IPv4 Adresleme</strong></h2>
+      <p>Bilgisayar ağlarında bir cihazın başka bir cihazla iletişime geçebilmesi için bir konum bilgisine ihtiyacı vardır. İşte bu adrese <strong>IP (Internet Protocol) adresi</strong> denir.</p>
+
+      <h3><strong>6.1. IPv4 Adresinin Anatomisi</strong></h3>
+      <p>Bir IPv4 adresi, aslında 32 bitlik (yani 32 tane 1 ve 0'dan oluşan) bir sayıdır. Ancak biz bu kadar çok rakamı okuyamadığımız için bunu 8'er bitlik 4 gruba (oktet) ayırıp aralarına nokta koyarak yazarız.</p>
+      <p><strong>Örnek:</strong> 192.168.10.1</p>
+      <p><strong>Ayrım:</strong> Adresin bir kısmı <strong>“Network (Ağ)” adresi</strong>, diğer kısmı ise <strong>“Host (Cihaz)” adresi</strong>dir.</p>
+      <div class="card">
+        <h4><strong>Örnek</strong></h4>
+        <p><strong>192.168.1.25</strong> IP adresi için:</p>
+        <ul>
+          <li><strong>Network:</strong> 192.168.1 (ilk 24 bit Network oluyor yani)</li>
+          <li><strong>Host (Cihaz):</strong> 25 (kalan son 8 bit Host oluyor)</li>
+        </ul>
+        <p><strong>NOT:</strong> Host kısmında 0, 1, 2 … 255'e kadar gider ve toplamda 256 farklı host adresi yazılabilir. <strong>Ama;</strong>
+          <br>
+          <strong>0</strong> ağ (Network) adresi, <strong>255</strong> ise Broadcast adresi olduğundan <strong>kullanılabilir host adresi sayısı 254</strong> olacaktır.</p>
+      </div>
+
+      <h4><strong>6.1.1. İkilik – Onluk Taban Dönüşümleri</strong></h4>
+      <h4><strong>İkilik Tabandan Onluk Tabana Çevirme</strong></h4>
+      <p><strong>Örnek (11110101)<sub>2</sub>:</strong></p>
+      <div class="highlight-box">
+        <p>Soldan sağa basamaklarla çarparsak:</p>
+        <p>(1 × 2<sup>7</sup>) + (1 × 2<sup>6</sup>) + (1 × 2<sup>5</sup>) + (1 × 2<sup>4</sup>) + (0 × 2<sup>3</sup>) + (1 × 2<sup>2</sup>) + (0 × 2<sup>1</sup>) + (1 × 2<sup>0</sup>)</p>
+        <p>= 128 + 64 + 32 + 16 + 0 + 4 + 0 + 1 = <strong>245</strong></p>
+      </div>
+      <h4><strong>Onluk Tabandan İkilik Tabana Çevirme</strong></h4>
+      <p>Elimizdeki sayıyı bölüm 0 olana kadar sürekli 2'ye böleriz ve her bölmedeki kalanı kenara yazarız. Sonra kalanları sondan başa (aşağıdan yukarı) doğru yan yana dizeriz.</p>
+      <p><strong>Örnek (172)<sub>10</sub>:</strong></p>
+      <div class="wrap"><table>
+        <tr><th>İşlem</th><th>Kalan</th></tr>
+        <tr><td>172 ÷ 2 = 86</td><td>0</td></tr>
+        <tr><td>86 ÷ 2 = 43</td><td>0</td></tr>
+        <tr><td>43 ÷ 2 = 21</td><td>1</td></tr>
+        <tr><td>21 ÷ 2 = 10</td><td>1</td></tr>
+        <tr><td>10 ÷ 2 = 5</td><td>0</td></tr>
+        <tr><td>5 ÷ 2 = 2</td><td>1</td></tr>
+        <tr><td>2 ÷ 2 = 1</td><td>0</td></tr>
+        <tr><td>1 ÷ 2 = 0</td><td>1</td></tr>
+      </table></div>
+      <p>Kalanları aşağıdan yukarı okursak: <strong>(10101100)<sub>2</sub></strong> elde edilir.</p>
+
+      <h4><strong>6.1.2. IPv4 Adres Türleri</strong></h4>
+      <ul>
+        <li><strong>Network Adresi:</strong> Ağın kimliğidir. Host kısmı <strong>“0”</strong> olur, yani <strong>00000000</strong> olacaktır.</li>
+        <li><strong>Broadcast (Yayın) Adresi:</strong> Ağdaki bir cihazdan, o ağdaki <strong>bütün</strong> cihazlara aynı anda mesaj yollamak için kullanılır. Host kısmı <strong>“1”</strong> olur, yani <strong>11111111</strong> olacaktır.</li>
+        <li><strong>Host Adresi:</strong> Ağdaki bilgisayar, yazıcı, telefon gibi cihazlara verilen adreslerdir.</li>
+        <li><strong>Prefix (Ön Ek) Uzunluğu:</strong> Adresin sonuna <strong>/</strong> işaretiyle yazılan sayıdır (ör. /24). Adresin ne kadarının ağa, ne kadarının cihaza ait olduğunu gösteren kısaltmadır.</li>
+      </ul>
+      <p>172.16.4.0/24 adresinde ilk 24 bit ağı, kalan 8 bit cihazı gösterir. Bu ayrımı <strong>subnet mask (alt ağ maskesi)</strong> denilen yapılar gerçekleştirir.</p>
+
+      <h4><strong>6.1.3. Network, Host ve Broadcast Adreslerini Hesaplama</strong></h4>
+      <p><strong>172.16.20.0/25</strong> örneği:</p>
+      <ul>
+        <li>/25 olduğu için <strong>ilk 25 bit Network</strong>, geriye kalan <strong>7 bit Host</strong> adresidir.</li>
+        <li>172.16.20.0 sayısını ikilik yazarsak: 10101100.00010000.00010100.00000000 (son oktetin en soldaki ilk biti de artık Network kısmına dahildir; sadece en sağdaki <strong>7 bit</strong> Host kısmıdır).</li>
+      </ul>
+
+      <ol>
+        <li><strong>Network Adresi:</strong> Host kısmında 0 yazıyor demek ki Network adresi imiş. Bu durumda 7 bitin tamamı 0 yapılır (0000000 = 0). Sonuç: <strong>172.16.20.0</strong></li>
+        <li><strong>İlk Host Adresi (First/Lowest Host):</strong> Network adresindeki en sağdaki (en düşük değerlikli) bit 1 yapılır (veya Network adresine 1 eklenir). Son 7 bit 0000001 = 1 olur. Sonuç: <strong>172.16.20.1</strong>. Bu artık cihaz adresi oldu.</li>
+        <li><strong>Broadcast Adresi:</strong> Host kısmındaki 7 bitin tamamı 1 yapılır (1111111 = 64 + 32 + 16 + 8 + 4 + 2 + 1 = 127). Sonuç: <strong>172.16.20.127</strong></li>
+        <li><strong>Son Host Adresi (Last/Highest Host):</strong> Broadcast adresinden 1 çıkarılır (veya host bitlerinin sonuncusu 0 bırakılıp diğerleri 1 yapılır: 1111110 = 64 + 32 + 16 + 8 + 4 + 2 + 0 = 126). Sonuç: <strong>172.16.20.126</strong></li>
+      </ol>
+
+      <h3><strong>6.2. Unicast, Broadcast, Multicast</strong></h3>
+      <p>Ağ üzerinde veri gönderiminin 3 farklı şekli vardır:</p>
+      <ol>
+        <li><strong>Unicast (Tekli Gönderim):</strong> <strong>Tek bir</strong> cihazdan, adresi belli olan başka <strong>tek bir cihaza</strong> paket gönderilmesidir (bire bir iletişim). Örneğin istemci-sunucu (client-server) veya eşler arası (P2P) haberleşme unicasttir.</li>
+        <li><strong>Broadcast (Genel Yayın):</strong> Bir cihazdan ağdaki <strong>tüm cihazlara</strong> paket gönderilmesidir.
+          <ul>
+            <li><strong>Nerelerde Kullanılır?</strong> Üst katman protokolleri alt katmanları kullanırken, adres isteklerinde ve yönlendirme (routing) protokolleri rota bilgisi paylaşırken.</li>
+            <li><strong>İki Türü Vardır:</strong>
+              <ul>
+                <li><strong>Directed Broadcast:</strong> Belirli bir ağdaki tüm hostlara yapılan yayındır (yerel ağ dışındaki bir ağın tüm cihazlarına gönderilir).</li>
+                <li><strong>Limited Broadcast:</strong> Sadece kendi yerel ağımızdaki cihazlara yapılan yayındır.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Multicast (Çoklu/Grup Gönderimi):</strong> Bir cihazdan ağdaki <strong>seçilmiş belirli bir grup cihaza</strong> paket gönderilmesidir.</li>
+      </ol>
+
+      <h3><strong>6.3.1. Public ve Private Adresler</strong></h3>
+      <ul>
+        <li><strong>Public (Genel) Adresler:</strong> Doğrudan internet ortamına çıkabilen, dünyada benzersiz olan IP adresleridir.</li>
+        <li><strong>Private (Özel) Adresler:</strong> Sadece iç ağlarda kullanılan, internete doğrudan çıkamayan (router'lar tarafından internette engellenen) IP adresleridir. İç ağda çok sayıda cihaz varsa bu adresler kullanılır. Bu cihazlar internete çıkmak istediğinde NAT yöntemiyle public adreslere dönüştürülürler.</li>
+      </ul>
+      <p><strong>Not:</strong> Private IP'deki ağ = Yerel ağ (LAN).</p>
+      <p><strong>Bu internetin kendisi değildir.</strong> Cihazların kendi aralarında oluşturduğu küçük ağdır. Asıl internete açılma Public IP adresleriyle olur.</p>
+      <p><strong>NAT (Network Address Translation – Ağ Adresi Çevirisi):</strong> Telefonun IP'sinin Google tarafından görülmesini engelleyip internette genel IP'mizin görünmesini sağlar. Bu işlemleri <strong>Firewall</strong> ve <strong>Router</strong> yapar.</p>
+
+      <h3><strong>6.3.2. Özel IP Adresleri</strong></h3>
+      <ul>
+        <li><strong>Network ve Broadcast Adresleri:</strong> Bir ağ içindeki <strong>en küçük adres (Network)</strong> ile <strong>en büyük adres (Broadcast)</strong> özeldir, cihazlara verilmez.</li>
+        <li><strong>Default Route (Varsayılan Rota):</strong> 0.0.0.0 adresi.</li>
+        <li><strong>Loopback (Geri Döngü) Adresi:</strong> 127.0.0.1 her cihazın kendi içini test etmek için kullandığı yerel adrestir. 127.0.0.0 adresi de cihazlara verilmez.</li>
+        <li><strong>Link-Local Adresler:</strong> 169.254.0.0–169.254.255.255 aralığıdır. Bir cihaza elle veya otomatik (DHCP) IP yapılandırması yapılmamışsa cihaz kendisine bu aralıktan otomatik bir adres atar (<strong>APIPA ile</strong>).</li>
+        <li><strong>Test-Net Adresleri:</strong> 192.0.2.0–192.0.2.255 (192.0.2.0/24) aralığıdır. Dokümantasyonlarda ve örnek anlatımlarda kullanılmak için ayrılmıştır.</li>
+      </ul>
+
+      <h3><strong>6.5. Network'te Adres Planlaması</strong></h3>
+      <p>Aynı IP adresi asla birden fazla cihaza verilmemelidir (çakışma olur).</p>
+      <p>IP adresleri verilirken cihazlar şu 4 grupta toplanarak planlama yapılmalıdır:</p>
+      <ol>
+        <li>Son kullanıcı cihazları (PC, laptop vb.)</li>
+        <li>Sunucular (Server) ve çevre birimler (yazıcılar vb.)</li>
+        <li>İnternetten erişilebilen hostlar</li>
+        <li>Ara bağlantı cihazları (router, switch, firewall vb.)</li>
+      </ol>
+
+      <h4><strong>6.5.1. Network Address Translation (NAT)</strong></h4>
+      <p><strong>NAT</strong>, iç ağda kullanılan <strong>private</strong> IP adreslerini internete çıkabilen <strong>public</strong> IP adreslerine çeviren mekanizmadır.</p>
+
+      <h4><strong>6.5.2. Uç Cihazların Statik ve Dinamik Adreslemesi</strong></h4>
+      <ul>
+        <li><strong>Dinamik (Otomatik) Adresleme:</strong> Ağa bir <strong>DHCP (Dynamic Host Configuration Protocol) sunucusu</strong> kurulur ve üzerinde bir IP adres havuzu tanımlanır; cihazlar IP'lerini buradan otomatik alır.</li>
+        <li><strong>Statik (Sabit) Adresleme ve Diğer Cihazlar:</strong>
+          <ul>
+            <li><strong>Server ve Çevre Birimleri (Yazıcı vb.):</strong> Ağ içinden ve bazen internetten çok kişi tarafından erişildiği (yoğun trafik aldığı) için bunlara <strong>statik</strong> ve <strong>akılda kalması kolay</strong> numaralar verilmelidir.</li>
+            <li><strong>Ara Bağlantı Cihazları:</strong> Tüm ağ trafiği bunların üzerinden aktığı için bunların IP'sini bilmek gerekir.</li>
+          </ul>
+        </li>
+      </ul>
+      <p><strong>Router ve Firewall:</strong> Ağın giriş-çıkış noktası oldukları için <strong>statik IP</strong> ile yapılandırılırlar. Birden fazla ağa bağlı oldukları için her <strong>arayüzüne (interface/port)</strong> bağlı olduğu ağdan farklı bir IP adresi verilir. Ağdaki cihazlar internete çıkmak için bu IP'yi <strong>default gateway (varsayılan ağ geçidi)</strong> olarak kullanır.</p>
+
+      <h3><strong>6.6. Subnet Mask ile Host ve Network Belirleme</strong></h3>
+      <p>Bir IP adresinin neresinin ağ, neresinin cihaz olduğunu bilgisayar <strong>Subnet Mask (Alt Ağ Maskesi)</strong> sayesinde anlar.</p>
+      <p><strong>Örnek (172.16.4.35/27):</strong></p>
+      <ul>
+        <li><strong>IP (ikilik):</strong> 10101100.00010000.00000100.00100011 (son 5 bit host kısmıdır)</li>
+        <li><strong>Mask (/27):</strong> 11111111.11111111.11111111.11100000 (ilk 27 bit 1, son 5 bit 0)</li>
+        <li><strong>Network Adresi:</strong> Son 5 host bitini 0 yap (00100000 = 32) → <strong>172.16.4.32</strong></li>
+        <li><strong>Broadcast Adresi:</strong> Son 5 host bitini 1 yap (00111111 = 63) → <strong>172.16.4.63</strong></li>
+        <li><strong>En Küçük Host Adresi:</strong> Host bitlerinin en sağdakini 1 yap (00100001 = 33) → <strong>172.16.4.33</strong></li>
+        <li><strong>En Büyük Host Adresi:</strong> Broadcast adresinden 1 çıkar → <strong>172.16.4.62</strong></li>
+      </ul>
+
+      <h4>AND (VE) İşlemi</h4>
+      <p>Bilgisayar, bir cihazın hangi Network adresine ait olduğunu bulmak için IP adresi ile subnet maskesini alt alta koyup bit-bit AND (VE) işlemine sokar. (AND kuralı: Sadece 1 ile 1'in sonucu 1'dir; diğer tüm durumlarda 0 çıkar.)</p>
+      <div class="card">
+        <h4><strong>Kitaptaki Örnek (172.16.132.70/20)</strong></h4>
+        <ul>
+          <li>IP Adresi: 10101100.00010000.10000100.01000110</li>
+          <li>Mask (/20): 11111111.11111111.11110000.00000000</li>
+          <li>AND Sonucu: 10101100.00010000.10000000.00000000</li>
+        </ul>
+        <p>Onluk karşılığı <strong>172.16.128.0</strong> bulunur.</p>
+      </div>
+
+      <h4><strong>6.6.1. Temel Subnetting (Alt Ağ)</strong></h4>
+      <p>Büyük bir ağı daha küçük, yönetilebilir parçalara (<strong>subnet / alt ağ</strong>) bölmeye <strong>subnetting</strong> denir. Bunun için subnet maskesindeki 0 olan bitlerden (yani host kısmından) soldan başlayarak <strong>ödünç bit</strong> alınır.</p>
+      <p><strong>Temel Subnetting Kuralı:</strong> Oluşan her alt ağ <strong>eşit büyüklükte</strong> olur ve hepsinin subnet maskesi aynıdır.</p>
+      <div class="info-box">
+        <p><strong>Formüller:</strong></p>
+        <ul>
+          <li><strong>Oluşacak Subnet Sayısı:</strong> 2<sup>b</sup> (burada b, ödünç alınan bit sayısıdır).</li>
+          <li><strong>Her Subnet'teki Kullanılabilir Host Sayısı:</strong> 2<sup>n</sup> − 2 (burada n, maskede geriye kalan 0 bitlerinin sayısıdır; 2 çıkarılmasının sebebi ilk adresin Network, son adresin Broadcast adresi olmasıdır).</li>
+        </ul>
+      </div>
+      <p><strong>Örnek (192.168.1.0 ağını 3 subnete bölme):</strong></p>
+      <ul>
+        <li><strong>Varsayılan maske:</strong> 255.255.255.0 (son oktette 8 tane 0 var).</li>
+        <li>Bize 3 alt ağ lazım. 1 bit ödünç alsak 2<sup>1</sup> = 2 ağ olur (yetmez). Bu yüzden 2 bit ödünç alırız → 2<sup>2</sup> = 4 subnet oluşur.</li>
+        <li><strong>Yeni Subnet Maskesi:</strong> Son oktetin ilk 2 biti 1 yapılır → 11000000 = 128 + 64 = 192. Yani yeni maske <strong>255.255.255.192 (/26)</strong>.</li>
+        <li>Toplam 256 adresi 4 eşit parçaya bölersek (256 ÷ 4 = 64), her alt ağda 64 adres bulunur (0'dan 63'e, 64'ten 127'ye gibi).</li>
+      </ul>
+      <div class="highlight-box">
+        <p>2<sup>2</sup> kullanılmasının nedeni, 2 bitle yazılabilecek 4 farklı kombinasyon olmasıdır: 00, 01, 10, 11. Bunlar 4 ayrı blok/alt ağ olur. 256'yı 4'e bölmemizin nedeni 4 subnet oluşmasıdır.</p>
+      </div>
+      <div class="wrap"><table>
+        <tr><th>Alt ağ</th><th>Network</th><th>Broadcast</th></tr>
+        <tr><td>1. Subnet</td><td>192.168.1.0</td><td>192.168.1.63</td></tr>
+        <tr><td>2. Subnet</td><td>192.168.1.64</td><td>192.168.1.127</td></tr>
+        <tr><td>3. Subnet</td><td>192.168.1.128</td><td>192.168.1.191</td></tr>
+        <tr><td>4. Subnet</td><td>192.168.1.192</td><td>192.168.1.255</td></tr>
+      </table></div>
+
+      <h4><strong>6.6.2. Ağı Farklı Subnet Maskeleri ile Subnetlere Bölme</strong></h4>
+      <p><strong>VLSM</strong></p>
+      <p>Normal subnettingde 256 IP adresi eşit parçalara bölüyorduk ama denk geldiği cihaza fazla aralık düşüyordu. Mesela Satış Ağında 50 bilgisayar kullanıyor olsun; oraya 100 tane IP adresi ayırmak gereksiz olacaktır.</p>
+      <p>VLSM ile:</p>
+      <ol>
+        <li>Ağdaki tüm cihazların (PC, server, yazıcı, router, switch vb.) sayısı belirlenir.</li>
+        <li>Her alt ağdaki host ihtiyacı tespit edilir.</li>
+        <li>En çok hosta ihtiyaç duyan ağdan başlanarak (büyükten küçüğe) alt ağlar oluşturulur.</li>
+      </ol>
+      <p><strong>Örnek (Subnet'i Subnetlere Bölme):</strong> 192.168.1.0 ağını kullanarak şu 6 ağı adresleyeceğiz: A ağı (50 host), B ağı (20 host), C ağı (100 host) ve router'lar arası K, L, M bağlantıları (2'şer host).</p>
+      <div class="wrap"><table>
+        <tr><th>Ağ</th><th>İhtiyaç</th><th>Maske</th><th>Kullanılan aralık</th><th>Kalan aralık</th></tr>
+        <tr><td><strong>C Ağı</strong></td><td>100 host (128'lik blok, 126 kullanılabilir cihaz)</td><td><strong>/25</strong></td><td><strong>192.168.1.0–192.168.1.127</strong></td><td>192.168.1.128–192.168.1.255</td></tr>
+        <tr><td><strong>A Ağı</strong></td><td>50 host (64'lük blok, 62 kullanılabilir cihaz)</td><td><strong>/26</strong></td><td><strong>192.168.1.128–192.168.1.191</strong></td><td>192.168.1.192–192.168.1.255</td></tr>
+        <tr><td><strong>B Ağı</strong></td><td>20 host (32'lik blok, 30 kullanılabilir cihaz)</td><td><strong>/27</strong></td><td><strong>192.168.1.192–192.168.1.223</strong></td><td>192.168.1.224–192.168.1.255</td></tr>
+      </table></div>
+      <p>K, L ve M bağlantılarının her biri için 2 cihaz sığacak 4'er adreslik blok yeterlidir (4 − 2 = 2). Kalan 32'lik bloğu 4'erlik parçalara bölersek 8 tane parça çıkar ve ilk 3'ünü alırız:</p>
+      <ul>
+        <li><strong>K:</strong> 192.168.1.224–192.168.1.227</li>
+        <li><strong>L:</strong> 192.168.1.228–192.168.1.231</li>
+        <li><strong>M:</strong> 192.168.1.232–192.168.1.235</li>
+      </ul>
+      <p><strong>Neden /30 oldu?</strong> Çünkü 4 adreslik bir blok için sonda sadece 2 tane 0 (2<sup>2</sup> = 4) bırakmamız yeterlidir. Toplam 32 bitten 2 tane 0 çıkarınca geriye 30 tane 1 (/30) kalır.</p>
+      <p><em>Geriye kalan 192.168.1.236–192.168.1.255 adresleri de temiz yedekte kalmış olur.</em></p>
+
+      <h3><strong>7. Network Bağlanırlığı</strong></h3>
+      <p>Ağ bağlantısının çalışıp çalışmadığını test etmek için <strong>Ping</strong> ve <strong>Trace Route</strong> araçları kullanılır:</p>
+      <h4><strong>A) Ping (Kapı Çalmak)</strong></h4>
+      <p>Karşıya küçük bir paket atıp <strong>cevap süresini</strong> ölçer.</p>
+      <p><strong>İçeriden dışarıya 3 kontrol:</strong></p>
+      <ol>
+        <li><code>ping 127.0.0.1</code> → <strong>Kendini test et:</strong> Kendi bilgisayarının ağ yazılımı sağlam mı? Kablo takılı olmasa da çalışır.</li>
+        <li><code>ping Gateway</code> → <strong>Modem/Router'ı test et:</strong> Ev veya ofis içi bağlantın sağlam mı?</li>
+        <li><code>ping Uzak_Host</code> → <strong>Dış dünyayı test et:</strong> Modemi geçip internetteki karşı cihaza ulaşabiliyor musun?</li>
+      </ol>
+      <h4><strong>B) Tracert / Trace Route (Yol Haritası Çıkarmak)</strong></h4>
+      <p>Ping sadece karşıya varıp varmadığını söyler; tracert ise <strong>oraya giderken hangi router'lardan (duraklardan) geçtiğini</strong> tek tek listeler.</p>
+      <p><strong>TTL (Time to Live) Nasıl Çalışır?</strong> Her paketin içinde <strong>TTL (Yaşam Süresi)</strong> diye bir sayaç vardır. Paket her router'dan geçtiğinde TTL <strong>1 azalır</strong>.</p>
+
+      <h3><strong>6.8. IPv6 Adresleri</strong></h3>
+      <h4><strong>Neden IPv6 Geldi?</strong></h4>
+      <p><strong>IPv4</strong> <strong>32-bit</strong> idi ve kapasite yetmiyordu: telefonlar, tabletler, akıllı saatler derken <strong>IPv4 adresleri tükendi!</strong> Bu yüzden <strong>128-bit</strong> olan ve <strong>neredeyse sonsuz sayıda adres</strong> verebilen <strong>IPv6</strong> geliştirildi.</p>
+      <p><strong>Diğer Amaçları:</strong></p>
+      <ol>
+        <li><strong>Paket dağıtımının hızlanması:</strong> Paket başlığı (kargo kolisinin üstündeki etiket gibi düşün) sadeleştirildi. Router'lar etiketi çok daha hızlı okuyup paketi bekletmeden yollar.</li>
+        <li><strong>Ölçeklenebilirlik:</strong> İnternet katlanarak büyüse bile sistemin bozulmadan çalışabilmesi.</li>
+        <li><strong>QoS (Servis Kalitesi) – Flow Etiketleme:</strong> Trafikte öncelik sırası yapmaktır. Örneğin canlı video/oyun paketlerini “öncelikli akış” olarak etiketleyip, dosya indirme paketlerinin önüne geçirir (donma olmaz).</li>
+        <li><strong>Entegre Güvenlik – Authentication:</strong> Güvenlik iyileştirildi.</li>
+      </ol>
     </section>
     <div style="height:4rem"></div>
   </main>

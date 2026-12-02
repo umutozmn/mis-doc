@@ -127,7 +127,17 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       <a class="nav-item" href="#h4-6"><span class="nav-item-num">42</span>Adayları Eleme, Puanlama ve Canlı Testler</a>
       <a class="nav-item" href="#h4-7"><span class="nav-item-num">43</span>Satınalmada Yapılan 4 Ölümcül Hata</a>
       <a class="nav-item" href="#h4-8"><span class="nav-item-num">44</span>Yönetim Kuruluna Kararın Sunulması ve Vaka Analizi</a>
-      <a class="nav-item" href="#ekstra"><span class="nav-item-num">45</span>Ekstra</a>
+      <a class="nav-item week-nav-item" href="#hafta-5"><span class="nav-item-num">45</span>Hafta 5</a>
+      <a class="nav-item" href="#h5-1"><span class="nav-item-num">46</span>Yazılım Lisanslama Modelleri</a>
+      <a class="nav-item" href="#h5-2"><span class="nav-item-num">47</span>Dolaylı Erişim</a>
+      <a class="nav-item" href="#h5-3"><span class="nav-item-num">48</span>Lisans Denetimleri ve SAM</a>
+      <a class="nav-item" href="#h5-4"><span class="nav-item-num">49</span>Bakım ve Güncelleme Anlaşmaları</a>
+      <a class="nav-item" href="#h5-5"><span class="nav-item-num">50</span>KKP Sözleşme Üçgeni</a>
+      <a class="nav-item" href="#h5-6"><span class="nav-item-num">51</span>Sözleşme Modelleri ve Ticari Riskler</a>
+      <a class="nav-item" href="#h5-7"><span class="nav-item-num">52</span>Stratejik Koruma Mekanizmaları</a>
+      <a class="nav-item" href="#h5-8"><span class="nav-item-num">53</span>Satıcı Kilitlenmesi, Veri Mülkiyeti ve Çıkış Stratejisi</a>
+      <a class="nav-item" href="#h5-9"><span class="nav-item-num">54</span>Uyuşmazlık Senaryosu ve Müzakerenin 5 Altın Kuralı</a>
+      <a class="nav-item" href="#ekstra"><span class="nav-item-num">55</span>Ekstra</a>
   </nav>
 </aside>
 
@@ -1751,11 +1761,11 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       <h3><strong>Teknik Mimari ve Güvenlikte Nelere Bakılmalı?</strong>
       </h3>
       <div class="grid">
-        <div class="card"><strong>Açık Entegrasyon (API):</strong> Yazılım dış dünyayla konuşabiliyor mu? Yarın bir gün e-ticaret sitenizi, fabrika makinelerinizi (MES) veya kargo sisteminizi bu ERP'ye kolayca (RESTful API / Web servislerle) bağlayabilecek misiniz?
+        <div class="card"><strong>Açık Entegrasyon (API):</strong> Yazılım dış dünyayla konuşabiliyor mu? Yarın bir gün e-ticaret sitenizi, fabrika makinelerinizi veya kargo sisteminizi bu ERP'ye kolayca bağlayabilecek misiniz?
         </div>
         <div class="card"><strong>Platform Bağımsızlığı:</strong> Yazılım sadece belirli bir işletim sistemine veya veritabanına mı mahkum, yoksa esnek mi?
         </div>
-        <div class="card"><strong>Güvenlik ve Regülasyon:</strong> KVKK ve GDPR uyumlu mu? Herkes her şeyi görebiliyor mu, yoksa <strong>Rol Bazlı Yetkilendirme (RBAC)</strong> var mı? Sistemde kimin hangi veriyi sildiğini kaydeden bir <strong>Denetim İzi (Audit Log)</strong> tutuluyor mu?
+        <div class="card"><strong>Güvenlik ve Regülasyon:</strong> KVKK ve GDPR uyumlu mu? Herkes her şeyi görebiliyor mu, yoksa <strong>Rol Bazlı Yetkilendirme </strong> var mı? Sistemde kimin hangi veriyi sildiğini kaydeden bir <strong>Denetim İzi (Audit Log)</strong> tutuluyor mu?
         </div>
       </div>
     </section>
@@ -1963,6 +1973,277 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
             </li>
           </ul>
         </div>
+      </div>
+    </section>
+    <div class="wk" id="hafta-5"><span>5</span>
+      <h1><strong>Hafta 5: Lisanslama Mimarileri, Sözleşme Mühendisliği, Hukuki Riskler ve Fikri Mülkiyet Yönetimi</strong>
+      </h1>
+    </div>
+    <section id="h5-1">
+      <h2><strong>Giriş: Sözleşme Neden Projenin "Anayasasıdır"?</strong>
+      </h2>
+      <div class="callout">En iyi yazılımı seçmiş olsanız bile, eğer sözleşmeniz zayıfsa bir gün o yazılım üreticisiyle mahkemelik olduğunuzda elinizde hiçbir koz kalmaz.
+      </div>
+      <h3><strong>Yazılım Lisanslama Modelleri (Nasıl Fiyatlandırılıyor?)</strong>
+      </h3>
+      <div class="grid">
+        <div class="card"><strong>1. Adlandırılmış Kullanıcı Lisansı (Named User)</strong>
+          <p>Mantığı: Lisanslar kişiye özeldir. Ahmet'e lisans verilir, onun kullanıcı adı ve şifresiyle sisteme girilir. Ahmet bilgisayardan çıksa bile başka biri kullanamaz. (Yani lisans kişiye bağlıdır.)</p>
+        </div>
+        <div class="card"><strong>Kullanıcı Hiyerarşi Katmanları</strong>
+          <p>Her kullanıcı aynı yetkiye sahip olmadığı için lisans ücretleri de farklıdır.</p>
+          <ul class="ul">
+            <li><strong>Profesyonel Kullanıcı:</strong> Her ekrana girer, her şeyi yapabilir. En pahalı lisans türüdür.</li>
+            <li><strong>Sınırlı / Fonksiyonel Kullanıcı:</strong> Sadece kendi işiyle ilgilenir. Depodaki çalışanın sadece barkod okutması ve ürün girişi yapması buna örnektir. Fiyatı orta seviyededir.</li>
+            <li><strong>Self-Service / Bilgi Kullanıcısı:</strong> Sadece kendisiyle ilgili işlemleri yapar. Örneğin kendi izin talebini oluşturur ve maaş bordrosuna bakar. Çok ucuzdur.</li>
+          </ul>
+        </div>
+        <div class="card"><strong>Lisans Devri (License Reassignment) Riski</strong>
+          <p>Ahmet işten ayrılıp yerine Mehmet geldiğinde, sözleşmede lisans devri yoksa yazılım firması "Ahmet'in lisansı sadece Ahmet'indir. Mehmet için yeni lisans satın almanız gerekir." diyebilir. Şirket tekrar para ödemek zorunda kalabilir.</p>
+        </div>
+        <div class="card"><strong>2. Eşzamanlı Kullanıcı Lisansı (Concurrent User)</strong>
+          <p>Mantığı: Kişilerin isimlerine değil, önemli olan aynı anda kaç kişinin sisteme giriş yaptığıdır.</p>
+          <p>Vardiyalı fabrikalarda devasa tasarruf: Fabrikada toplam 150 çalışan var. Ancak her vardiyada 40 kişi bilgisayarda duruyor. Eğer "Adlandırılmış Lisans" alsaydınız 150 kişilik devasa bir lisans parası ödeyecektiniz. Oysa "Eşzamanlı Lisans" modeliyle sadece 40 lisans satın alırsınız! Bir vardiyadaki işçi oturumu kapatır, diğer vardiyadaki aynı oturumla lisansı kullanır. Maliyet düşer.</p>
+        </div>
+        <div class="card"><strong>3. Donanım / İşlemci Bazlı Lisanslama</strong>
+          <p>Önemli olan yazılımın kurulu olduğu sunucunun gücüdür. Lisans ücreti sunucudaki işlemci ve çekirdek sayısına göre belirlenir.</p>
+          <p><strong>Ölçek sınırı tehlikesi:</strong> Şirket büyüdüğünde ve veri tabanı yavaşladığında sunucuya 4 yeni işlemci çekirdeği gerekebilir. Yazılım firması "Sunucunu büyütmüşsün, lisans bedelin 2 katına çıktı." diyebilir.</p>
+        </div>
+        <div class="card"><strong>Modüler Lisanslama</strong>
+          <p>ERP'nin bütün özelliklerini almak zorunda değilsiniz. Şirket sadece Satış ve Muhasebe modüllerini kullanıyorsa bu iki modül için ödeme yapar.</p>
+        </div>
+        <div class="card"><strong>4. Bulut Abonelik Modeli (SaaS / Pay-as-you-grow)</strong>
+          <p>Elektrik faturası veya Spotify / Netflix aboneliği gibidir. Başlangıçta büyük sunucu ve lisans yatırımı (CapEx - Sermaye Gideri) yapmazsınız; kullandığınız ay kadar, kullanıcı başı ücret ödersiniz (OpEx - İşletme Gideri).</p>
+          <p><strong>CapEx:</strong> Sunucu almak veya ERP lisansı satın almak gibi başlangıçta büyük para harcamaktır.</p>
+          <p><strong>OpEx:</strong> Her ay abonelik ücreti ödemek gibi düzenli, küçük ödemeler yapmaktır.</p>
+          <p><strong>Dinamik ölçeklenebilirlik:</strong> Yaz sezonunda kullanıcı sayısını 100'e çıkarıp kışın işler azaldığında 30'a düşürebilirsiniz; kullandığınız kadar ödersiniz.</p>
+          <p><strong>Hukuki bağımlılık (rehin kalma riski):</strong> Aboneliğinizi iptal etmek istediğinizde verilerinizi geri alabilecek misiniz? Firma sistemi kapatırsa ne olacak?</p>
+        </div>
+      </div>
+    </section>
+    <section id="h5-2">
+      <h2><strong>Modern KKP Dünyasının En Büyük Hukuki Riski: Dolaylı Erişim</strong>
+      </h2>
+      <h3><strong>Dolaylı Erişim Nedir?</strong>
+      </h3>
+      <p>ERP sistemini hiç açmadan başka bir sistem üzerinden ERP'deki verilere ulaşıyor veya veri gönderiliyorsa buna dolaylı erişim denir.</p>
+      <p><strong>Hukuki Gri Alan:</strong> Yazılım şirketi, dolaylı olarak yazılımı kullanan kişiler için ek lisans ücreti isteyebilir.</p>
+      <div class="example-note"><strong>Örnek</strong>
+        <p>Bir şirketin internetten satış yaptığı bir web sitesi var. Müşteri web sitesine giriyor, ürün seçiyor ve sipariş veriyor. Müşteri aslında SAP programını açmıyor ama verdiği sipariş otomatik olarak SAP'ye kaydediliyor.</p>
+        <div class="equation">Müşteri → Web Sitesi → SAP (ERP)</div>
+        <p>Bu, dolaylı erişimdir.</p>
+      </div>
+      <h3><strong>Dolaylı Erişime Karşı Çözüm: Dijital Doküman / İşlem Hacmi Bazlı Lisanslama</strong>
+      </h3>
+      <p>Şirket haklı olarak dolaylı kullanıcılar için ek lisans ücreti talep ediyordu ama bu biraz adaletsiz olurdu, zira kullanıcıların çoğu ERP'yi hiç açmıyordu bile.</p>
+      <p>Çözüm: İşlem Miktarına Göre Ücretlendirme (Document-Based Licensing). Sistemde ne kadar işlem yapıldığına bakılır:</p>
+      <ul class="ul">
+        <li><strong>Satış Siparişi:</strong> Müşteri siteden sipariş verir: 1 telefon, 2 kulaklık...</li>
+        <li><strong>Satın Alma Faturası:</strong> Tedarikçiden mal alındı ve fatura oluşturuldu.</li>
+        <li><strong>Muhasebe Kayıtları:</strong> Her finansal işlem için ERP'de bir kayıt oluşturulur.</li>
+      </ul>
+    </section>
+    <section id="h5-3">
+      <h2><strong>Lisans Denetimleri ve SAM</strong>
+      </h2>
+      <h3><strong>Tedarikçinin "Baskın" Hakkı</strong>
+      </h3>
+      <p>Bir şirket ERP yazılımı satın aldığında, yazılım firması sözleşmeye bir madde koyar:</p>
+      <div class="callout">"Gerekirse sizin sistemi kontrol edebilirim."</div>
+      <p>Buna Audit Rights (Denetim Hakkı) denir.</p>
+      <div class="grid">
+        <div class="card"><strong>Mekanizma:</strong> Yazılım şirketi, uzaktan teknik tarama betikleri (script) veya denetçiler göndererek şirketteki kullanım detaylarını kontrol eder.</div>
+        <div class="card"><strong>True-Up Süreci (Cezai Faturalandırma):</strong> Eksik lisans tespit edilirse ek ücret talep edilir. Bu ücret normal fiyattan değil, en yüksek liste fiyatından ve faiz eklenerek kesilebilir.</div>
+      </div>
+      <h3><strong>Sözleşmedeki Stratejik Savunma</strong>
+      </h3>
+      <p>Masaya oturulduğunda sözleşmeye şu 3 madde ekletilmelidir:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Haber Verme Şartı:</strong> Denetim en az 30 gün önceden yazılı olarak bildirilmelidir; habersiz baskın yapılamaz.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Çalışma Saatleri:</strong> Denetim, fabrikanın işini aksatmayacak şekilde yapılmalıdır.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Bağımsız Denetçi:</strong> Denetimi yazılım şirketinin kendi çalışanı değil, bağımsız bir üçüncü taraf firma yapmalıdır.</div></div>
+      </div>
+      <h3><strong>Yazılım Varlık Yönetimi (Software Asset Management - SAM)</strong>
+      </h3>
+      <p>Şirketin ceza yememek için kendi içinde kurması gereken disiplindir:</p>
+      <ul class="ul">
+        <li><strong>İç Denetim:</strong> Şirketin IT ekibi belirli aralıklarla sistemi tarar.</li>
+        <li><strong>Zombi / Atıl Hesapların Tasfiyesi:</strong> Şirketten ayrılanların hesabı sistemde hâlâ açık mı? Hesap hemen dondurulup lisansı iade edilmelidir.</li>
+        <li><strong>Yetki-Lisans Kalibrasyonu:</strong> Basit işler yapan ve sistemi nadir kullanan personele ucuz lisans tipleri verilmelidir.</li>
+      </ul>
+    </section>
+    <section id="h5-4">
+      <h2><strong>Bakım ve Güncelleme Anlaşmaları (Maintenance &amp; Support)</strong>
+      </h2>
+      <p>ERP yazılımını satın alınca masraf bitmez. Her yıl satıcıya yıllık bakım ücreti ödemek zorundasınızdır.</p>
+      <div class="grid">
+        <div class="card"><strong>Ekonomik Yük:</strong> Bu ücret, yazılıma ilk başta ödediğiniz lisans bedelinin her yıl %18'i ile %22'si arasında değişir. Yani 5 yıl içinde yazılıma bir kez daha sıfırdan lisans parası ödemiş olursunuz!</div>
+        <div class="card"><strong>1. Yasal Mevzuat Yamaları:</strong> Bakımlar sayesinde sistem otomatik güncellenir ve güncel kuralları dikkate alır.</div>
+        <div class="card"><strong>2. Güvenlik Paketleri:</strong> Güvenlik açıkları kapatılır.</div>
+        <div class="card"><strong>3. Versiyon Yükseltme:</strong> Yazılımın bir üst sürümüne ücretsiz geçiş hakkı alınır.</div>
+      </div>
+      <h3><strong>Bakımı İptal Etmenin Riskleri</strong>
+      </h3>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Mevzuat Kilitlenmesi:</strong> Devlet e-Fatura sisteminde değişiklik yaptığında bakım almayan şirket güncel şekilde çalışamayabilir; sistem kilitlenebilir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Geriye Dönük Ceza Tuzağı (Back-Maintenance):</strong> 3 yıl bakım ödemediniz ve 4. yılda güncellenmek istediniz. Satıcı, "Yeni sürüme geçebilmek için ödemediğiniz geçmiş 3 yılın parasını faiziyle ödeyeceksiniz." diyebilir. Buna bilişim dünyasında Back-Maintenance tuzağı denir.</div></div>
+      </div>
+    </section>
+    <section id="h5-5">
+      <h2><strong>KKP Sözleşme Üçgeni: Bütünleşik Hukuki Mimari</strong>
+      </h2>
+      <p>ERP projesinde her şeyi tek sözleşmeyle çözmezsiniz. Üç farklı belgeyle yönetirsiniz.</p>
+      <div class="grid">
+        <div class="card"><strong>1. EULA (Son Kullanıcı Lisans Sözleşmesi)</strong>
+          <ul class="ul">
+            <li><strong>Kullanım Hakkı Sınırları:</strong> Yazılımı satın aldığınızda sahibi olmaz, sadece kullanım hakkı alırsınız.</li>
+            <li><strong>Coğrafi ve Tüzel Kısıtlar:</strong> Lisansın yalnızca Türkiye'deki şirketiniz için mi geçerli olduğu, yoksa Almanya'daki şubeniz veya holdinge bağlı diğer kardeş şirketlerin de kullanıp kullanamayacağı net yazılmalıdır. Aksi hâlde her şirket için ayrı para istenebilir.</li>
+            <li><strong>Tersine Mühendislik Yasağı:</strong> Yazılımın kaynak kodunu kırma, çözme ve kopyalama yasağıdır.</li>
+          </ul>
+        </div>
+        <div class="card"><strong>2. SOW (Statement of Work) - Çalışma ve Uyarlama Kapsam Belgesi</strong>
+          <p>Projenin planıdır.</p>
+          <ul class="ul">
+            <li><strong>Ne yapılacak?</strong> Hangi süreçlerin tasarlanacağı, hangi ekranların açılacağı ve hangi entegrasyonların kurulacağı belirlenir.</li>
+            <li><strong>Kapsam dışı listesi:</strong> Tartışmaları önlemek adına nelerin yapılmayacağı da açıkça yazılmalıdır.</li>
+            <li><strong>Teslimat kalemleri:</strong> Danışman firmanın vereceği tasarım dokümanı, test belgeleri, kullanıcı eğitimleri ve kullanım kılavuzu belirtilmelidir.</li>
+          </ul>
+        </div>
+        <div class="card"><strong>Kapsam Değişiklik Yönetimi Protokolü (Change Request - CR)</strong>
+          <p>Proje başladıktan sonra biri yeni özellik isterse:</p>
+          <ol class="ul">
+            <li>Değişiklik talebi hazırlanır.</li>
+            <li>Etkisi hesaplanır.</li>
+            <li>Yönetim onaylarsa yapılır.</li>
+          </ol>
+        </div>
+        <div class="card"><strong>3. SLA (Service Level Agreement) - Hizmet Seviyesi Anlaşması</strong>
+          <p>Canlıya geçtikten sonra teknik desteğin kalitesini belirleyen belgedir.</p>
+          <ul class="ul">
+            <li><strong>Yanıt Süresi (Response Time):</strong> Destek ekibinin ilk cevap verme süresi.</li>
+            <li><strong>Çözüm Süresi (Resolution Time):</strong> Sorunun tamamen çözülme süresi.</li>
+          </ul>
+          <p><strong>Hata öncelik seviyeleri:</strong></p>
+          <ul class="ul">
+            <li><strong>Kritik (Seviye 1):</strong> Fabrika durdu, fatura kesilemiyor! 1-2 saat içinde acil müdahale.</li>
+            <li><strong>Yüksek (Seviye 2):</strong> Önemli bir fonksiyon bozuk ama alternatif yolla iş yürüyor. 4-8 saat içinde müdahale.</li>
+            <li><strong>Orta / Düşük (Seviye 3-4):</strong> Rapor görünümü bozuk ya da yazı hatası var. Birkaç gün içinde müdahale.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="h5-6">
+      <h2><strong>Sözleşme Modelleri ve Ticari Riskler</strong>
+      </h2>
+      <p>Danışmanlık hizmetini satın alırken hangi sözleşme modeliyle masaya oturacağız?</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Sözleşme Modeli</th><th>Nasıl Çalışır?</th><th>Avantajı</th><th>Yapısal Riski</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Sabit Fiyatlı</strong></td>
+              <td>Projenin başında toplam fiyat belirlenir. Ne kadar sürerse sürsün fiyat değişmez.</td>
+              <td>Şirket baştan ne kadar para ödeyeceğini bilir. Bütçe planlaması kolaydır.</td>
+              <td>Danışman firma, önceden aldığı fiyat nedeniyle maliyeti azaltmaya çalışabilir. Örneğin analizi detaylı yapmaz ve istekleri kapsam dışı değerlendirir.</td>
+            </tr>
+            <tr>
+              <td><strong>Zaman ve Malzeme Bazlı</strong></td>
+              <td>Ödeme harcanan zamana bağlıdır.</td>
+              <td>Çok esnektir. Değişen ihtiyaçlara hızla uyum sağlanır, çevik (agile) çalışılır.</td>
+              <td>Bütçe kontrolü zorlaşır. Danışmanlık firması daha fazla kazanmak için projeyi uzatabilir.</td>
+            </tr>
+            <tr>
+              <td><strong>Hibrit Model (En İyi)</strong></td>
+              <td>İki aşamalı model: 1. Keşif ve analiz fazında ihtiyaçlar kesin olarak belirlenir ve danışman kapsamı çıkarır. 2. Uyarlama fazında ne yapılacağı belli olduğundan sabit fiyat uygulanır.</td>
+              <td>Hem esneklik sağlar hem de şirkete bütçe kontrolü kazandırır.</td>
+              <td>İyi bir proje yöneticisi ve sıkı kapsam takibi gerektirir.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="h5-7">
+      <h2><strong>Stratejik Koruma Mekanizmaları</strong>
+      </h2>
+      <h3><strong>Kilometre Taşı Bazlı Ödeme Planı (Milestone Payments)</strong>
+      </h3>
+      <p>Danışman firmaya tüm parayı baştan vermek yerine iş ilerledikçe ödeme yapılır. Firma parasını baştan alırsa projeye ilgisi azalabilir, başka projelere öncelik verebilir ve şirketin pazarlık gücü azalabilir.</p>
+      <div class="steps">
+        <div class="step"><span class="num">15%</span><div><strong>Sözleşme İmzası ve Proje Başlangıcı</strong></div></div>
+        <div class="step"><span class="num">20%</span><div><strong>Kavramsal Tasarım Onayı</strong></div></div>
+        <div class="step"><span class="num">25%</span><div><strong>Kullanıcı Testleri</strong></div></div>
+        <div class="step"><span class="num">25%</span><div><strong>Sistemin Canlıya Alınması</strong></div></div>
+        <div class="step"><span class="num">15%</span><div><strong>Canlı Sonrası Destek</strong></div></div>
+      </div>
+      <h3><strong>Gecikme Cezaları ve Tazminat Sorumluluğu (Liquidated Damages)</strong>
+      </h3>
+      <ul class="ul">
+        <li><strong>Gecikme Cezası:</strong> Danışman firma projeyi kendi hatasıyla geciktirirse ceza öder.</li>
+        <li><strong>Sorumluluk Sınırı:</strong> Danışman firmalar sınırsız riske girmez; ödeyecekleri toplam tazminat miktarını sözleşmeyle genellikle aldıkları toplam hizmet bedeliyle sınırlandırırlar.</li>
+        <li><strong>Haklı Fesih Şartı:</strong> Danışman firma önemli işleri zamanında yapmazsa şirket sözleşmeyi iptal edebilmeli, hatta ödediği parayı geri isteyebilmelidir.</li>
+      </ul>
+      <h3><strong>Fikri Mülkiyet (IP) Hakları Kimin?</strong>
+      </h3>
+      <div class="grid">
+        <div class="card"><strong>Çekirdek KKP Kodu:</strong> Yazılımın kodları daima üreticiye (SAP, Oracle vb.) aittir.</div>
+        <div class="card"><strong>Müşteriye Özel Geliştirmeler:</strong> Fabrika için özel bir algoritma yazıldıysa bu kod müşteriye ait olmalı ve sözleşmeye yazılmalıdır. Aksi hâlde danışman firma kodu alıp rakibinize satabilir!</div>
+      </div>
+      <h3><strong>Kaynak Kod Saklama Sözleşmesi</strong>
+      </h3>
+      <p>Şirket küçük bir yazılım firmasından ERP aldı. Firma iflas etti ve desteği bıraktı. Kaynak kod müşteride yoksa yazılım çalışmadığında kim düzeltecek?</p>
+      <div class="callout"><strong>Çözüm: Üçlü Escrow Modeli</strong>
+        <ul class="ul">
+          <li>Kaynak kodlar güvenli bir yerde saklanır.</li>
+          <li>Üç taraf vardır: müşteri, bağımsız emanetçi ve yazılım firması.</li>
+          <li><strong>Tetikleyici Koşul (Release Condition):</strong> Yazılım firması güncel kaynak kodları emanetçiye bırakır. Firma iflas eder veya desteği haksız yere keserse emanetçi kaynak kodları müşteriye teslim eder. İşletme kendi yazılımcılarıyla sistemi yaşatmaya devam eder.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="h5-8">
+      <h2><strong>Satıcı Kilitlenmesi, Veri Mülkiyeti ve Çıkış Stratejisi</strong>
+      </h2>
+      <h3><strong>Satıcı Kilitlenmesi Nedir?</strong>
+      </h3>
+      <p>Bir KKP sistemine geçtikten sonra o yazılımı değiştirmek çok büyük efor ve maliyet gerektirebilir; şirket satıcı firmanın esiri hâline gelir (Aşırı Bağımlılık Tuzağı).</p>
+      <p><strong>Sözleşmedeki önlemler:</strong></p>
+      <ul class="ul">
+        <li><strong>Veritabanına Doğrudan Erişim:</strong> Şirket kendi verilerine ulaşabilmelidir.</li>
+        <li><strong>API ve Veri Sözlüğü Dokümantasyonu:</strong> Sistemdeki verilerin nerede ve nasıl tutulduğu dokümante edilmelidir.</li>
+        <li><strong>Veri Dışa Aktarım Garantisi:</strong> Şirket ayrılmak istediğinde satıcı, verileri standart formatlarda (SQL, CSV, JSON) teslim etmek zorunda olmalıdır.</li>
+      </ul>
+      <h3><strong>Veri Mülkiyeti, KVKK / GDPR ve Gizlilik Protokolleri (NDA)</strong>
+      </h3>
+      <ul class="ul">
+        <li><strong>Veri İşleyen Sorumluluğu:</strong> Danışmanlar ve bulut sağlayıcılar tüm değerli verilere erişebilir.</li>
+        <li><strong>Ağır Cezai Şartlı Gizlilik Sözleşmesi (NDA):</strong> Şirket ile danışman arasında gizlilik anlaşması yapılır.</li>
+        <li><strong>KVKK / GDPR Uyumu:</strong> Çalışanların kişisel verileri şifrelenmelidir.</li>
+      </ul>
+      <h3><strong>Bulut KKP Sözleşmelerinde Uptime ve Çıkış Stratejisi</strong>
+      </h3>
+      <div class="grid">
+        <div class="card"><strong>Uptime (Çalışma Süresi) Garantisi:</strong> Bulut sağlayıcı yıllık en az %99,9 çalışma süresi taahhüt etmelidir. Sistem çöker ve hizmet kesilirse uğranan zarar firmanın aylık faturasından mahsup edilmelidir.</div>
+        <div class="card"><strong>Çıkış Stratejisi (Exit Strategy):</strong> Şirket ayrılmak isterse ne olacağı önceden cevaplanmalıdır. Anlaşmada verilerin teslim edilmesi gibi konular belirtilmelidir.</div>
+      </div>
+    </section>
+    <section id="h5-9">
+      <h2><strong>Örnek Uyuşmazlık Senaryosu ve Müzakerenin 5 Altın Kuralı</strong>
+      </h2>
+      <h3><strong>SOW Muğlaklığı Krizi: Örnek Uyuşmazlık Senaryosu</strong>
+      </h3>
+      <div class="grid">
+        <div class="card"><strong>Olay:</strong> Bir üretim şirketi ERP projesi yapıyor. Test aşamasına gelindiğinde danışman firma, "40 adam/günlük ekstra çalışma yaptık, bunun ücretini ödeyin." diyor.</div>
+        <div class="card"><strong>Danışmanın Savunması:</strong> "Sözleşmemizin SOW belgesinde 'Sipariş Yönetimi Modülü kurulacaktır' yazıyordu. Ama siz şimdi başka şeyler de istiyorsunuz. SOW'da açıkça yazmıyordu; dolayısıyla kapsam dışıdır, faturasını ödemek zorundasınız!"</div>
+        <div class="card"><strong>Müşterinin Savunması:</strong> "Sipariş yönetimi dediğin şey doğası gereği kredi kontrolünü ve iskontoyu da kapsar."</div>
+        <div class="card"><strong>Kök Neden:</strong> SOW detaylı hazırlanmalıdır.</div>
+      </div>
+      <h3><strong>KKP Müzakerelerinde Satınalma Ekibinin 5 Altın Kuralı</strong>
+      </h3>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Lisans ve Hizmeti Birlikte Müzakere Edin:</strong> Lisans, kurulum, danışmanlık ve destek konuları aynı anda görüşülmelidir. Yazılımı alıp danışmanlığı sonraya bırakırsanız satıcı güçlü olur.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Gelecekteki Fiyatları Baştan Sabitleyin:</strong> Şirket büyüyüp ek danışmanlığa ihtiyaç duyduğunda fahiş fiyatlarla karşılaşmamak için ek lisans fiyatlarına ve adam/gün ücretlerine baştan sabit fiyat koydurun.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Kilit Personel Garantisi Alın:</strong> Satış toplantısında sunum yapan tecrübeli kıdemli (Senior) uzmanların proje başlar başlamaz projeden çekilip yerlerine tecrübesiz stajyerlerin verilmesini sözleşmeyle yasaklayın.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Ödemeyi Geçen Gün Sayısına Değil, Çıktıya Bağlayın:</strong> Danışmanlar ofisinizde oturdu diye para ödemeyin; fonksiyonel kabul tutanakları imzalandıkça parayı serbest bırakın.</div></div>
+        <div class="step"><span class="num">5</span><div><strong>Bakım Başlangıcını Erteleyin:</strong> Yıllık bakım ücretlerini sözleşmeyi imzaladığınız gün değil, sistemin fabrikada fiilen canlıya geçtiği (Go-Live) gün başlatın. Canlıya geçene kadar geçen 1 yıllık kurulum sürecinde bakım parası ödemeyin.</div></div>
       </div>
     </section>
     <section id="ekstra">
