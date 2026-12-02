@@ -70,6 +70,22 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 .life-cycle .phase-example{padding:10px 12px;border-left:3px solid #4c8b62;border-radius:0 8px 8px 0;background:#edf6ef;color:#222;line-height:1.55}
 .life-cycle .phase-example strong{color:#28623b}
 @media(max-width:600px){.life-cycle{grid-template-columns:1fr}}
+.license-models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.license-model{min-width:0;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.license-model>h4{margin:0 0 12px;padding:10px 12px;border-left:4px solid var(--model-color);border-radius:0 8px 8px 0;background:var(--model-tint);color:var(--navy)}
+.license-model>p{margin:0 0 10px}
+.license-model>p:last-child{margin-bottom:0}
+.license-model .model-info{margin:10px 0 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.license-model .model-info>strong:first-child{display:block;margin-bottom:5px;color:var(--navy)}
+.license-model .model-info p:last-child{margin-bottom:0}
+.license-model .model-info .ul{margin-bottom:0}
+.license-model .model-subinfo{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.license-model .model-subinfo>strong{display:block;margin-bottom:5px;color:var(--navy)}
+.license-model:nth-child(1){--model-color:#3979a8;--model-tint:rgba(57,121,168,.12)}
+.license-model:nth-child(2){--model-color:#438462;--model-tint:rgba(67,132,98,.12)}
+.license-model:nth-child(3){--model-color:#b67832;--model-tint:rgba(182,120,50,.12)}
+.license-model:nth-child(4){--model-color:#438a8a;--model-tint:rgba(67,138,138,.12)}
+@media(max-width:700px){.license-models{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="kkp-layout">
@@ -1986,39 +2002,63 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       </div>
       <h3><strong>Yazılım Lisanslama Modelleri (Nasıl Fiyatlandırılıyor?)</strong>
       </h3>
-      <div class="grid">
-        <div class="card"><strong>1. Adlandırılmış Kullanıcı Lisansı (Named User)</strong>
-          <p>Mantığı: Lisanslar kişiye özeldir. Ahmet'e lisans verilir, onun kullanıcı adı ve şifresiyle sisteme girilir. Ahmet bilgisayardan çıksa bile başka biri kullanamaz. (Yani lisans kişiye bağlıdır.)</p>
-        </div>
-        <div class="card"><strong>Kullanıcı Hiyerarşi Katmanları</strong>
-          <p>Her kullanıcı aynı yetkiye sahip olmadığı için lisans ücretleri de farklıdır.</p>
-          <ul class="ul">
-            <li><strong>Profesyonel Kullanıcı:</strong> Her ekrana girer, her şeyi yapabilir. En pahalı lisans türüdür.</li>
-            <li><strong>Sınırlı / Fonksiyonel Kullanıcı:</strong> Sadece kendi işiyle ilgilenir. Depodaki çalışanın sadece barkod okutması ve ürün girişi yapması buna örnektir. Fiyatı orta seviyededir.</li>
-            <li><strong>Self-Service / Bilgi Kullanıcısı:</strong> Sadece kendisiyle ilgili işlemleri yapar. Örneğin kendi izin talebini oluşturur ve maaş bordrosuna bakar. Çok ucuzdur.</li>
-          </ul>
-        </div>
-        <div class="card"><strong>Lisans Devri (License Reassignment) Riski</strong>
-          <p>Ahmet işten ayrılıp yerine Mehmet geldiğinde, sözleşmede lisans devri yoksa yazılım firması "Ahmet'in lisansı sadece Ahmet'indir. Mehmet için yeni lisans satın almanız gerekir." diyebilir. Şirket tekrar para ödemek zorunda kalabilir.</p>
-        </div>
-        <div class="card"><strong>2. Eşzamanlı Kullanıcı Lisansı (Concurrent User)</strong>
-          <p>Mantığı: Kişilerin isimlerine değil, önemli olan aynı anda kaç kişinin sisteme giriş yaptığıdır.</p>
-          <p>Vardiyalı fabrikalarda devasa tasarruf: Fabrikada toplam 150 çalışan var. Ancak her vardiyada 40 kişi bilgisayarda duruyor. Eğer "Adlandırılmış Lisans" alsaydınız 150 kişilik devasa bir lisans parası ödeyecektiniz. Oysa "Eşzamanlı Lisans" modeliyle sadece 40 lisans satın alırsınız! Bir vardiyadaki işçi oturumu kapatır, diğer vardiyadaki aynı oturumla lisansı kullanır. Maliyet düşer.</p>
-        </div>
-        <div class="card"><strong>3. Donanım / İşlemci Bazlı Lisanslama</strong>
-          <p>Önemli olan yazılımın kurulu olduğu sunucunun gücüdür. Lisans ücreti sunucudaki işlemci ve çekirdek sayısına göre belirlenir.</p>
-          <p><strong>Ölçek sınırı tehlikesi:</strong> Şirket büyüdüğünde ve veri tabanı yavaşladığında sunucuya 4 yeni işlemci çekirdeği gerekebilir. Yazılım firması "Sunucunu büyütmüşsün, lisans bedelin 2 katına çıktı." diyebilir.</p>
-        </div>
-        <div class="card"><strong>Modüler Lisanslama</strong>
-          <p>ERP'nin bütün özelliklerini almak zorunda değilsiniz. Şirket sadece Satış ve Muhasebe modüllerini kullanıyorsa bu iki modül için ödeme yapar.</p>
-        </div>
-        <div class="card"><strong>4. Bulut Abonelik Modeli (SaaS / Pay-as-you-grow)</strong>
+      <div class="license-models">
+        <article class="license-model">
+          <h4>1. Adlandırılmış Kullanıcı Lisansı (Named User)</h4>
+          <p><strong>Mantığı:</strong> Lisanslar <strong>kişiye özeldir.</strong> Ahmet'e lisans verilir, onun kullanıcı adı ve şifresiyle sisteme girilir. Ahmet bilgisayardan çıksa bile başka biri kullanamaz. (Yani lisans kişiye bağlıdır.)</p>
+          <div class="model-info">
+            <strong>Kullanıcı Hiyerarşi Katmanları (Herkes Aynı Parayı Ödemez!)</strong>
+            <p>Her kullanıcı aynı yetkiye sahip olmadığı için lisans ücretleri de farklıdır.</p>
+            <ul class="ul">
+              <li><strong>Profesyonel Kullanıcı:</strong> Her ekrana girer, her şeyi yapabilir. En pahalı lisans türüdür.</li>
+              <li><strong>Sınırlı/Fonksiyonel Kullanıcı:</strong> Sadece kendi işiyle ilgilenir. Depodaki çalışanın sadece barkod okutması ve ürün girişi yapması. Fiyatı orta seviyededir.</li>
+              <li><strong>Self-Service / Bilgi Kullanıcısı:</strong> Sadece kendisiyle ilgili işlemleri yapar. Örneğin kendi izin talebini oluşturur, maaş bordrosuna bakar. Çok ucuzdur.</li>
+            </ul>
+          </div>
+          <div class="model-info">
+            <strong>Büyük Yönetsel Risk: Lisans Devri (License Reassignment)</strong>
+            <p>Diyelim ki Ahmet işten ayrıldı, yerine Mehmet geldi. Eğer sözleşmede <strong>Lisans Devri (License Reassignment)</strong> yoksa yazılım firması şunu diyebilir:</p>
+            <p>"Ahmet'in lisansı sadece Ahmet'indir. Mehmet için yeni lisans satın almanız gerekir."</p>
+            <p>Bundan dolayı şirket tekrar para ödemek zorunda kalabilir.</p>
+          </div>
+        </article>
+        <article class="license-model">
+          <h4>2. Eşzamanlı Kullanıcı Lisansı (Concurrent User)</h4>
+          <p><strong>Mantığı:</strong> Kişilerin isimlerine değil, önemli olan aynı anda kaç kişinin sisteme giriş yaptığıdır.</p>
+          <div class="model-info">
+            <strong>Vardiyalı Fabrikalarda Devasa Tasarruf</strong>
+            <p>Fabrikada toplam 150 çalışan var. Ancak her vardiyada 40 kişi bilgisayarda duruyor. Eğer "Adlandırılmış Lisans" alsaydınız 150 kişilik devasa bir lisans parası ödeyecektiniz. Oysa "Eşzamanlı Lisans" modeliyle sadece 40 lisans satın alırsınız! Bir vardiyadaki işçi oturumu kapatır, diğer vardiyadaki aynı oturumla lisansı kullanır. Maliyet düşer.</p>
+          </div>
+        </article>
+        <article class="license-model">
+          <h4>3. Donanım / İşlemci Bazlı ve Modüler Lisanslama</h4>
+          <div class="model-info">
+            <strong>İşlemci (Core) Bazlı (Core / Processor Based)</strong>
+            <p>Önemli olan yazılımın kurulu olduğu sunucunun gücüdür. Lisans ücreti sunucudaki işlemci ve çekirdek sayısına göre belirlenir.</p>
+            <p><strong>Ölçek sınırı tehlikesi:</strong> Şirket büyüdüğünde ve veri tabanı yavaşladığında sunucuya 4 yeni işlemci çekirdeği gerekebilir. Yazılım firması "Sunucunu büyütmüşsün, lisans bedelin 2 katına çıktı." diyebilir.</p>
+          </div>
+          <div class="model-info">
+            <strong>Modüler Lisanslama</strong>
+            <p>ERP'nin bütün özelliklerini almak zorunda değilsiniz. Şirket sadece Satış ve Muhasebe modüllerini kullanıyorsa bu iki modül için ödeme yapar.</p>
+          </div>
+        </article>
+        <article class="license-model">
+          <h4>4. Bulut Abonelik Modeli (SaaS / Pay-as-you-grow)</h4>
           <p>Elektrik faturası veya Spotify / Netflix aboneliği gibidir. Başlangıçta büyük sunucu ve lisans yatırımı (CapEx - Sermaye Gideri) yapmazsınız; kullandığınız ay kadar, kullanıcı başı ücret ödersiniz (OpEx - İşletme Gideri).</p>
-          <p><strong>CapEx:</strong> Sunucu almak veya ERP lisansı satın almak gibi başlangıçta büyük para harcamaktır.</p>
-          <p><strong>OpEx:</strong> Her ay abonelik ücreti ödemek gibi düzenli, küçük ödemeler yapmaktır.</p>
-          <p><strong>Dinamik ölçeklenebilirlik:</strong> Yaz sezonunda kullanıcı sayısını 100'e çıkarıp kışın işler azaldığında 30'a düşürebilirsiniz; kullandığınız kadar ödersiniz.</p>
-          <p><strong>Hukuki bağımlılık (rehin kalma riski):</strong> Aboneliğinizi iptal etmek istediğinizde verilerinizi geri alabilecek misiniz? Firma sistemi kapatırsa ne olacak?</p>
-        </div>
+          <div class="model-info"><strong>CapEx (Sermaye Gideri)</strong><p>Başlangıçta büyük para harcamaktır. Örneğin: sunucu almak, ERP lisansı satın almak.</p></div>
+          <div class="model-info">
+            <strong>OpEx (İşletme Gideri)</strong>
+            <p>Düzenli olarak küçük ödemeler yapmaktır. Örneğin: Her ay abonelik ücreti ödemek.</p>
+            <div class="model-subinfo">
+              <strong>Dinamik Ölçeklenebilirlik</strong>
+              <p>Yaz sezonunda işler yoğunlaştığında kullanıcı sayısını 100'e çıkarıp, kışın işler azaldığında 30'a düşürebilirsiniz. Kullandığın kadar ödersin.</p>
+            </div>
+            <div class="model-subinfo">
+              <strong>Hukuki Bağımlılık (Rehin Kalma Riski)</strong>
+              <p>Aboneliğinizi iptal etmek istiyorsunuz: verilerinizi geri alabilecek misiniz? Firma sistemi kapatırsa ne olacak?</p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
     <section id="h5-2">
@@ -2036,7 +2076,8 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       <h3><strong>Dolaylı Erişime Karşı Çözüm: Dijital Doküman / İşlem Hacmi Bazlı Lisanslama</strong>
       </h3>
       <p>Şirket haklı olarak dolaylı kullanıcılar için ek lisans ücreti talep ediyordu ama bu biraz adaletsiz olurdu, zira kullanıcıların çoğu ERP'yi hiç açmıyordu bile.</p>
-      <p>Çözüm: İşlem Miktarına Göre Ücretlendirme (Document-Based Licensing). Sistemde ne kadar işlem yapıldığına bakılır:</p>
+      <p><strong>Çözüm</strong>: 
+        <br><strong>İşlem Miktarına Göre Ücretlendirme (Document-Based Licensing):</strong> Sistemde ne kadar işlem yapıldığına bakılır.</p>
       <ul class="ul">
         <li><strong>Satış Siparişi:</strong> Müşteri siteden sipariş verir: 1 telefon, 2 kulaklık...</li>
         <li><strong>Satın Alma Faturası:</strong> Tedarikçiden mal alındı ve fatura oluşturuldu.</li>
@@ -2050,10 +2091,10 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       </h3>
       <p>Bir şirket ERP yazılımı satın aldığında, yazılım firması sözleşmeye bir madde koyar:</p>
       <div class="callout">"Gerekirse sizin sistemi kontrol edebilirim."</div>
-      <p>Buna Audit Rights (Denetim Hakkı) denir.</p>
+      <p>Buna <strong>Audit Rights (Denetim Hakkı)</strong> denir.</p>
       <div class="grid">
         <div class="card"><strong>Mekanizma:</strong> Yazılım şirketi, uzaktan teknik tarama betikleri (script) veya denetçiler göndererek şirketteki kullanım detaylarını kontrol eder.</div>
-        <div class="card"><strong>True-Up Süreci (Cezai Faturalandırma):</strong> Eksik lisans tespit edilirse ek ücret talep edilir. Bu ücret normal fiyattan değil, en yüksek liste fiyatından ve faiz eklenerek kesilebilir.</div>
+        <div class="card"><strong>True-Up Süreci (Cezai Faturalandırma):</strong> Eksik lisans tespit edilirse ek ücret talep edilir. Bu ücret normal fiyattan değil, <strong>en yüksek liste fiyatından ve faiz eklenerek</strong> kesilebilir.</div>
       </div>
       <h3><strong>Sözleşmedeki Stratejik Savunma</strong>
       </h3>
@@ -2075,9 +2116,12 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
     <section id="h5-4">
       <h2><strong>Bakım ve Güncelleme Anlaşmaları (Maintenance &amp; Support)</strong>
       </h2>
-      <p>ERP yazılımını satın alınca masraf bitmez. Her yıl satıcıya yıllık bakım ücreti ödemek zorundasınızdır.</p>
+      <p>ERP yazılımını satın alınca masraf bitmez. Her yıl satıcıya <strong>yıllık bakım ücreti</strong> ödemek zorundasınızdır.</p>
       <div class="grid">
         <div class="card"><strong>Ekonomik Yük:</strong> Bu ücret, yazılıma ilk başta ödediğiniz lisans bedelinin her yıl %18'i ile %22'si arasında değişir. Yani 5 yıl içinde yazılıma bir kez daha sıfırdan lisans parası ödemiş olursunuz!</div>
+      </div>
+<p><strong>Bu Paranın Karşılığında Ne Alırsınız;</strong></p>
+      <div>
         <div class="card"><strong>1. Yasal Mevzuat Yamaları:</strong> Bakımlar sayesinde sistem otomatik güncellenir ve güncel kuralları dikkate alır.</div>
         <div class="card"><strong>2. Güvenlik Paketleri:</strong> Güvenlik açıkları kapatılır.</div>
         <div class="card"><strong>3. Versiyon Yükseltme:</strong> Yazılımın bir üst sürümüne ücretsiz geçiş hakkı alınır.</div>
@@ -2086,7 +2130,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       </h3>
       <div class="steps">
         <div class="step"><span class="num">1</span><div><strong>Mevzuat Kilitlenmesi:</strong> Devlet e-Fatura sisteminde değişiklik yaptığında bakım almayan şirket güncel şekilde çalışamayabilir; sistem kilitlenebilir.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Geriye Dönük Ceza Tuzağı (Back-Maintenance):</strong> 3 yıl bakım ödemediniz ve 4. yılda güncellenmek istediniz. Satıcı, "Yeni sürüme geçebilmek için ödemediğiniz geçmiş 3 yılın parasını faiziyle ödeyeceksiniz." diyebilir. Buna bilişim dünyasında Back-Maintenance tuzağı denir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Geriye Dönük Ceza Tuzağı (Back-Maintenance):</strong> 3 yıl bakım ödemediniz ve 4. yılda güncellenmek istediniz. Satıcı, "Yeni sürüme geçebilmek için ödemediğiniz geçmiş 3 yılın parasını faiziyle ödeyeceksiniz." diyebilir. Buna bilişim dünyasında <strong>Back-Maintenance tuzağı</strong> denir.</div></div>
       </div>
     </section>
     <section id="h5-5">
@@ -2096,7 +2140,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       <div class="grid">
         <div class="card"><strong>1. EULA (Son Kullanıcı Lisans Sözleşmesi)</strong>
           <ul class="ul">
-            <li><strong>Kullanım Hakkı Sınırları:</strong> Yazılımı satın aldığınızda sahibi olmaz, sadece kullanım hakkı alırsınız.</li>
+            <li><strong>Kullanım Hakkı Sınırları:</strong> Yazılımı satın aldığınızda sahibi olmaz, sadece <strong>kullanım hakkı</strong> alırsınız.</li>
             <li><strong>Coğrafi ve Tüzel Kısıtlar:</strong> Lisansın yalnızca Türkiye'deki şirketiniz için mi geçerli olduğu, yoksa Almanya'daki şubeniz veya holdinge bağlı diğer kardeş şirketlerin de kullanıp kullanamayacağı net yazılmalıdır. Aksi hâlde her şirket için ayrı para istenebilir.</li>
             <li><strong>Tersine Mühendislik Yasağı:</strong> Yazılımın kaynak kodunu kırma, çözme ve kopyalama yasağıdır.</li>
           </ul>
@@ -2105,8 +2149,8 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
           <p>Projenin planıdır.</p>
           <ul class="ul">
             <li><strong>Ne yapılacak?</strong> Hangi süreçlerin tasarlanacağı, hangi ekranların açılacağı ve hangi entegrasyonların kurulacağı belirlenir.</li>
-            <li><strong>Kapsam dışı listesi:</strong> Tartışmaları önlemek adına nelerin yapılmayacağı da açıkça yazılmalıdır.</li>
-            <li><strong>Teslimat kalemleri:</strong> Danışman firmanın vereceği tasarım dokümanı, test belgeleri, kullanıcı eğitimleri ve kullanım kılavuzu belirtilmelidir.</li>
+            <li><strong>Kapsam dışı listesi:</strong> Tartışmaları önlemek adına <strong>nelerin yapılmayacağı</strong> da açıkça yazılmalıdır.</li>
+            <li><strong>Teslimat kalemleri:</strong> Danışman firmanın vereceği <strong>tasarım dokümanı, test belgeleri, kullanıcı eğitimleri ve kullanım kılavuzu</strong> belirtilmelidir.</li>
           </ul>
         </div>
         <div class="card"><strong>Kapsam Değişiklik Yönetimi Protokolü (Change Request - CR)</strong>
@@ -2143,19 +2187,19 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
             <tr>
               <td><strong>Sabit Fiyatlı</strong></td>
               <td>Projenin başında toplam fiyat belirlenir. Ne kadar sürerse sürsün fiyat değişmez.</td>
-              <td>Şirket baştan ne kadar para ödeyeceğini bilir. Bütçe planlaması kolaydır.</td>
+              <td>Şirket baştan ne kadar para ödeyeceğini bilir. <strong>Bütçe planlaması kolaydır</strong>.</td>
               <td>Danışman firma, önceden aldığı fiyat nedeniyle maliyeti azaltmaya çalışabilir. Örneğin analizi detaylı yapmaz ve istekleri kapsam dışı değerlendirir.</td>
             </tr>
             <tr>
               <td><strong>Zaman ve Malzeme Bazlı</strong></td>
               <td>Ödeme harcanan zamana bağlıdır.</td>
               <td>Çok esnektir. Değişen ihtiyaçlara hızla uyum sağlanır, çevik (agile) çalışılır.</td>
-              <td>Bütçe kontrolü zorlaşır. Danışmanlık firması daha fazla kazanmak için projeyi uzatabilir.</td>
+              <td><strong>Bütçe kontrolü zorlaşır</strong>. Danışmanlık firması daha fazla kazanmak için projeyi uzatabilir.</td>
             </tr>
             <tr>
               <td><strong>Hibrit Model (En İyi)</strong></td>
-              <td>İki aşamalı model: 1. Keşif ve analiz fazında ihtiyaçlar kesin olarak belirlenir ve danışman kapsamı çıkarır. 2. Uyarlama fazında ne yapılacağı belli olduğundan sabit fiyat uygulanır.</td>
-              <td>Hem esneklik sağlar hem de şirkete bütçe kontrolü kazandırır.</td>
+              <td>İki aşamalı model: <strong>1. Keşif ve analiz fazı</strong>nda ihtiyaçlar kesin olarak belirlenir ve danışman kapsamı çıkarır. <strong>2. Uyarlama fazı</strong>nda ne yapılacağı belli olduğundan sabit fiyat uygulanır.</td>
+              <td>Hem <strong>esneklik</strong> sağlar hem de şirkete bütçe kontrolü kazandırır.</td>
               <td>İyi bir proje yöneticisi ve sıkı kapsam takibi gerektirir.</td>
             </tr>
           </tbody>
@@ -2167,7 +2211,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       </h2>
       <h3><strong>Kilometre Taşı Bazlı Ödeme Planı (Milestone Payments)</strong>
       </h3>
-      <p>Danışman firmaya tüm parayı baştan vermek yerine iş ilerledikçe ödeme yapılır. Firma parasını baştan alırsa projeye ilgisi azalabilir, başka projelere öncelik verebilir ve şirketin pazarlık gücü azalabilir.</p>
+      <p>Danışman firmaya tüm parayı baştan vermek yerine <strong>iş ilerledikçe ödeme</strong> yapılır. Firma parasını baştan alırsa projeye ilgisi azalabilir, başka projelere öncelik verebilir ve şirketin pazarlık gücü azalabilir.</p>
       <div class="steps">
         <div class="step"><span class="num">15%</span><div><strong>Sözleşme İmzası ve Proje Başlangıcı</strong></div></div>
         <div class="step"><span class="num">20%</span><div><strong>Kavramsal Tasarım Onayı</strong></div></div>
@@ -2204,7 +2248,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       </h2>
       <h3><strong>Satıcı Kilitlenmesi Nedir?</strong>
       </h3>
-      <p>Bir KKP sistemine geçtikten sonra o yazılımı değiştirmek çok büyük efor ve maliyet gerektirebilir; şirket satıcı firmanın esiri hâline gelir (Aşırı Bağımlılık Tuzağı).</p>
+      <p>Bir KKP sistemine geçtikten sonra o yazılımı değiştirmek çok büyük efor ve maliyet gerektirebilir; şirket satıcı firmanın esiri hâline gelir <strong>(Aşırı Bağımlılık Tuzağı)</strong>.</p>
       <p><strong>Sözleşmedeki önlemler:</strong></p>
       <ul class="ul">
         <li><strong>Veritabanına Doğrudan Erişim:</strong> Şirket kendi verilerine ulaşabilmelidir.</li>
