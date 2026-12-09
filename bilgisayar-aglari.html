@@ -192,6 +192,8 @@ button{font:inherit}
       <a class="nav-item" href="#guvenlik"><span class="nav-item-num">12</span>Ağ Güvenliği</a>
       <div class="nav-section-label">IPv4 Adresleme ve Alt Ağlar</div>
       <a class="nav-item" href="#unit6"><span class="nav-item-num">13</span>Bölüm 6: IPv4 Adresleme</a>
+      <div class="nav-section-label">Ethernet</div>
+      <a class="nav-item" href="#unit9"><span class="nav-item-num">14</span>Bölüm 9: Ethernet</a>
     </nav>
   </aside>
 
@@ -941,6 +943,95 @@ button{font:inherit}
         <li><strong>QoS (Servis Kalitesi) – Flow Etiketleme:</strong> Trafikte öncelik sırası yapmaktır. Örneğin canlı video/oyun paketlerini “öncelikli akış” olarak etiketleyip, dosya indirme paketlerinin önüne geçirir (donma olmaz).</li>
         <li><strong>Entegre Güvenlik – Authentication:</strong> Güvenlik iyileştirildi.</li>
       </ol>
+    </section>
+
+    <section class="unit" id="unit9">
+      <h2><strong>Bölüm 9: Ethernet</strong></h2>
+
+      <h3><strong>9.1. Ethernet Bilgisayarın Neresinde Çalışır?</strong></h3>
+      <p>Ethernet, OSI modelinin en altındaki ilk iki katmanda (Fiziksel ve Veri Bağı) iş yapar.</p>
+      <ol>
+        <li><strong>1. Katman (Fiziksel):</strong> Verinin kablodan geçme kurallarını belirler.</li>
+        <li><strong>2. Katman (Veri Bağı):</strong> Bu katmanda veriler frame hâline getirilir ve ağda gönderilmeye hazırlanır.</li>
+      </ol>
+      <p>Ethernet, bu 2. katmandaki işi iki arkadaşa bölmüştür:</p>
+      <ol>
+        <li><strong>LLC (Logical Link Control) Katmanı (Yazılımcı / Tercüman):</strong> Üst katmandan gelen veriyi alır ve hangi protokole ait olduğunu belirler.</li>
+        <li><strong>MAC Alt Katmanı (Donanımcı / Kurye):</strong> Veriyi kabloya gönderen ve trafiği yöneten kısımdır.</li>
+      </ol>
+
+      <h3><strong>9.2. Ethernet Nereden Çıktı ve Nasıl Gelişti?</strong></h3>
+      <p>Sonra bu telsiz mantığını kabloya uyarlayıp ilk Ethernet'i çıkarmışlar. Bugün o sistem gelişe gelişe saniyede 10 Gigabit hızlara ve şehir çapındaki ağlara (MAN) kadar büyümüş.</p>
+      <h4><strong>Eskiden nasıldı, şimdi nasıl oldu?</strong></h4>
+      <ul>
+        <li><strong>Eski dönem (Bus / Otobüs Yapısı):</strong> Eskiden bütün bilgisayarlar tek bir kalın koaksiyel kabloya bağlanırdı.</li>
+        <li><strong>Yeni dönem (Star / Yıldız Yapısı):</strong> Daha sonra ağın ortasına Hub veya switch yerleştirilmeye başlandı.</li>
+      </ul>
+
+      <h3><strong>9.3. Kabloda Trafik Kazası (Çarpışma) Nasıl Çözüldü?</strong></h3>
+      <p>Eskiden yıldız ağlarda ortada Hub denilen basit bir cihaz kullanılırdı. Hub'ın sorunu, bütün bilgisayarların aynı iletişim yolunu paylaşmasıydı. İki PC aynı anda veri göndermeye çalışsa sinyaller birbirine karışır ve çarpışma (collision) oluşurdu.</p>
+      <h4><strong>Çözüm: Switch</strong></h4>
+      <p>Switch, veriyi sadece gitmesi gereken bilgisayara gönderir.</p>
+
+      <h3><strong>9.5. MAC Adresi Nedir? (Cihazın T.C. Kimlik Numarası)</strong></h3>
+      <p>Her bilgisayarın, telefonun veya ağ kartının benzersiz bir kimlik numarası vardır. Buna MAC adresi denir.</p>
+      <p><strong>MAC Adresiyle 3 Şekilde Seslenebilirsin:</strong></p>
+      <ol>
+        <li><strong>Unicast (Birebir):</strong> Sadece tek bir kişinin MAC adresini yazıp ona gönderirsin.</li>
+        <li><strong>Broadcast (Anons):</strong> Bu, “Ağdaki HERKES beni dinlesin!” demektir. (Örn.: DHCP ile IP isterken kullanılır.)</li>
+        <li><strong>Multicast (Grup Mesajı):</strong> Sadece belirli bir gruba üye olan cihazlar mesajı alır.</li>
+      </ol>
+
+      <h3><strong>9.6. Kabloda Kavgasız Sıra Bekleme (CSMA/CD) ve Hub vs. Switch</strong></h3>
+      <p>Eskiden bir kabloyu birden fazla bilgisayar birlikte kullanıyordu. Aynı anda veri göndermeye çalışırlarsa çarpışma (collision) oluşuyordu.</p>
+      <p>Bunu önlemek için CSMA/CD adlı yöntem kullanıldı.</p>
+      <p>Bunu karanlık bir odadaki sohbet gibi düşün:</p>
+      <ol>
+        <li>Önce ortamı dinle. Konuşan biri var mı?</li>
+        <li>Biri konuşuyorsa bekle.</li>
+        <li>Ortam boşsa konuşmaya başla.</li>
+        <li>Eğer tam sen konuşurken başka biri de konuşursa (çarpışma olursa):
+          <ul>
+            <li>İkiniz de hemen durun.</li>
+            <li>Herkesin çarpışmayı anlaması için kısa bir Jam sinyali gönderilir.</li>
+            <li>Sonra ikiniz de farklı sürelerde bekleyip tekrar konuşmayı denersiniz.</li>
+          </ul>
+        </li>
+      </ol>
+      <p><strong>Kısacası:</strong> Önce dinle → Boşsa gönder → Çarpışma olursa dur → Bekle → Tekrar dene.</p>
+
+      <h4><strong>Hub ve Switch Farkı (Neden Switch Kullanıyoruz?)</strong></h4>
+      <div class="two">
+        <div>
+          <h4><strong>Hub (Basit Cihaz)</strong></h4>
+          <p>Hub, OSI'nin 1. katmanında (Fiziksel Katman) çalışır.</p>
+          <ul>
+            <li>Bir porttan gelen veriyi tüm portlara gönderir.</li>
+            <li>Hangi bilgisayara gideceğini bilmez.</li>
+            <li>Bu yüzden bütün bilgisayarlar aynı çarpışma alanını (Collision Domain) paylaşır.</li>
+            <li>Bir bilgisayar veri gönderirken diğerleri beklemek zorunda kalabilir.</li>
+          </ul>
+        </div>
+        <div>
+          <h4><strong>Switch (Akıllı Cihaz)</strong></h4>
+          <p>Switch, OSI'nin 2. katmanında (Veri Bağı Katmanı) çalışır.</p>
+          <ul>
+            <li>Bilgisayarların MAC adreslerini öğrenir.</li>
+            <li>Veriyi sadece gitmesi gereken bilgisayara gönderir.</li>
+            <li>Her port ayrı bir çarpışma alanıdır.</li>
+            <li>Bir portta oluşan çarpışma diğer portları etkilemez.</li>
+            <li>Aynı anda birden fazla bilgisayar veri alışverişi yapabilir (Full Duplex).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3><strong>9.7. Ethernet Zaman Kavramları (Milisaniyelerin Hesabı)</strong></h3>
+      <p><strong>Latency (Gecikme):</strong> Bir verinin kaynaktan çıkıp hedefe ulaşana kadar yolda geçirdiği süredir.</p>
+
+      <h3><strong>9.8. ARP Protokolü (IP'yi Biliyorum, Peki MAC Adresi Ne?)</strong></h3>
+      <p>Diyelim ki elinde arkadaşının adı (IP adresi) var ama aynı binada hangi masada oturduğunu (MAC adresini) bilmiyorsun. Ethernet kablosu ise MAC adresi olmadan paketi gönderemez! İşte bu noktada ARP (Address Resolution Protocol) devreye girer.</p>
+      <h4><strong>Proxy ARP Nedir?</strong></h4>
+      <p>Bazen bir bilgisayar, başka bir ağdaki IP için yanlışlıkla kendi ağının içinde “Bu IP'nin MAC'i ne?” diye ARP sorusu sorabilir. Normalde cevap alamaz ama Router (Proxy ARP özelliğiyle) araya girer ve “O istediğin kişi dışarıda ama sen paketi bana getir, ben iletirim.” diyerek kendi MAC adresini cevap olarak verir!</p>
     </section>
     <div style="height:4rem"></div>
   </main>
