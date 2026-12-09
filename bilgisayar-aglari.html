@@ -80,7 +80,7 @@ button{font:inherit}
 .unit ul,.unit ol{padding-left:20px;margin:0 0 1.15rem}
 .unit li{margin-bottom:8px}
 .unit strong{color:var(--text);font-weight:500}
-#unit8 strong,#unit9 strong{font-weight:700}
+#unit7 strong,#unit8 strong,#unit9 strong{font-weight:700}
 .unit em{color:var(--sub)}
 .unit dl{margin:0}
 .unit dt{font-weight:700;margin-top:1rem;color:var(--text)}
@@ -193,9 +193,10 @@ button{font:inherit}
       <a class="nav-item" href="#guvenlik"><span class="nav-item-num">12</span>Ağ Güvenliği</a>
       <div class="nav-section-label">IPv4 Adresleme ve Alt Ağlar</div>
       <a class="nav-item" href="#unit6"><span class="nav-item-num">13</span>Bölüm 6: IPv4 Adresleme</a>
-      <div class="nav-section-label">Fiziksel Katman ve Ethernet</div>
-      <a class="nav-item" href="#unit8"><span class="nav-item-num">14</span>Bölüm 8: Fiziksel Katman</a>
-      <a class="nav-item" href="#unit9"><span class="nav-item-num">15</span>Bölüm 9: Ethernet</a>
+      <div class="nav-section-label">Data Link, Fiziksel Katman ve Ethernet</div>
+      <a class="nav-item" href="#unit7"><span class="nav-item-num">14</span>Bölüm 7: Data Link Katmanı</a>
+      <a class="nav-item" href="#unit8"><span class="nav-item-num">15</span>Bölüm 8: Fiziksel Katman</a>
+      <a class="nav-item" href="#unit9"><span class="nav-item-num">16</span>Bölüm 9: Ethernet</a>
     </nav>
   </aside>
 
@@ -945,6 +946,144 @@ button{font:inherit}
         <li><strong>QoS (Servis Kalitesi) – Flow Etiketleme:</strong> Trafikte öncelik sırası yapmaktır. Örneğin canlı video/oyun paketlerini “öncelikli akış” olarak etiketleyip, dosya indirme paketlerinin önüne geçirir (donma olmaz).</li>
         <li><strong>Entegre Güvenlik – Authentication:</strong> Güvenlik iyileştirildi.</li>
       </ol>
+    </section>
+
+    <section class="unit" id="unit7">
+      <h2><strong>Bölüm 7: Data Link Katmanı</strong></h2>
+
+      <h3><strong>7.1. Data Link Katmanının Görevleri</strong></h3>
+      <p>Bu katmanın 3 temel görevi vardır:</p>
+      <ol>
+        <li><strong>Paketleri Frame'lere yerleştirmek:</strong> Üst katmandan (Network katmanından) gelen IP paketini alır, başına ve sonuna bilgiler ekleyerek Frame (Çerçeve) adı verilen yeni bir pakete dönüştürür.</li>
+        <li><strong>İletim ortamına geçişi kontrol etmek:</strong> Kablo veya Wi-Fi kalabalıksa “Şu an sen gönder, sen bekle.” diyerek ortama çıkışı yönetir.</li>
+        <li><strong>Hata Tespiti (Error Detection) yapmak:</strong> Veri yolda elektriksel parazit yüzünden bozulduysa bunu yakalar.</li>
+      </ol>
+
+      <h4><strong>7.1.1. Frame Oluşturma ve Ortama Bağlantı</strong></h4>
+      <p>Data Link katmanı, eline gelen veriyi (Packet / Data) doğrudan kabloya atmaz; etrafını sarar:</p>
+      <ul>
+        <li><strong>Başlık (Header):</strong> Ön tarafa eklenir. “Dikkat, yeni bir frame başlıyor!” bitlerini ve adresleri içerir.</li>
+        <li><strong>Veri (Packet/Data):</strong> Ortada taşınır.</li>
+        <li><strong>Kuyruk (Trailer):</strong> Arka tarafa eklenir. “Frame burada bitti.” bitlerini ve hata kontrol bilgisini içerir.</li>
+      </ul>
+      <h4><strong>Bu işi cihazda kim yapar? — NIC (Ağ Kartı)</strong></h4>
+      <p>Bilgisayarındaki Ethernet girişi veya Wi-Fi kartı <strong>NIC (Network Interface Card)</strong>'tır. NIC iki parçadan oluşur:</p>
+      <ul>
+        <li><strong>Donanım:</strong> Kabloyu taktığın veya sinyali yayan fiziksel parça.</li>
+        <li><strong>Yazılım:</strong> Hata kontrolünü yapan, veriyi sinyale uygun bitlere dönüştüren sürücü kısmı.</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>Çok Kritik Kural (“Ortam değiştikçe Frame Header değişir”):</strong> Evindeki laptoptan Wi-Fi ile modeme bir fotoğraf attığını düşün. Laptop, Wi-Fi kurallarına uygun bir Frame hazırlar. Modem o fotoğrafı fiber/bakır kabloyla dışarı çıkarırken eski Wi-Fi zarfını yırtar ve kablo/WAN kurallarına uygun yepyeni bir Frame içine koyar. Yani yolun türü (ortam) değiştikçe zarf (Header) da değişir!</p>
+      </div>
+
+      <div class="warn-box">
+        <p><strong>Önemli:</strong> Bu kısmın sınavda çıkabileceği söylendi.</p>
+      </div>
+      <p>Windows'ta komut satırına <code>ipconfig</code> yazdığında ağ kartının bilgileri gelir.</p>
+      <p><strong>Örneğin:</strong></p>
+      <p><code>IPv4 Address . . . . . : 192.168.1.25</code></p>
+      <p>Bu adresi görüyorsan bilgisayarının bir IP adresi vardır. Bu genellikle şu anlama gelir:</p>
+      <ul>
+        <li>Bilgisayar, ağdaki DHCP sunucusundan otomatik olarak IP adresi almıştır.</li>
+      </ul>
+      <h4><strong>Peki, 169 ile başlayan IP ne demek?</strong></h4>
+      <p>Eğer <code>IPv4 Address . . . : 169.254.x.x</code> görüyorsan bu normal değildir.</p>
+      <p><strong>Bunun anlamı:</strong></p>
+      <ul>
+        <li>Bilgisayar DHCP sunucusundan IP alamadı.</li>
+      </ul>
+      <p>Yani bilgisayar şöyle düşünür:</p>
+      <div class="highlight-box">
+        <p>“Ben IP istedim ama bana kimse vermedi. O zaman kendime geçici bir IP vereyim.”</p>
+      </div>
+      <p><strong>Bunu yapan mekanizmanın adı:</strong> APIPA (Automatic Private IP Addressing).</p>
+
+      <h4><strong>7.1.2. Data Link Katmanı Standartları</strong></h4>
+      <p>Dünyadaki farklı markaların (Apple, Cisco, TP-Link vb.) birbiriyle konuşabilmesi için uluslararası kuruluşlar kurallar ve standartlar koymuştur.</p>
+      <div class="info-box">
+        <p><strong>IEEE kısımları sınavda gelebilir, dendi.</strong></p>
+      </div>
+      <p><strong>IEEE:</strong> Günlük hayatta en çok duyduklarımız buradadır:</p>
+      <ul>
+        <li><strong>802.2:</strong> LLC (Mantıksal Bağlantı Kontrolü)</li>
+        <li><strong>802.3:</strong> Ethernet (kablolu ağ)</li>
+        <li><strong>802.5:</strong> Token Ring (halka ağ); günümüzde kullanılmıyor.</li>
+        <li><strong>802.11:</strong> Wireless LAN (Wi-Fi)</li>
+      </ul>
+
+      <h4><strong>7.1.3. Media Access Control (Ortam Erişim Kontrolü)</strong></h4>
+      <ul>
+        <li><strong>MAC Adresi (Media Access Control Address):</strong> Ağdaki cihazların ağ kartında yazan adreslerdir.</li>
+        <li><strong>Switch (Anahtar):</strong> Veriyi aynı ağ içindeki cihazlara iletir. MAC adreslerine göre yönlendirme yapar.</li>
+      </ul>
+      <p>Aynı kabloyu veya Wi-Fi kanalını birden fazla cihaz kullanıyorsa, “Kim ne zaman konuşacak?” sorusuna cevap veren kurallardır.</p>
+      <p><strong>Burada iki kavram bilinmelidir:</strong></p>
+      <ul>
+        <li><strong>Media Sharing:</strong> Cihazların ortak yolu (kablo/havayı) nasıl paylaşacağı.</li>
+        <li><strong>Topology:</strong> Cihazların birbirine bağlantı görünümü.</li>
+      </ul>
+
+      <h4><strong>A) Paylaşılmış Ortamlarda 2 Erişim Yöntemi</strong></h4>
+      <ol>
+        <li><strong>Controlled Access (Kontrollü Erişim) — “Sıra Numarası Sistemi”:</strong>
+          <p>Her cihaza konuşması için belirli bir zaman/sıra atanır. Bir cihaz veri gönderirken diğerleri sırasını bekler.</p>
+          <p><strong>Örnek:</strong> Toplantıda söz hakkı mikrofonunu elden ele gezdirmek gibidir. Mikrofon kimdeyse o konuşur.</p>
+          <p><strong>En büyük avantajı:</strong> Kimse aynı anda konuşmadığı için çarpışma (collision) asla olmaz. (Not: Token Ring bu mantıkla çalışır.)</p>
+        </li>
+        <li><strong>Contention-Based Access (Yarışma Esaslı Erişim) — “Boşluğu Yakalayan Konuşur”:</strong>
+          <p>Sıra veya zamanlama yoktur. Veri göndermek isteyen herkes aynı anda yola atlamaya çalışır. Bu yüzden ortamda kaos ve çarpışma (collision) olabilir (iki kişinin aynı anda konuşmaya başlayıp seslerin karışması gibi).</p>
+          <p><strong>Kaosu çözmek için CSMA ailesi kullanılır:</strong></p>
+          <ul>
+            <li><strong>CSMA Mantığı:</strong> “Konuşmadan önce odayı dinle; sessizse konuş, doluysa rastgele biraz bekle.”</li>
+            <li><strong>CSMA/CD (Ethernet / kablo kullanır):</strong> Dinle → Boşsa gönder. Tam o anda başka biri de gönderip çarpışma olursa herkesi uyaran bir çarpışma sinyali yolla; ikiniz de durup rastgele bir süre bekleyin. (CD = Collision Detection / Çarpışma Algılama)</li>
+            <li><strong>CSMA/CA (802.11 Wireless / Wi-Fi kullanır):</strong> Havada çarpışmayı yakalamak zordur. Bu yüzden dinle → Boşsa önce “Arkadaşlar, ben şimdi veri yollayacağım, karışmayın.” diye küçük bir bilgi paketi yolla, ardından asıl veriyi gönder. (CA = Collision Avoidance / Çarpışma Önleme)</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h4><strong>B) Paylaşılmayan Ortamlar (Sadece 2 Cihaz Varsa)</strong></h4>
+      <p><strong>Point-to-Point (Noktadan Noktaya)</strong> bağlantılarda kablonun bir ucunda sadece A, diğer ucunda sadece B vardır. Başka kimse olmadığı için çarpışma olmaz. Burada iki çalışma şekli vardır:</p>
+      <ul>
+        <li><strong>Full Duplex:</strong> İki taraf aynı anda hem gönderip hem alabilir. (Telefon konuşması veya çift şeritli otoban gibi.)</li>
+        <li><strong>Half Duplex:</strong> Bir taraf konuşurken diğeri sadece dinler; aynı anda konuşamazlar. (Telsiz konuşması veya tek şeritli köprü gibi: “Tamam.” demeden öteki konuşamaz.)</li>
+      </ul>
+
+      <h4><strong>7.1.4. Fiziksel ve Mantıksal Topoloji</strong></h4>
+      <ul>
+        <li><strong>Fiziksel Topoloji:</strong> Odadaki kabloların ve cihazların gözle görülen gerçek yerleşim şeklidir (kablo duvardan nereye gidiyor?).</li>
+        <li><strong>Mantıksal Topoloji:</strong> Verinin (Frame'in) ağda gerçekte izlediği yoldur (kim kime nasıl ulaşıyor?). Data Link katmanı mantıksal topoloji ile ilgilenir.</li>
+      </ul>
+      <p>3 temel topoloji türü vardır:</p>
+      <ol>
+        <li><strong>Point-to-Point (Noktadan Noktaya):</strong> Sadece 2 cihaz vardır; Frame ikisi arasında gidip gelir. (Full Duplex ise aynı anda iki yönde de Frame akar.)
+          <ul>
+            <li><strong>Logical Point-to-Point:</strong> İki ofisiniz arasında doğrudan tek kablo yokmuş gibi görünse de aradaki bağlantı ISP'nin (Türk Telekom vb.) dev ağının içinden geçer. ISP arka planda size özel bir Virtual Circuit (Sanal Devre) kurar ve iki ucu sanki tek kabloyla bağlıymış gibi çalıştırır.</li>
+          </ul>
+        </li>
+        <li><strong>Multi-Access (Çoklu Erişim):</strong> Birden fazla cihaz aynı ağı/ortamı paylaşır (örneğin bir ofisteki switch/hub'a bağlı 20 bilgisayar). Ortama kimin gireceğine yukarıdaki yöntemler (CSMA/CD, CSMA/CA veya Token Passing) karar verir.</li>
+        <li><strong>Ring (Halka):</strong> Cihazlar halka gibi birbirine bağlıdır. Frame, halka üzerindeki bütün noktalara uğraya uğraya dolaşıp hedefine ulaşır.</li>
+      </ol>
+
+      <h3><strong>7.2.1. Adresleme</strong></h3>
+      <p>Data Link adresleri (MAC adresi gibi) sadece yerel ağ içinde paketi doğru cihaza teslim etmek için kullanılır.</p>
+      <ul>
+        <li><strong>Multi-Access ağlarda adresleme şarttır:</strong> Çünkü ortamda 50 bilgisayar vardır; hangisine gittiği yazılmazsa kimse üstüne alınmaz. Ethernet ağlarında bunun için MAC adresi kullanılır.</li>
+        <li><strong>Point-to-Point ağlarda adresleme şart değildir:</strong> Çünkü hattın ucunda zaten senden başka tek bir cihaz vardır; başka kime gidecek ki?</li>
+      </ul>
+
+      <h3><strong>7.2.2. Data-Link Layer Protokolleri</strong></h3>
+      <p>Bu katmanda çalışan başlıca 5 protokol vardır:</p>
+      <ol>
+        <li><strong>Ethernet</strong> (Yerel ağların kralı)</li>
+        <li><strong>PPP</strong> (Point-to-Point Protocol)</li>
+        <li><strong>HDLC</strong> (High-Level Data Link Control)</li>
+        <li><strong>Frame Relay</strong> (FR)</li>
+        <li><strong>ATM</strong> (Asynchronous Transfer Mode)</li>
+      </ol>
+      <h4><strong>1. Ethernet (LAN Protokolü)</strong></h4>
+      <p>Evde, okulda, iş yerinde en yaygın kullanılan yerel ağ protokolüdür. IEEE 802.2 ve 802.3 standartlarıyla tanımlanır. <strong>Connectionless (bağlantısız)</strong> bir protokoldür (göndermeden önce karşıyla oturum açıp selamlaşmaz, direkt yollar).</p>
+      <h4><strong>2. PPP – Point-to-Point Protokolü (WAN Protokolü)</strong></h4>
+      <p>İki nokta arasında (örneğin iki uzak router arasında) seri WAN hatları üzerinden veri taşır. Ethernet'in aksine, iki uç arasında önce oturum kurulmasına dayalıdır.</p>
     </section>
 
     <section class="unit" id="unit8">
