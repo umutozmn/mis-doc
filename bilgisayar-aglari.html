@@ -80,6 +80,7 @@ button{font:inherit}
 .unit ul,.unit ol{padding-left:20px;margin:0 0 1.15rem}
 .unit li{margin-bottom:8px}
 .unit strong{color:var(--text);font-weight:500}
+#unit8 strong,#unit9 strong{font-weight:700}
 .unit em{color:var(--sub)}
 .unit dl{margin:0}
 .unit dt{font-weight:700;margin-top:1rem;color:var(--text)}
@@ -192,8 +193,9 @@ button{font:inherit}
       <a class="nav-item" href="#guvenlik"><span class="nav-item-num">12</span>Ağ Güvenliği</a>
       <div class="nav-section-label">IPv4 Adresleme ve Alt Ağlar</div>
       <a class="nav-item" href="#unit6"><span class="nav-item-num">13</span>Bölüm 6: IPv4 Adresleme</a>
-      <div class="nav-section-label">Ethernet</div>
-      <a class="nav-item" href="#unit9"><span class="nav-item-num">14</span>Bölüm 9: Ethernet</a>
+      <div class="nav-section-label">Fiziksel Katman ve Ethernet</div>
+      <a class="nav-item" href="#unit8"><span class="nav-item-num">14</span>Bölüm 8: Fiziksel Katman</a>
+      <a class="nav-item" href="#unit9"><span class="nav-item-num">15</span>Bölüm 9: Ethernet</a>
     </nav>
   </aside>
 
@@ -945,93 +947,224 @@ button{font:inherit}
       </ol>
     </section>
 
+    <section class="unit" id="unit8">
+      <h2><strong>Bölüm 8: OSI Fiziksel Katmanı</strong></h2>
+
+      <h3><strong>Fiziksel Katmanın 3 Temel Görevi:</strong></h3>
+      <ol>
+        <li><strong>Verinin iletilmesi için fiziksel bağlantıları sağlamak.</strong></li>
+        <li><strong>Sinyal kodlaması yapmak</strong> (1 ve 0'ları elektrik, ışık veya radyo dalgasına çevirmek).</li>
+        <li><strong>Senkronizasyonu sağlamak</strong> (gönderici ile alıcının aynı hızda ve ritimde anlaşmasını sağlamak).</li>
+      </ol>
+
+      <h3><strong>Fiziksel Katmanın İhtiyaç Duyduğu 4 Eleman:</strong></h3>
+      <ul>
+        <li><strong>Fiziksel ortam ve konnektörler:</strong> Bakır kablo, fiber kablo veya kablosuz (wireless) ortam ve bunların uçlarındaki fişler/prizler.</li>
+        <li><strong>Ortamda bitlerin gösterimi:</strong> 1 ve 0'ların kabloda nasıl temsil edileceği.</li>
+        <li><strong>Verileri kodlama:</strong> Hataları azaltmak için bitlerin özel kurallarla sinyale dönüştürülmesi.</li>
+        <li><strong>Gönderici ve alıcı donanımları (Transmitter – Receiver):</strong> Ağ kartının (NIC) içinde sinyali yollayan ve yakalayan donanım parçaları.</li>
+      </ul>
+
+      <h3><strong>Fiziksel Katman Standartları</strong></h3>
+      <p>Dünyanın her yerinde üretilen kabloların ve cihazların birbiriyle sorunsuz çalışabilmesi için ortak kurallar gerekir.</p>
+      <p><strong>Bu standartları belirleyen başlıca kuruluşlar:</strong></p>
+      <ul>
+        <li><strong>ISO</strong> (The International Organization for Standardization)</li>
+        <li><strong>IEEE</strong> (The Institute of Electrical and Electronics Engineers)</li>
+        <li><strong>ANSI</strong> (The American National Standards Institute)</li>
+        <li><strong>ITU</strong> (The International Telecommunication Union)</li>
+        <li><strong>EIA/TIA</strong> (The Electronics Industry Alliance / Telecommunications Industry Association)</li>
+        <li><strong>FCC</strong> (Federal Communication Commission)</li>
+      </ul>
+
+      <h4><strong>Standartlar Neleri Tanımlar?</strong></h4>
+      <ul>
+        <li><strong>Fiziksel ve elektriksel kurallar:</strong> Kablonun içindeki bakır ne kadar kalın olacak? İçinden en fazla kaç volt elektrik geçecek?</li>
+        <li><strong>Mekanik kurallar:</strong> Fişin (konektörün) şekli nasıl olacak? İçinde kaç tane iğne (pin) bulunacak ve tırnağı nerede duracak?</li>
+        <li><strong>Sinyal oluşturma:</strong> 1 ve 0'lar elektrik/ışık dalgasına tam olarak nasıl dönüştürülecek?</li>
+        <li><strong>Kontrol kuralları:</strong> Bağlantı koptuğunda veya sinyal bozulduğunda ne olacak?</li>
+      </ul>
+
+      <h3><strong>Sinyalleme ve Kodlama (1 ve 0'ları Nasıl Yollarız?)</strong></h3>
+      <p>Kablonun cinsine göre elimizde 3 çeşit enerji (sinyal) vardır:</p>
+      <ol>
+        <li><strong>Bakır kablo varsa:</strong> Elektrik sinyali.</li>
+        <li><strong>Fiber optik kablo varsa:</strong> Işık sinyali.</li>
+        <li><strong>Kablosuz (Wi-Fi) ise:</strong> Havada uçan elektromanyetik radyo dalgaları.</li>
+      </ol>
+      <p>Burada iki kavramı birbirine karıştırmamak lazım:</p>
+      <div class="grid2">
+        <div class="card">
+          <p><strong>Sinyalleme:</strong> İletişim kurmak için enerjiyi (elektriği, ışığı) kullanma eyleminin kendisidir. (Karanlıkta arkadaşına el feneri tutman sinyallemedir.)</p>
+        </div>
+        <div class="card">
+          <p><strong>Kodlama (Modülasyon):</strong> O enerjiyi anlamlı bir veriye dönüştürmek için üzerine kural koymaktır. (Arkadaşına “Feneri 1 kere yakıp söndürürsem gel, 2 kere yakıp söndürürsem bekle.” demen kodlamadır.)</p>
+        </div>
+      </div>
+
+      <h4><strong>Sinyaller İki Şekilde Üretilir:</strong></h4>
+      <div class="grid2">
+        <div class="card">
+          <p><strong>Analog (Örneksel) Sinyal:</strong> Kesintisiz, dalga gibi yumuşakça alçalıp yükselen sinyallerdir. Tıpkı bir odanın ışığını kademeli olarak açıp kısan çevirmeli anahtar (dimmer) veya insan sesinin dalgalanması gibidir.</p>
+        </div>
+        <div class="card">
+          <p><strong>Sayısal (Digital) Sinyal:</strong> Arada ara değer yoktur, ya vardır ya yoktur! Normal bir lamba düğmesi gibi düşün: Ya AÇIK (1), ya KAPALI (0). Bilgisayar ağları veriyi işte bu keskin elektrik veya ışık darbeleriyle (pulslarla) taşır.</p>
+        </div>
+      </div>
+
+      <p>Bir dijital sinyale yakından baktığımızda iki ölçü görürüz:</p>
+      <ul>
+        <li><strong>Bit Zamanı (Bit-time / T):</strong> Tek bir 1 veya tek bir 0 göndermek için harcanan süredir. (Örneğin feneri yakma süren 1 saniye ise, Bit-time = 1 sn'dir.)</li>
+        <li><strong>Genlik (Amplitude / A):</strong> Sinyalin yüksekliği, yani şiddetidir. (0 Volt ile +5 Volt arasındaki fark genliktir.)</li>
+      </ul>
+
+      <h3><strong>Peki Bu Bitler Neden Özel Şekilde Kodlanır?</strong></h3>
+      <p>Diyelim ki düz mantıkla bir kural koyduk: “+5 Volt = 1 olsun, 0 Volt = 0 olsun.” Şimdi arkadaşına arka arkaya on tane sıfır (0000000000) göndereceksin. Kabloda 10 bit boyunca hiç elektrik yok (0 Volt). Karşıdaki bilgisayar şaşırır: “Acaba kablo mu koptu, yoksa bana 9 tane mi sıfır yolladı, 10 tane mi, 11 tane mi?” Ritim kayar, senkronizasyon bozulur!</p>
+      <p>İşte mühendisler bu kafa karışıklığını çözmek için iki akıllıca yöntem geliştirmiş:</p>
+      <ul>
+        <li><strong>Manchester Kodlama</strong></li>
+        <li><strong>4B/5B Kodlama</strong></li>
+      </ul>
+
+      <h3><strong>Data Taşıma Kapasitesi (Hızımız Gerçekte Ne?)</strong></h3>
+      <p>İnternet sağlayıcın sana “100 Megabit hız veriyorum” der ama sen bir dosya indirirken hızının neden o kadar olmadığını merak edersin. İşte ağ mühendisliğinde hızı ölçen 3 farklı terim vardır:</p>
+      <ul>
+        <li><strong>Bandwidth (Bant Genişliği):</strong> “Hattın en fazla ne kadar hız taşıyabilir?”</li>
+        <li><strong>Throughput (Verim):</strong> Gerçek hayatta ağda yoğunluk olur, sinyal kaybı olur, cihazın yavaş olabilir. Bu yüzden 100 Mbps'lik hatta rağmen veri 90 Mbps hızla geçiyor olabilir. “Kablodan gerçekte ne kadar veri geçiyor?”</li>
+        <li><strong>Goodput (Net Faydalı Veri):</strong> Geçen 90 Mbps verinin hepsi dosyanın kendisi değildir. İçinde TCP/IP başlıkları, MAC adresleri vb. yer alır. Bunları çıkarınca elde kalan saf kullanıcı verisinin hızıdır.</li>
+      </ul>
+
+      <h3><strong>Fiziksel Ortam Türleri (Veri Hangi Yollardan Gider?)</strong></h3>
+      <p>Veriyi taşırken kablo olarak ya bakır ya da fiber optik kullanırız.</p>
+
+      <h4><strong>A. Bakır Kablolar ve Baş Belaları (Parazit ve Yanses)</strong></h4>
+      <p>Üç çeşit bakır kablo vardır:</p>
+      <ol>
+        <li><strong>UTP (Unshielded Twisted Pair – Korumasız Kablo):</strong> En ucuz ve en yaygın kablodur. Evimizde modemi PC'ye bağladığımız kablo genelde budur. Koruyucu zırhı olmayan bükümlü çift kablodur. Ucunda RJ-45 fiş olur.</li>
+        <li><strong>STP (Shielded Twisted Pair – Korumalı Kablo):</strong> UTP'nin zırhlı hâlidir. Dışarıdan gelen elektriksel parazitleri azaltır. Ucunda yine RJ-45 vardır.</li>
+        <li><strong>Koaksiyel Kablo:</strong> Günümüzde televizyon anteni ve uydu sistemlerinde kullanılır. Ucunda çevirmeli metal BNC konnektör olur.</li>
+      </ol>
+      <h4><strong>Bakır Kabloların İki Büyük Düşmanı Vardır:</strong></h4>
+      <ul>
+        <li><strong>Dış Elektromanyetik Parazit:</strong> Bakır kablodan elektrik geçtiği için dışarıdaki güçlü elektrik ve manyetik alanlardan etkilenebilir. Bu yüzden ağ kablolarını asla <strong>floresan lambaların, asansör/fabrika elektrik motorlarının ve radyo vericilerinin</strong> hemen dibinden geçirmeyiz.</li>
+        <li><strong>Crosstalk (Yanses):</strong> Bir ağ kablosunun içinde <strong>8 ince bakır tel vardır.</strong> Bir telden geçen manyetik etki yanındaki teli etkileyebilir ve sinyal diğer tele karışır. (Yan yana duran iki kişinin telefonla konuşurken seslerinin birbirinin mikrofonuna karışması gibi düşün.)</li>
+      </ul>
+
+      <h4><strong>B. UTP Kablo Nasıl Bağlanır? (Düz mü, Çapraz mı, Konsol mu?)</strong></h4>
+      <ul>
+        <li><strong>Straight-through (Düz Kablo):</strong> Farklı cihazları bağlarken kullanılır. Örneğin: PC-switch, switch-router.</li>
+        <li><strong>Crossover (Çapraz Kablo):</strong> Aynı tür cihazları bağlarken kullanılır. PC-PC, Switch-Switch.</li>
+        <li><strong>Rollover (Konsol Kablosu):</strong> Cihazı <strong>yönetmek ve ayar yapmak</strong> için kullanılır.</li>
+      </ul>
+
+      <h4><strong>C. Fiber Optik Kablolar (Işık Hızında İletişim)</strong></h4>
+      <p>Bakır kablolarda veri <strong>elektrikle</strong> taşınır.<br>Fiber optik kablolarda ise veri <strong>ışıkla</strong> taşınır.</p>
+      <div class="grid2">
+        <div class="card">
+          <h4><strong>Avantajları</strong></h4>
+          <ol>
+            <li>Çok uzak mesafelere veri gönderir.</li>
+            <li>Çok hızlıdır.</li>
+            <li>Parazitten etkilenmez.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h4><strong>Dezavantajları</strong></h4>
+          <ul>
+            <li>Pahalıdır.</li>
+            <li>Kurulumu zordur.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="unit" id="unit9">
       <h2><strong>Bölüm 9: Ethernet</strong></h2>
 
       <h3><strong>9.1. Ethernet Bilgisayarın Neresinde Çalışır?</strong></h3>
-      <p>Ethernet, OSI modelinin en altındaki ilk iki katmanda (Fiziksel ve Veri Bağı) iş yapar.</p>
+      <p><strong>Ethernet</strong>, <strong>OSI modelinin en altındaki ilk iki katmanda (Fiziksel ve Veri Bağı)</strong> iş yapar.</p>
       <ol>
-        <li><strong>1. Katman (Fiziksel):</strong> Verinin kablodan geçme kurallarını belirler.</li>
-        <li><strong>2. Katman (Veri Bağı):</strong> Bu katmanda veriler frame hâline getirilir ve ağda gönderilmeye hazırlanır.</li>
+        <li><strong>1. Katman (Fiziksel):</strong> Verinin <strong>kablodan geçme kurallarını</strong> belirler.</li>
+        <li><strong>2. Katman (Veri Bağı):</strong> Bu katmanda veriler <strong>frame</strong> hâline getirilir ve ağda gönderilmeye hazırlanır.</li>
       </ol>
-      <p>Ethernet, bu 2. katmandaki işi iki arkadaşa bölmüştür:</p>
+      <p><strong>Ethernet</strong>, bu 2. katmandaki işi iki arkadaşa bölmüştür:</p>
       <ol>
-        <li><strong>LLC (Logical Link Control) Katmanı (Yazılımcı / Tercüman):</strong> Üst katmandan gelen veriyi alır ve hangi protokole ait olduğunu belirler.</li>
-        <li><strong>MAC Alt Katmanı (Donanımcı / Kurye):</strong> Veriyi kabloya gönderen ve trafiği yöneten kısımdır.</li>
+        <li><strong>LLC (Logical Link Control) Katmanı (Yazılımcı / Tercüman):</strong> Üst katmandan gelen veriyi alır ve <strong>hangi protokole ait olduğunu</strong> belirler.</li>
+        <li><strong>MAC Alt Katmanı (Donanımcı / Kurye):</strong> Veriyi kabloya gönderen ve <strong>trafiği yöneten</strong> kısımdır.</li>
       </ol>
 
       <h3><strong>9.2. Ethernet Nereden Çıktı ve Nasıl Gelişti?</strong></h3>
-      <p>Sonra bu telsiz mantığını kabloya uyarlayıp ilk Ethernet'i çıkarmışlar. Bugün o sistem gelişe gelişe saniyede 10 Gigabit hızlara ve şehir çapındaki ağlara (MAN) kadar büyümüş.</p>
+      <p>Sonra bu telsiz mantığını kabloya uyarlayıp ilk Ethernet'i çıkarmışlar. Bugün o sistem gelişe gelişe <strong>saniyede 10 Gigabit</strong> hızlara ve <strong>şehir çapındaki ağlara (MAN)</strong> kadar büyümüş.</p>
       <h4><strong>Eskiden nasıldı, şimdi nasıl oldu?</strong></h4>
       <ul>
-        <li><strong>Eski dönem (Bus / Otobüs Yapısı):</strong> Eskiden bütün bilgisayarlar tek bir kalın koaksiyel kabloya bağlanırdı.</li>
-        <li><strong>Yeni dönem (Star / Yıldız Yapısı):</strong> Daha sonra ağın ortasına Hub veya switch yerleştirilmeye başlandı.</li>
+        <li><strong>Eski dönem (Bus / Otobüs Yapısı):</strong> Eskiden bütün bilgisayarlar <strong>tek bir kalın koaksiyel kabloya</strong> bağlanırdı.</li>
+        <li><strong>Yeni dönem (Star / Yıldız Yapısı):</strong> Daha sonra ağın ortasına <strong>Hub veya switch</strong> yerleştirilmeye başlandı.</li>
       </ul>
 
       <h3><strong>9.3. Kabloda Trafik Kazası (Çarpışma) Nasıl Çözüldü?</strong></h3>
-      <p>Eskiden yıldız ağlarda ortada Hub denilen basit bir cihaz kullanılırdı. Hub'ın sorunu, bütün bilgisayarların aynı iletişim yolunu paylaşmasıydı. İki PC aynı anda veri göndermeye çalışsa sinyaller birbirine karışır ve çarpışma (collision) oluşurdu.</p>
+      <p>Eskiden yıldız ağlarda ortada <strong>Hub</strong> denilen basit bir cihaz kullanılırdı. Hub'ın sorunu, bütün bilgisayarların <strong>aynı iletişim yolunu</strong> paylaşmasıydı. İki PC <strong>aynı anda</strong> veri göndermeye çalışsa sinyaller birbirine karışır ve <strong>çarpışma (collision)</strong> oluşurdu.</p>
       <h4><strong>Çözüm: Switch</strong></h4>
-      <p>Switch, veriyi sadece gitmesi gereken bilgisayara gönderir.</p>
+      <p><strong>Switch</strong>, veriyi sadece gitmesi gereken bilgisayara gönderir.</p>
 
       <h3><strong>9.5. MAC Adresi Nedir? (Cihazın T.C. Kimlik Numarası)</strong></h3>
-      <p>Her bilgisayarın, telefonun veya ağ kartının benzersiz bir kimlik numarası vardır. Buna MAC adresi denir.</p>
+      <p>Her bilgisayarın, telefonun veya ağ kartının <strong>benzersiz bir kimlik numarası</strong> vardır. Buna <strong>MAC adresi</strong> denir.</p>
       <p><strong>MAC Adresiyle 3 Şekilde Seslenebilirsin:</strong></p>
       <ol>
-        <li><strong>Unicast (Birebir):</strong> Sadece tek bir kişinin MAC adresini yazıp ona gönderirsin.</li>
-        <li><strong>Broadcast (Anons):</strong> Bu, “Ağdaki HERKES beni dinlesin!” demektir. (Örn.: DHCP ile IP isterken kullanılır.)</li>
-        <li><strong>Multicast (Grup Mesajı):</strong> Sadece belirli bir gruba üye olan cihazlar mesajı alır.</li>
+        <li><strong>Unicast (Birebir):</strong> Sadece <strong>tek bir kişinin MAC adresini</strong> yazıp ona gönderirsin.</li>
+        <li><strong>Broadcast (Anons):</strong> Bu, <strong>“Ağdaki HERKES beni dinlesin!”</strong> demektir. (Örn.: <strong>DHCP ile IP isterken</strong> kullanılır.)</li>
+        <li><strong>Multicast (Grup Mesajı):</strong> Sadece <strong>belirli bir gruba üye olan cihazlar</strong> mesajı alır.</li>
       </ol>
 
       <h3><strong>9.6. Kabloda Kavgasız Sıra Bekleme (CSMA/CD) ve Hub vs. Switch</strong></h3>
-      <p>Eskiden bir kabloyu birden fazla bilgisayar birlikte kullanıyordu. Aynı anda veri göndermeye çalışırlarsa çarpışma (collision) oluşuyordu.</p>
-      <p>Bunu önlemek için CSMA/CD adlı yöntem kullanıldı.</p>
+      <p>Eskiden bir kabloyu birden fazla bilgisayar birlikte kullanıyordu. <strong>Aynı anda</strong> veri göndermeye çalışırlarsa <strong>çarpışma (collision)</strong> oluşuyordu.</p>
+      <p>Bunu önlemek için <strong>CSMA/CD</strong> adlı yöntem kullanıldı.</p>
       <p>Bunu karanlık bir odadaki sohbet gibi düşün:</p>
       <ol>
-        <li>Önce ortamı dinle. Konuşan biri var mı?</li>
-        <li>Biri konuşuyorsa bekle.</li>
-        <li>Ortam boşsa konuşmaya başla.</li>
-        <li>Eğer tam sen konuşurken başka biri de konuşursa (çarpışma olursa):
+        <li><strong>Önce ortamı dinle.</strong> Konuşan biri var mı?</li>
+        <li><strong>Biri konuşuyorsa bekle.</strong></li>
+        <li><strong>Ortam boşsa konuşmaya başla.</strong></li>
+        <li>Eğer tam sen konuşurken başka biri de konuşursa (<strong>çarpışma</strong> olursa):
           <ul>
-            <li>İkiniz de hemen durun.</li>
-            <li>Herkesin çarpışmayı anlaması için kısa bir Jam sinyali gönderilir.</li>
-            <li>Sonra ikiniz de farklı sürelerde bekleyip tekrar konuşmayı denersiniz.</li>
+            <li><strong>İkiniz de hemen durun.</strong></li>
+            <li>Herkesin çarpışmayı anlaması için kısa bir <strong>Jam sinyali</strong> gönderilir.</li>
+            <li>Sonra ikiniz de farklı sürelerde bekleyip <strong>tekrar konuşmayı denersiniz.</strong></li>
           </ul>
         </li>
       </ol>
-      <p><strong>Kısacası:</strong> Önce dinle → Boşsa gönder → Çarpışma olursa dur → Bekle → Tekrar dene.</p>
+      <p><strong>Kısacası:</strong> <strong>Önce dinle → Boşsa gönder → Çarpışma olursa dur → Bekle → Tekrar dene.</strong></p>
 
       <h4><strong>Hub ve Switch Farkı (Neden Switch Kullanıyoruz?)</strong></h4>
-      <div class="two">
-        <div>
+      <div class="grid2">
+        <div class="card">
           <h4><strong>Hub (Basit Cihaz)</strong></h4>
-          <p>Hub, OSI'nin 1. katmanında (Fiziksel Katman) çalışır.</p>
+          <p><strong>Hub</strong>, OSI'nin <strong>1. katmanında (Fiziksel Katman)</strong> çalışır.</p>
           <ul>
-            <li>Bir porttan gelen veriyi tüm portlara gönderir.</li>
+            <li>Bir porttan gelen veriyi <strong>tüm portlara</strong> gönderir.</li>
             <li>Hangi bilgisayara gideceğini bilmez.</li>
-            <li>Bu yüzden bütün bilgisayarlar aynı çarpışma alanını (Collision Domain) paylaşır.</li>
+            <li>Bu yüzden bütün bilgisayarlar <strong>aynı çarpışma alanını (Collision Domain)</strong> paylaşır.</li>
             <li>Bir bilgisayar veri gönderirken diğerleri beklemek zorunda kalabilir.</li>
           </ul>
         </div>
-        <div>
+        <div class="card">
           <h4><strong>Switch (Akıllı Cihaz)</strong></h4>
-          <p>Switch, OSI'nin 2. katmanında (Veri Bağı Katmanı) çalışır.</p>
+          <p><strong>Switch</strong>, OSI'nin <strong>2. katmanında (Veri Bağı Katmanı)</strong> çalışır.</p>
           <ul>
-            <li>Bilgisayarların MAC adreslerini öğrenir.</li>
+            <li>Bilgisayarların <strong>MAC adreslerini</strong> öğrenir.</li>
             <li>Veriyi sadece gitmesi gereken bilgisayara gönderir.</li>
-            <li>Her port ayrı bir çarpışma alanıdır.</li>
+            <li><strong>Her port ayrı bir çarpışma alanıdır.</strong></li>
             <li>Bir portta oluşan çarpışma diğer portları etkilemez.</li>
-            <li>Aynı anda birden fazla bilgisayar veri alışverişi yapabilir (Full Duplex).</li>
+            <li>Aynı anda birden fazla bilgisayar veri alışverişi yapabilir (<strong>Full Duplex</strong>).</li>
           </ul>
         </div>
       </div>
 
       <h3><strong>9.7. Ethernet Zaman Kavramları (Milisaniyelerin Hesabı)</strong></h3>
-      <p><strong>Latency (Gecikme):</strong> Bir verinin kaynaktan çıkıp hedefe ulaşana kadar yolda geçirdiği süredir.</p>
+      <p><strong>Latency (Gecikme):</strong> Bir verinin <strong>kaynaktan çıkıp hedefe ulaşana kadar</strong> yolda geçirdiği süredir.</p>
 
       <h3><strong>9.8. ARP Protokolü (IP'yi Biliyorum, Peki MAC Adresi Ne?)</strong></h3>
-      <p>Diyelim ki elinde arkadaşının adı (IP adresi) var ama aynı binada hangi masada oturduğunu (MAC adresini) bilmiyorsun. Ethernet kablosu ise MAC adresi olmadan paketi gönderemez! İşte bu noktada ARP (Address Resolution Protocol) devreye girer.</p>
+      <p>Diyelim ki elinde arkadaşının adı (<strong>IP adresi</strong>) var ama aynı binada hangi masada oturduğunu (<strong>MAC adresini</strong>) bilmiyorsun. Ethernet kablosu ise <strong>MAC adresi olmadan paketi gönderemez!</strong> İşte bu noktada <strong>ARP (Address Resolution Protocol)</strong> devreye girer.</p>
       <h4><strong>Proxy ARP Nedir?</strong></h4>
-      <p>Bazen bir bilgisayar, başka bir ağdaki IP için yanlışlıkla kendi ağının içinde “Bu IP'nin MAC'i ne?” diye ARP sorusu sorabilir. Normalde cevap alamaz ama Router (Proxy ARP özelliğiyle) araya girer ve “O istediğin kişi dışarıda ama sen paketi bana getir, ben iletirim.” diyerek kendi MAC adresini cevap olarak verir!</p>
+      <p>Bazen bir bilgisayar, başka bir ağdaki IP için yanlışlıkla kendi ağının içinde “Bu IP'nin MAC'i ne?” diye ARP sorusu sorabilir. Normalde cevap alamaz ama <strong>Router (Proxy ARP özelliğiyle)</strong> araya girer ve “O istediğin kişi dışarıda ama sen paketi bana getir, ben iletirim.” diyerek <strong>kendi MAC adresini</strong> cevap olarak verir!</p>
     </section>
     <div style="height:4rem"></div>
   </main>
