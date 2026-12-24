@@ -1,519 +1,290 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Arama Motoru Optimizasyonu dersi: SEO'ya giriş ve SEO terimleri.">
-<title>MIS Portal | Arama Motoru Optimizasyonu</title>
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0b1326;--surface:#121c33;--surface2:#172240;--border:#1e2c4a;--border2:#253660;
-  --text:#f0ede6;--sub:#7a8fb5;--muted:#3d527a;--accent:#c5a880;
-  --accent-dim:rgba(197,168,128,.15);--accent-border:rgba(197,168,128,.25);
-  --info-bg:rgba(59,130,246,.1);--info-text:#7ab4f5;--info-border:rgba(59,130,246,.2);
-  --success-bg:rgba(34,197,94,.08);--success-text:#6bcf8a;--success-border:rgba(34,197,94,.18);
-  --warn-bg:rgba(245,158,11,.08);--warn-text:#e8a83a;--warn-border:rgba(245,158,11,.2);
-  --danger-bg:rgba(239,68,68,.08);--danger-text:#f08080;--danger-border:rgba(239,68,68,.2);
-  --purple-bg:rgba(139,92,246,.08);--purple-text:#a78bfa;--purple-border:rgba(139,92,246,.2);
-  --sidebar-w:240px;
-}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
-.progress-bar{position:fixed;top:0;left:var(--sidebar-w);right:0;height:2px;background:var(--border);z-index:200}
-.progress-fill{height:100%;width:0;background:var(--accent);transition:width .1s}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:var(--sidebar-w);height:100vh;background:var(--surface);border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:100;overflow-y:auto}
-.sidebar::-webkit-scrollbar{width:3px}.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
-.sidebar-header{padding:28px 20px 20px;border-bottom:1px solid var(--border)}
-.sidebar-back{display:flex;align-items:center;gap:8px;text-decoration:none;font:10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--sub);text-transform:uppercase;margin-bottom:16px}
-.sidebar-back:hover{color:var(--accent)}
-.sidebar-course{font:9px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:6px}
-.sidebar-title{font:600 20px/1.2 'Crimson Pro',serif;color:var(--text)}
-.sidebar-nav{padding:16px 0 24px;flex:1}
-.nav-section-label{font:9px 'JetBrains Mono',monospace;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;padding:0 20px;margin:12px 0 6px}
-.nav-item{display:flex;align-items:center;gap:10px;padding:8px 20px;text-decoration:none;font-size:12.5px;color:var(--sub);transition:all .2s;border:0;border-left:2px solid transparent;cursor:pointer;background:none;width:100%;text-align:left;line-height:1.4}
-.nav-item:hover{color:var(--text);background:rgba(255,255,255,.03)}
-.nav-item.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-dim)}
-.nav-item-num{font:9px 'JetBrains Mono',monospace;color:var(--muted);flex-shrink:0;width:16px}
-.nav-item.active .nav-item-num{color:var(--accent);opacity:.7}
-.main{margin-left:var(--sidebar-w);flex:1;padding:64px 56px 120px;max-width:calc(920px + var(--sidebar-w));width:100%}
-.page-header{margin-bottom:58px;padding-bottom:30px;border-bottom:1px solid var(--border)}
-.page-kicker{font:10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-.page-title{font:300 46px/1.08 'Crimson Pro',serif;color:var(--text);letter-spacing:-.02em;margin:0}
-.page-sub{margin:10px 0 0;color:var(--sub);font-size:13px}
-.unit{margin-bottom:76px;padding:0;border:0;scroll-margin-top:36px;animation:fadeUp .5s ease both}
-.unit-heading{display:flex;align-items:flex-start;gap:20px;margin-bottom:30px}
-.unit-index{flex-shrink:0;width:auto;padding:6px 0 0;color:var(--accent);font:10px 'JetBrains Mono',monospace;letter-spacing:.15em}
-.unit-heading h2{font:400 32px/1.2 'Crimson Pro',serif;color:var(--text);letter-spacing:-.01em;margin:0}
-.unit-heading p{max-width:none;margin:7px 0 0;color:var(--sub);font-size:13px;line-height:1.7}
-.topic{margin:0}
-.topic-heading{display:flex;align-items:baseline;gap:12px;margin:34px 0 14px}
-.topic-heading .topic-no{font:9px 'JetBrains Mono',monospace;color:var(--muted);flex-shrink:0}
-.topic-heading h3{font:500 20px/1.35 'Crimson Pro',serif;letter-spacing:.01em;color:var(--accent);margin:0}
-.topic-heading::after{display:none}
-.note-panel{padding:16px 18px;background:var(--surface);border:1px solid var(--border);border-radius:8px}
-.note-panel p,.note-panel li{margin-bottom:8px;color:var(--sub);font-size:14px;line-height:1.72}
-.note-panel p:last-child,.note-panel li:last-child{margin-bottom:0}
-.note-panel strong{color:var(--text);font-weight:500}
-.note-panel ul{margin:8px 0 0;padding-left:18px}
-.note-panel ol{margin:0;padding-left:22px}
-.note-panel ol li{padding-left:4px;margin-bottom:12px}
-.note-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.note-columns .note-panel{height:100%}
-.note-label{display:inline-block;margin-bottom:8px;color:var(--accent);font:9px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
-.definition{border-left:2px solid var(--accent)}
-.short-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.short-list li{margin:0;padding:15px 17px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--sub);font-size:13.5px;line-height:1.7}
-.short-list li::before{content:"";display:block;width:18px;height:2px;margin-bottom:10px;background:var(--accent)}
-.term-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0;margin:0}
-.term{display:block;padding:16px 18px;border:1px solid var(--border);border-top:2px solid var(--border2);border-radius:8px;background:var(--surface)}
-.term:nth-child(even){background:var(--surface)}
-.term:first-child,.term:last-child{border-radius:8px}
-.term-name{margin-bottom:8px;color:var(--accent);font:600 17px/1.25 'Crimson Pro',serif}
-.term-name small{display:block;margin-top:4px;color:var(--muted);font:9px/1.55 'JetBrains Mono',monospace}
-.term-copy p,.term-copy li{margin:0;color:var(--sub);font-size:13px;line-height:1.72}
-.term-copy p+p{margin-top:7px}
-.term-copy ul{margin:7px 0 0;padding-left:18px}
-.term-copy li+li{margin-top:4px}
-.term-copy strong{color:var(--text)}
-.flow{display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;align-items:stretch;gap:7px;margin:14px 0}
-.flow-step{padding:14px 12px;text-align:center;background:var(--surface);border:1px solid var(--border2);border-radius:7px}
-.flow-step b{display:block;color:var(--text);font:500 15px 'Crimson Pro',serif}
-.flow-step span{display:block;margin-top:6px;color:var(--sub);font-size:12px;line-height:1.55}
-.flow-arrow{text-align:center;align-self:center;color:var(--accent);font-size:18px}
-.serp-demo p{font-size:11px;line-height:1.55;color:var(--sub)}
-.serp-figure{margin:16px 0 28px;padding:0;background:var(--surface2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
-.serp-figure figcaption{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--muted);font:9px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-.serp-demo{max-width:640px;margin:0 auto;padding:18px 22px}
-.serp-query{padding:10px 13px;margin-bottom:15px;background:var(--surface);border:1px solid var(--border2);border-radius:20px;color:var(--text);font-size:12px}
-.serp-query span{color:var(--accent);margin-right:8px}
-.serp-results{position:relative;padding:2px 39px 7px 0}
-.serp-results::before{content:"1";position:absolute;right:2px;top:31%;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--warn-text);border-radius:50%;color:var(--warn-text);font:12px 'JetBrains Mono',monospace}
-.serp-result{padding:10px 0;border-bottom:1px solid var(--border)}
-.serp-result:last-child{border-bottom:0}
-.serp-result small{display:block;margin-bottom:4px;color:var(--success-text);font-size:10px}
-.serp-result strong{display:block;margin-bottom:3px;color:var(--info-text);font-size:14px;font-weight:500}
-.serp-result p{margin:0;color:var(--sub);font-size:11px;line-height:1.55}
-.serp-organic{position:relative;margin-top:10px;padding:11px 39px 8px 0;border-top:1px solid var(--border)}
-.serp-organic::after{content:"2";position:absolute;right:2px;top:20px;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font:12px 'JetBrains Mono',monospace}
-.serp-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--sub);font-size:11px}
-.serp-legend span{display:flex;align-items:center;gap:7px}
-.serp-legend b{width:20px;height:20px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font:10px 'JetBrains Mono',monospace}
-.footer{padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font:10px 'JetBrains Mono',monospace}
-.footer a{color:var(--sub);text-decoration:none}.footer a:hover{color:var(--accent)}
-.mobile-toggle{display:none;position:fixed;top:16px;left:16px;width:40px;height:40px;background:var(--surface);border:1px solid var(--border);border-radius:8px;align-items:center;justify-content:center;cursor:pointer;z-index:200;color:var(--text)}
-@media(max-width:1000px){.main{padding-right:32px;padding-left:32px}}
-@media(max-width:768px){
-  .sidebar{transform:translateX(-100%);transition:transform .3s cubic-bezier(.16,1,.3,1)}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;padding:72px 20px 80px}
-  .mobile-toggle{display:flex}
-  .progress-bar{left:0}
-  .page-title{font-size:36px}
-  .note-columns,.short-list,.term-list{grid-template-columns:1fr}
-}
-@media(max-width:480px){
-  .main{padding:72px 18px 72px}
-  .unit-heading{gap:14px}
-  .unit-heading h2{font-size:28px}
-  .flow{grid-template-columns:1fr;gap:5px}
-  .flow-arrow{transform:rotate(90deg)}
-  .serp-demo{padding:14px}
-  .footer{flex-direction:column}
-}
-</style>
-<style>
-:root,
-:root:not([data-theme="alt"]),
-:root[data-theme="alt"] {
-  color-scheme: light;
-  --bg: #fff;
-  --surface: #fff;
-  --surface2: #f3f5fa;
-  --border: #dde2ee;
-  --border2: #cbd4e2;
-  --text: #111;
-  --sub: #333;
-  --muted: #68758a;
-  --accent: #0b1f4d;
-  --accent-dim: #f3f5fa;
-  --accent-border: #dde2ee;
-  --sidebar-w: 290px;
-  --sidebar-expanded-width: 290px;
-}
-
-html{scroll-behavior:smooth;scroll-padding-top:20px}
-body{min-height:100vh;background:var(--bg);color:var(--text);font:400 15px/1.7 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.layout{min-height:100vh}
-.sidebar{width:290px;height:100vh;background:#fff;border-right:1px solid #dde2ee;box-shadow:none}
-.sidebar-header{padding:24px 14px 20px;border-bottom:1px solid #dde2ee}
-.sidebar-back{margin:0 10px 18px;color:#333;font:500 12px/1.4 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:0;text-transform:none}
-.sidebar-back:hover{color:#0b1f4d}
-.sidebar-course{margin:0 10px 6px;color:#0b1f4d;font:600 11px/1.4 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.sidebar-title{margin:0 10px;color:#0b1f4d;font:700 17px/1.3 'Hanken Grotesk',system-ui,sans-serif}
-.sidebar-nav{padding:14px 0 24px}
-.nav-section-label{margin:12px 0 6px;padding:0 20px;color:#68758a;font:600 10px/1.4 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.08em}
-.nav-item{gap:10px;padding:7px 10px 7px 20px;border-left:3px solid transparent;color:#333;font:400 13px/1.4 'Hanken Grotesk',system-ui,sans-serif}
-.nav-item:hover{background:#f3f5fa;color:#0b1f4d}
-.nav-item.active{border-left-color:#0b1f4d;background:#f3f5fa;color:#0b1f4d;font-weight:600}
-.nav-item-num{width:22px;color:#68758a;font:600 11px/1 'Hanken Grotesk',system-ui,sans-serif}
-.nav-item.active .nav-item-num{color:#0b1f4d;opacity:1}
-.main{width:100%;max-width:900px;margin-left:290px;padding:56px 48px 120px}
-.page-header{margin-bottom:40px;padding:0 0 22px;border-bottom:0}
-.page-kicker{margin:0 0 8px;color:#0b1f4d;font:600 12px/1.4 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;text-transform:none}
-.page-title,
-:root:not([data-theme="alt"]) :is(h1,h2,h3,h4,h5,h6,.page-title,.unit-title,.sidebar-title,.topic-heading h3,.term-name,.cr-name),
-:root[data-theme="alt"] :is(h1,h2,h3,h4,h5,h6,.page-title,.unit-title,.sidebar-title,.topic-heading h3,.term-name,.cr-name){color:#0b1f4d;font-weight:700}
-:root:not([data-theme="alt"]) .unit-title,
-:root[data-theme="alt"] .unit-title{color:#fff!important}
-.page-title{margin:0;font:700 44px/1.1 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:-.02em}
-.unit{margin:0 0 56px;padding:0;scroll-margin-top:20px;animation:none}
-.unit-header{display:flex;align-items:center;gap:18px;margin:0 0 24px;padding:20px 24px;background:#0b1f4d;border-radius:12px}
-.unit-num-block{display:flex;flex-direction:column;align-items:center;gap:5px;flex:none}
-.unit-num{color:#fff;font:700 36px/1 'Hanken Grotesk',system-ui,sans-serif;opacity:.65}
-.unit-line{width:24px;height:2px;background:#fff;opacity:.45}
-.unit-title{margin:0;padding:0;border:0;color:#fff!important;font:700 22px/1.3 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:0}
-.unit-header .page-sub{margin:5px 0 0;color:#e5e9f2;font-size:13px;line-height:1.5}
-.unit-divider{display:none}
-.topic{margin:0 0 28px}
-.topic-heading{display:flex;align-items:baseline;gap:10px;margin:28px 0 12px;padding:0 0 8px;border-bottom:1px solid #dde2ee}
-.topic-heading .topic-no{color:#68758a;font:600 11px/1.3 'Hanken Grotesk',system-ui,sans-serif}
-.topic-heading h3{margin:0;color:#0b1f4d;font:700 19px/1.4 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:0}
-.note-panel{padding:15px 17px;border:1px solid #dde2ee;border-radius:10px;background:#fff}
-.note-panel p,.note-panel li{margin-bottom:8px;color:#222;font-size:14px;line-height:1.7}
-.note-panel p:last-child,.note-panel li:last-child{margin-bottom:0}
-.note-panel strong{color:#111;font-weight:700}
-.note-panel ul{margin:8px 0 0;padding-left:20px}
-.note-panel ol{margin:0;padding-left:22px}
-.note-panel ol li{padding-left:4px;margin-bottom:12px}
-.note-panel.definition{border-left:4px solid #0b1f4d;background:#f3f5fa}
-.note-columns{gap:12px}
-.note-label{margin-bottom:7px;color:#0b1f4d;font:700 11px/1.4 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
-.short-list{gap:12px}
-.short-list li{padding:15px 17px;border:1px solid #dde2ee;border-radius:10px;background:#fff;color:#222;font-size:14px;line-height:1.7}
-.short-list li::before{width:22px;height:3px;margin-bottom:9px;background:#0b1f4d}
-.term-list{gap:12px}
-.term{padding:16px 18px;border:1px solid #dde2ee;border-top:3px solid #0b1f4d;border-radius:10px;background:#fff}
-.term:nth-child(even){background:#fff}
-.term:first-child,.term:last-child{border-radius:10px}
-.term-name{margin:0 0 8px;color:#0b1f4d;font:700 17px/1.3 'Hanken Grotesk',system-ui,sans-serif}
-.term-name small{margin-top:4px;color:#68758a;font:500 11px/1.5 'Hanken Grotesk',system-ui,sans-serif}
-.term-copy p,.term-copy li{color:#222;font-size:13px;line-height:1.7}
-.term-copy strong{color:#111}
-.flow{gap:8px;margin:16px 0}
-.flow-step{padding:15px 13px;border:1px solid #dde2ee;border-radius:10px;background:#f3f5fa}
-.flow-step b{color:#0b1f4d;font:700 15px/1.4 'Hanken Grotesk',system-ui,sans-serif}
-.flow-step span{color:#333;font-size:13px;line-height:1.6}
-.flow-arrow{color:#0b1f4d}
-.serp-figure{margin:16px 0 28px;border:1px solid #dde2ee;border-radius:10px;background:#f3f5fa}
-.serp-figure figcaption{padding:10px 14px;border-bottom:1px solid #dde2ee;background:#0b1f4d;color:#fff;font:600 11px 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:.04em;text-transform:none}
-.serp-demo{padding:18px 22px}
-.serp-demo p{color:#333}
-.serp-query{background:#fff;border:1px solid #cbd4e2;color:#111}
-.serp-query span{color:#0b1f4d}
-.serp-results::before{border-color:#a52a2a;color:#a52a2a}
-.serp-result{border-bottom:1px solid #dde2ee}
-.serp-result small{color:#555}
-.serp-result strong{color:#0b1f4d;font-weight:700}
-.serp-result p{color:#333}
-.serp-organic{border-top:1px solid #dde2ee}
-.serp-organic::after{border-color:#0b1f4d;color:#0b1f4d}
-.serp-legend{color:#333}
-.footer{padding-top:20px;border-top:1px solid #dde2ee;color:#68758a;font:12px/1.5 'Hanken Grotesk',system-ui,sans-serif}
-.footer a{color:#0b1f4d;text-decoration:none}
-.footer a:hover{color:#333;text-decoration:underline}
-.mobile-toggle{top:12px;left:12px;width:40px;height:40px;background:#fff;border-color:#0b1f4d;color:#0b1f4d;box-shadow:0 4px 14px rgba(11,31,77,.12)}
-.sidebar-collapse-toggle{border-color:#dde2ee;background:#fff;color:#0b1f4d}
-.sidebar-collapse-toggle:hover{background:#f3f5fa;color:#0b1f4d}
-:focus-visible{outline:2px solid #0b1f4d;outline-offset:2px}
-@media(max-width:1000px){.main{padding-right:32px;padding-left:32px}}
-@media(max-width:768px){
-  .sidebar{transform:translateX(-100%);transition:transform .25s ease;z-index:300}
-  .sidebar.open{transform:translateX(0)}
-  .main{width:100%;max-width:none;margin-left:0;padding:72px 20px 80px}
-  .mobile-toggle{display:flex;z-index:301}
-  .progress-bar{left:0}
-  .page-title{font-size:36px}
-  .note-columns,.short-list,.term-list{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .main{padding:68px 18px 76px}
-  .unit-header{gap:14px;padding:17px 18px}
-  .unit-num{font-size:30px}
-  .unit-title{font-size:19px}
-  .topic-heading{gap:8px}
-  .topic-heading h3{font-size:17px}
-  .flow{grid-template-columns:1fr;gap:5px}
-  .flow-arrow{transform:rotate(90deg)}
-  .serp-demo{padding:14px}
-  .footer{flex-direction:column}
-}
-</style>
-<link rel="stylesheet" href="theme.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIS Portal | SEO</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .topic-heading { display:flex; align-items:baseline; gap:10px; margin:28px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+    .topic-heading h3 { margin:0; font-size:19px; }
+    .topic-heading .topic-no { font-size:11px; color:var(--muted); }
+    .card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0 16px; }
+    .card-grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .card-grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card-grid.compact { gap:8px; }
+    .card-grid .card { margin:0; }
+    .card { padding:16px 18px; }
+    .step-list { display:flex; flex-direction:column; gap:8px; }
+    .step-item { display:flex; align-items:flex-start; gap:12px; }
+    .step-num { flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:50%; background:var(--surface2); color:var(--accent); font-weight:700; }
+    .code-block { margin:10px 0; padding:14px 16px; border:1px solid var(--border); border-radius:8px; background:#f7f9fc; overflow-x:auto; }
+    .code-block code, code { font-family:'JetBrains Mono',ui-monospace,monospace; color:#1f3b67; }
+    .code-block code { font-size:13px; line-height:1.7; white-space:pre-wrap; }
+    .tag { display:inline-block; margin:2px 4px 2px 0; padding:3px 8px; border-radius:999px; background:var(--surface2); color:var(--accent); font-size:11px; font-weight:700; }
+    .note-panel { border-left:4px solid var(--accent); }
+    .note-panel.danger { border-left-color:#993e3e; background:var(--danger-bg)!important; }
+    .note-panel.info { border-left-color:#294d7e; background:var(--info-bg)!important; }
+    .note-panel.success { border-left-color:#28664d; background:var(--success-bg)!important; }
+    .note-panel.warning { border-left-color:#8a5a16; background:var(--warn-bg)!important; }
+    .note-panel.danger p, .note-panel.danger strong { color:var(--danger-text)!important; }
+    .note-panel.info p, .note-panel.info strong { color:var(--info-text)!important; }
+    .note-panel.success p, .note-panel.success strong { color:var(--success-text)!important; }
+    .note-panel.warning p, .note-panel.warning strong { color:var(--warn-text)!important; }
+    .slide-visual { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:14px; border:1px solid var(--border); border-radius:10px; background:#fff; margin:10px 0; }
+    .slide-visual img { max-width:100%; height:auto; border:1px solid var(--border); border-radius:6px; object-fit:contain; }
+    .slide-visual img.tiny { width:28px; height:32px; image-rendering:auto; }
+    .visual-caption { font-size:12px; color:var(--muted); }
+    details { border:1px solid var(--border); border-radius:8px; background:var(--surface); padding:12px 14px; margin:8px 0; }
+    details summary { cursor:pointer; color:var(--accent); font-weight:700; }
+    details[open] summary { margin-bottom:8px; }
+    .badges { display:flex; flex-wrap:wrap; gap:6px; }
+    .comparison { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .comparison > div { padding:14px 16px; border-radius:8px; }
+    .comparison .good { background:var(--success-bg); border:1px solid var(--success-border); }
+    .comparison .info { background:var(--info-bg); border:1px solid var(--info-border); }
+    .comparison .bad { background:var(--danger-bg); border:1px solid var(--danger-border); }
+    @media (max-width:900px) { .card-grid, .card-grid.three, .comparison { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-<button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Menü">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-</button>
+<button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Menü">☰</button>
 <div class="layout">
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-header">
-    <a href="index.html" class="sidebar-back">← <span>MIS Portal</span></a>
-    <div class="sidebar-course">Arama Motoru Optimizasyonu</div>
+    <a class="sidebar-back" href="index.html">← MIS Portal</a>
+    <div class="sidebar-course">SEO</div>
     <div class="sidebar-title">Ders Notları</div>
   </div>
-  <nav class="sidebar-nav" aria-label="Ders içeriği">
-    <div class="nav-section-label">İçindekiler</div>
-    <button class="nav-item active" onclick="goToSection('seo-giris')"><span class="nav-item-num">01</span>SEO'ya Giriş</button>
-    <button class="nav-item" onclick="goToSection('seo-terimleri')"><span class="nav-item-num">02</span>SEO Terimleri</button>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Üniteler</div>
+    <button class="nav-item active" onclick="goToSection('unit3')"><span class="nav-item-num">03</span>Site Kodlama Dili, Domain ve Hosting Seçimi</button>
+    <button class="nav-item" onclick="goToSection('unit4')"><span class="nav-item-num">04</span>Rakip Analizi ve Anahtar Kelime Seçimi</button>
+    <button class="nav-item" onclick="goToSection('unit5')"><span class="nav-item-num">05</span>SEO Uyumlu İçerik</button>
+    <button class="nav-item" onclick="goToSection('unit6')"><span class="nav-item-num">06</span>Meta Tagleri ve URL Yapısı Oluşturma</button>
+    <button class="nav-item" onclick="goToSection('unit7')"><span class="nav-item-num">07</span>Görseller ve Harita</button>
+    <button class="nav-item" onclick="goToSection('unit8')"><span class="nav-item-num">08</span>Robots</button>
+    <button class="nav-item" onclick="goToSection('unit9')"><span class="nav-item-num">09</span>Link İnşası</button>
+    <button class="nav-item" onclick="goToSection('unit10')"><span class="nav-item-num">10</span>Backlink Analizi</button>
+    <button class="nav-item" onclick="goToSection('unit11')"><span class="nav-item-num">11</span>Sosyal Ağlar</button>
   </nav>
 </aside>
 <main class="main">
-  <header class="page-header">
-    <div class="page-kicker">SEO · 1 ve 2. Ünite</div>
-    <h1 class="page-title">Arama Motoru Optimizasyonu</h1>
-  </header>
-    <section class="unit" id="seo-giris">
-      <div class="unit-header">
-        <div class="unit-num-block"><span class="unit-num">01</span><div class="unit-line"></div></div>
-        <div><h2 class="unit-title">SEO (Search Engine Optimization) — Arama Motoru Optimizasyonu'na Giriş</h2><p class="page-sub">Arama Motoru Optimizsyonu Giriş ve Temel Kavramlar</p></div>
-      </div>
-      <div class="unit-divider"></div>
+  <header class="page-header"><h1 class="page-title">SEO</h1></header>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.1</span><h3>SEO (Search Engine Optimization) Tanımı</h3></div>
-        <div class="note-panel definition">
-          <p>Online pazarlama tekniğinin kısaltmasıdır.</p>
-          <p>Şirketler için interneti etkili bir tanıtım olarak kullanmak adına önem taşır.</p>
-          <p>Dijital pazarlama stratejisi ve online pazarlama araçlarından biridir.</p>
-        </div>
-      </section>
+  <section class="unit" id="unit3">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">03</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Site Kodlama Dili, Domain ve Hosting Seçimi</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">3.1</span><h3>Site Yazılımı / Kodlama Dili Seçme</h3></div>
+    <p>Bir web sitesi kurarken hangi kodlama dilini kullanacağımız; <strong>nasıl bir site yapılacağına</strong> ve <strong>ne kadar zamanın bulunduğuna</strong> bağlıdır.</p>
+    <div class="card-grid">
+      <div class="card"><h4>Nasıl Bir Site Yapılacak?</h4><p>Yapılacak işin kapsamını belirler: Front-end mi, Back-end mi, yoksa ikisi birden mi yapılacak?</p></div>
+      <div class="card"><h4>Ne Kadar Zaman Var?</h4><p>Zaman kısıtı dil ve platform seçimini doğrudan etkiler.</p></div>
+    </div>
+    <div class="topic-heading"><span class="topic-no">3.2</span><h3>Statik ve Dinamik Site</h3></div>
+    <div class="comparison"><div class="bad"><h4>Statik Site</h4><p>İçerikleri hiç değişmeyecek veya çok nadir güncellenecek sitelerdir.</p></div><div class="good"><h4>Dinamik Site</h4><p>Tasarım bir kez yapılır; içerikler CMS (Content Management System / İçerik Yönetim Sistemi) paneli üzerinden yüklenir. İçerikler MS SQL veya MySQL gibi bir veritabanında saklanır.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">3.3</span><h3>Web Kodlama Dilleri</h3></div>
+    <div class="card-grid"><div class="card"><h4>HTML</h4><p><strong>Hypertext Markup Language (Zengin Metin İşaretleme Dili).</strong> HTML İsviçre’deki CERN’de ortaya çıkmıştır. HTML bir programlama dili değildir; hesaplama yapamaz, mantık kuramaz. Metinleri ve görselleri sayfada etiketler yardımıyla düzenler.</p><p>Aynı HTML kodu farklı tarayıcılarda farklı sonuç verebilir. DHTML, HTML tek başına yeterli olmayınca CSS (görsellik) ve JavaScript (hareket ve dinamizm) eklenmesiyle oluşur.</p></div>
+    <div class="card"><h4>PHP</h4><p>İlk çıktığında <strong>Personal Home Page (Kişisel Ana Sayfa)</strong> idi; sonradan <strong>Hypertext Preprocessor (Zengin Metin Önişlemcisi)</strong> adını aldı.</p><p>Sunucu taraflı çalışan, HTML kodlarının içine gömülebilen genel amaçlı bir script ve programlama dilidir. PHP kodunu ziyaretçinin tarayıcısı değil, web sunucusu okur ve yorumlar. Sunucu işlemi bitirdikten sonra ziyaretçiye sade bir HTML çıktısı gönderir.</p></div>
+    <div class="card"><h4>ASP</h4><p>Açılımı <strong>Active Server Pages (Aktif Sunucu Sayfaları)</strong>. Microsoft’un dilidir ve Windows işletim sistemindeki IIS (Internet Information Server) sunucusu ile çalışır.</p><p>Eski Klasik ASP ile ASP.Net olmak üzere iki türü vardır. Kullanıcı etkileşimli sayfalar PHP, ASP veya ASP.Net gibi dinamik dillerle yapılabilir.</p></div>
+    <div class="card"><h4>Flash</h4><p>Vektörel grafik ve animasyon yazılımıdır. Flash projeleri <strong>.FLA</strong> uzantısıyla kaydedilir; internette yayınlamak için .SWF dosyasına dönüştürülür.</p><p>Flash dosyaları HTML sayfasının içine gömülür. SEO açısından en kötü tercihlerden biridir.</p></div></div>
+    <div class="note-panel danger card"><p><strong>NOT:</strong> Özet kural olarak ASP Windows sunucularda, PHP ise Linux/Unix sunucularda kullanılır.</p></div>
+    <div class="topic-heading"><span class="topic-no">3.4</span><h3>SEO Açısından Dil Seçimi</h3></div>
+    <div class="card-grid"><div class="card"><span class="tag">İlk Tercih</span><p><strong>HTML</strong> veya arkada PHP/ASP çalışsa bile ziyaretçiye ve Google’a temiz, düzenli HTML çıktısı üreten yapılar tercih edilmelidir. Google botları HTML metinlerini anında okur; başlıkları ve linkleri kolayca anlar.</p></div><div class="card"><span class="tag">Son Tercih</span><p><strong>Flash.</strong> Google botları içindeki yazıları ve linkleri okuyamaz, dosya boyutu yüzünden yavaş açılır ve mobil cihazlarda çalışmaz. SEO açısından uygun değildir.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">3.5</span><h3>Domain (Alan Adı) Seçimi</h3></div>
+    <p>Domain, sitenizin internetteki adı ve adresidir. Yapılan işe ve hedeflenen sonuca uygun, insanlar tarafından akılda kalıcı bir isim seçilmelidir. Hedef anahtar kelimeler belirlenmelidir.</p>
+    <div class="card"><ul><li>Replika saat satan bir e-ticaret sitesi için alan adında “replika” veya “saat” kelimesinden biri veya ikisi geçmesi avantaj sağlar.</li><li>Örnekler: <strong>Replikasaat.com, Saatrehberi.com, Ucuzsaat.com, Modasaat.com</strong></li><li>Alan adında tire (<strong>-</strong>) işareti ve çok uzun isimler kullanılmamalıdır.</li></ul></div>
+    <div class="topic-heading"><span class="topic-no">3.6</span><h3>Domain Uzantısı ve Yaşı</h3></div>
+    <div class="card-grid"><div class="card"><h4>Uzantı</h4><p>SEO açısından ilk olarak <strong>.com</strong> ve <strong>.net</strong> düşünülmelidir. <strong>.edu</strong> ve <strong>.gov</strong> uzantıları kamu ve güvenilir kurumlara ait oldukları için avantajlıdır.</p></div><div class="card"><h4>Kayıt Tarihi</h4><p>Domainin kayıt tarihinin eski olması ve bitiş tarihinin ileri olması SEO için avantajdır. Alan adı 1 yıllık yerine birkaç yıllık kayıt yapılabilir.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">3.7</span><h3>Hosting (Barındırma) Seçimi</h3></div>
+    <p>Siteniz hızlı açılmıyor veya sık sık çöküyorsa SEO açısından kötüdür. <strong>Google Botlar</strong>, Google'ın siteleri gezip indeksleyen otomatik yazılımlarıdır.</p>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.2</span><h3>SEO (Search Engine Optimization) Nedir?</h3></div>
-        <div class="note-panel definition">
-          <p>Web sitelerinin; Google, Yandex, Bing vb. arama motorlarının arama kriterlerine uygun hale getirilmesidir.</p>
-          <p>Kısaca: Sitelerin iyileştirilmesi ve geliştirilmesidir.</p>
-          <p>Marka bilinirliği, kitlelere ulaşma ve ürün satışlarında yükselişi amaçlayan şirketler için zorunludur.</p>
-        </div>
-      </section>
+  <section class="unit" id="unit4">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">04</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Rakip Analizi ve Anahtar Kelime Seçimi</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">4.1</span><h3>Rakip Analizinde İzlenecek 5 Adım</h3></div>
+    <div class="step-list">
+      <div class="step-item"><span class="step-num">1</span><p><strong>Rakiplerin kim olduğunu bulun.</strong></p></div>
+      <div class="step-item"><span class="step-num">2</span><p><strong>Hedeflenecek anahtar kelimeleri seçin.</strong></p></div>
+      <div class="step-item"><span class="step-num">3</span><p><strong>Rakiplerin On-page / site içi SEO çalışmalarını inceleyin.</strong></p></div>
+      <div class="step-item"><span class="step-num">4</span><p><strong>Rakiplerin Off-page / site dışı SEO çalışmalarını ve backlinklerini araştırın.</strong></p></div>
+      <div class="step-item"><span class="step-num">5</span><p><strong>Sosyal medyada ne kadar aktif olduklarına bakın.</strong></p></div>
+    </div>
+    <div class="topic-heading"><span class="topic-no">4.2</span><h3>Rakip Siteleri Bulmak</h3></div>
+    <p>Sektörünüzle ilgili temel kelimeleri Google’da ve sosyal medyada aratarak ilk sayfada çıkan en iyi 10 siteyi not edersiniz. Ardından bu sitelerin Facebook, Twitter gibi hesaplarını incelersiniz. Veriler Excel tablosuna kaydedilebilir.</p>
+    <div class="topic-heading"><span class="topic-no">4.3</span><h3>4 Anahtar Kelime Araçları</h3></div>
+    <div class="card-grid"><div class="card"><h4>1. Web Tarayıcısı</h4><p>Rakip siteyi açıp “Sayfa kaynağını görüntüle” seçeneğini kullanın; Ctrl+F ile <strong>keywords</strong> kelimesini arayın.</p></div><div class="card"><h4>2. Google Ads</h4><p>Aşırı genel veya aşırı özel kelimeler yerine ideal olarak 2–3 kelimelik ifadeler seçilmelidir. Örnek: <strong>erkek koşu ayakkabısı</strong>.</p></div><div class="card"><h4>3. Google Trends</h4><p>Belirli kelimelere olan ilginin zaman içindeki değişimini gösterir. Reklam mesajlarını, mevsimsel değişimleri, marka ilgilerini ve yeni pazar talebini ölçmek için kullanılır.</p></div><div class="card"><h4>4. Semrush / Ahrefs</h4><p>Rakibin teknik ve SEO verilerini ayrıntılı şekilde incelemek için profesyonel analiz araçlarıdır.</p></div></div>
+    <div class="note-panel info card"><p><strong>Google Trends — İlgili Konular:</strong> “Büyük Çıkış” yazan bir kelime, son dönemde aramalarda patlama yapmış demektir.</p></div>
+    <div class="topic-heading"><span class="topic-no">4.4</span><h3>Rakiplerde On-page SEO</h3></div>
+    <div class="card-grid three compact"><div class="card"><strong>Altyapı</strong><p>Windows mı, Linux mı; hangi kodlama dili?</p></div><div class="card"><strong>Hız</strong><p>Site ne kadar çabuk açılıyor?</p></div><div class="card"><strong>Başlık ve Kod Yapısı</strong><p>Title, description ve header etiketleri düzgün mü?</p></div><div class="card"><strong>CSS ve JavaScript</strong><p>Görsel kodlar siteyi kasıyor veya düzenli mi?</p></div><div class="card"><strong>İçerik/Kod Oranı</strong><p>Metin mi fazla, karmaşık kod yığını mı?</p></div><div class="card"><strong>Meta ve Alt Etiketler</strong><p>Görsellerin alt açıklamaları yazılmış mı?</p></div><div class="card"><strong>İçerik Kalitesi</strong><p>Kopya-yapıştır mı, özgün ve kaliteli mi?</p></div><div class="card"><strong>Backlink ve Tanıtım</strong><p>Site dışı çalışmalar neler gösteriyor?</p></div><div class="card"><strong>Site İçi Linkleme</strong><p>Sayfa bağlantıları mantıklı kurulmuş mu?</p></div></div>
+    <div class="topic-heading"><span class="topic-no">4.5</span><h3>Off-page SEO ve Backlink Kaynakları</h3></div>
+    <div class="badges"><span class="tag">Kaliteli dizinler</span><span class="tag">Makale yayınlama</span><span class="tag">Sosyal medya</span><span class="tag">Sosyal imleme</span><span class="tag">Forumlar</span><span class="tag">Soru-cevap siteleri</span><span class="tag">Video siteleri</span><span class="tag">Resim paylaşımı</span><span class="tag">Dosya paylaşımı</span><span class="tag">İnfografik</span></div>
+    <div class="note-panel warning card"><p><strong>Backlink önceliği:</strong> Hedef kelimede sizden üst sırada çıkan rakipten, sizden alt sırada çıkan rakipten, rakiplere link veren sitelerden ve en düşük öncelikle rakiplerin link verdiği sitelerden link almaktır.</p></div>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.3</span><h3>SEO (Search Engine Optimization)</h3></div>
-        <div class="note-panel">
-          <p>Web sitesinin sektörel kelimelerde üst sıralarda yer alıp kitlelere ulaşmasını sağlayan yatırım maliyeti en düşük ve ticari dönüşü en yüksek olan dijital reklam stratejisidir.</p>
-        </div>
-      </section>
+  <section class="unit" id="unit5">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">05</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">SEO Uyumlu İçerik</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">5.1</span><h3>SEO Uyumlu İçerik Nedir?</h3></div>
+    <p><strong>Panda:</strong> Kalitesiz, kopya içerikli siteleri cezalandıran bir güncellemedir. Pandadan önce Google dışarıdan gelen backlink sayısına bakıyordu; artık içeriğin kalitesi önemlidir.</p>
+    <div class="note-panel success card"><p><strong>SEO uyumlu içerik:</strong> Arama motorlarından ziyaretçi çekmek amacıyla hazırlanan kaliteli yazı ve görsellerin bütünüdür.</p></div>
+    <div class="topic-heading"><span class="topic-no">5.2</span><h3>SEO Uyumlu İçerik Nasıl Oluşturulur?</h3></div>
+    <div class="step-list"><div class="step-item"><span class="step-num">1</span><p><strong>Önce İnsan, Sonra Google:</strong> İlk amaç okuyucuya gerçek fayda sağlamalıdır.</p></div><div class="step-item"><span class="step-num">2</span><p><strong>Kelime Analizi:</strong> İnsanların gerçekten aradığı doğru anahtar kelimeler bulunmalıdır.</p></div><div class="step-item"><span class="step-num">3</span><p><strong>Üretim:</strong> Bulunan anahtar kelimelere uygun içerikler hazırlanmalıdır.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">5.3</span><h3>Anlam Bütünlüğü, İmla ve Spam Sınırı</h3></div>
+    <div class="card-grid"><div class="card"><h4>1. Bütünlük</h4><p>Başlık, etiketler, meta açıklaması ve içerik aynı konu etrafında olmalıdır.</p></div><div class="card"><h4>2. İmla ve Yazım</h4><p>Düzgün Türkçe kullanılmalıdır.</p></div><div class="card"><h4>3. Spam Sınırı</h4><p>Anahtar kelime papağan gibi sürekli tekrarlanmamalıdır. Yoğunluk en fazla %6 olmalıdır.</p></div></div>
+    <p>Kelime yoğunluğu kelimenin rekabetine göre değişir. Rekabeti yüksek zor kelimelerde yoğunluk <strong>%2–3</strong>’ü geçmemelidir; rekabeti düşük kolay kelimelerde <strong>%6</strong> sınırına kadar çıkılabilir.</p>
+    <div class="topic-heading"><span class="topic-no">5.4</span><h3>Site İçi Linkleme ve Farklılık</h3></div>
+    <ul><li>Eski ve güvenilir bir yazıdan yeni yazıya link verilirse Google yeni yazıyı daha hızlı fark eder.</li><li>Yazı içindeki resimlere link verilmemelidir.</li><li>Sitenizdeki her resmin alt açıklaması, her sayfanın başlığı, meta description ve meta keywords kısmı birbirinden farklı olmalıdır.</li><li>İçerik Benzerlik Oranı (İBO) düşük tutulmalıdır.</li></ul>
+    <div class="topic-heading"><span class="topic-no">5.5</span><h3>Teknik İçerik Kontrol Listesi</h3></div>
+    <div class="card-grid"><div class="card"><h4>Sayfa Başlığı (Title)</h4><p>En az 3 kelime, en fazla 66 karakter; anahtar kelimeyi içermeli ve mümkünse anahtar kelime ile başlamalıdır.</p></div><div class="card"><h4>Link / URL</h4><p>Adres çubuğunda anahtar kelime bulunmalıdır.</p></div><div class="card"><h4>Meta Description</h4><p>En fazla 160 karakter olmalı, anahtar kelimeyi içermeli ve anahtar kelime ile başlamalıdır.</p></div><div class="card"><h4>Sayfa İçeriği</h4><p>En az 300 kelime olmalı; anahtar kelime oranı yaklaşık %5 civarında tutulmalıdır.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">5.6</span><h3>Dwell Time (Sitede Kalma Süresi)</h3></div>
+    <div class="card-grid three"><div class="card"><h4>Oturum Süresi</h4><p>Ziyaretçi tek sayfada veya birden fazla sayfada ne kadar süre geçiriyorsa oturum süresi artar.</p></div><div class="card"><h4>Hemen Çıkma Oranı</h4><p>Ziyaretçi sayfaya girip başka sayfaya veya linke geçmeden geri çıkıyorsa hemen çıkma oranı yüksektir.</p></div><div class="card"><h4>Tıklama Oranı (CTR)</h4><p>1.000 gösterimde 10 tıklama varsa CTR %1’dir.</p></div></div>
+    <details><summary>Nereden Bakılır?</summary><p>Google Search Console → Arama trafiği → Search Analytics → Arama sorguları.</p></details>
+    <div class="note-panel danger card"><p><strong>Kötü Senaryo:</strong> Ziyaretçi aradığı bilgiyi bulamadı veya tasarımı beğenmediği için kaçtı.</p></div>
+    <div class="note-panel info card"><p><strong>Teknik Hata:</strong> Google Analytics takip kodu sitenin bütün sayfalarına eklenmemiş olabilir.</p></div>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.4</span><h3>Arama Trafiği</h3></div>
-        <ul class="short-list">
-          <li>Organik trafik ve ücretli trafik (Google Adwords vb.) olarak ikiye ayrılır.</li>
-          <li>Kaliteli trafik getiren ve geri dönüşüm oranlarını yükselten genelde organik ziyaretçilerdir.</li>
-        </ul>
-        <div class="note-panel" style="margin-top:10px"><span class="note-label">Organik Arama Trafiği Artırma</span><p>Aramalarda Google, Yandex veya Bing gibi bilinen arama motorlarında üst sıralarda yer almasıdır.</p><p>Üst sıralar demek ilk sayfa, ilk 5 ve ilk 3'tür.</p></div>
-      </section>
+  <section class="unit" id="unit6">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">06</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Meta Tagleri ve URL Yapısı Oluşturma</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">6.1</span><h3>Meta Tag (Meta Etiket) Nedir?</h3></div>
+    <p>Ziyaretçinin ekranda görmediği; Google gibi arama motorlarına sayfanın ne anlatığını, dilini ve yazarıyla ilgili arka planda bilgi veren kod etiketleridir. Meta etiketleri her zaman <code>&lt;head&gt;</code> etiketi arasına yazılır.</p>
+    <div class="note-panel warning card"><p><strong>İki kritik kural:</strong> Meta etiketleri sayfaya özel olmalıdır ve her sayfa için farklı tanımlanmalıdır. Büyük sitelerde bunu CMS otomatik üretebilir.</p></div>
+    <div class="topic-heading"><span class="topic-no">6.2</span><h3>Standart ve Şart Meta Etiketleri</h3></div>
+    <div class="card-grid three"><div class="card"><h4>Title</h4><p>Sayfanın ne hakkında olduğunu özetler. Google sonuçlarında 60 karakterden az tutulmalıdır.</p><div class="code-block"><code>&lt;title&gt;Meta Etiketleri ve URL Yapısı Oluşturma&lt;/title&gt;</code></div></div><div class="card"><h4>Description</h4><p>Sayfanın kısa özetidir ve 160 karakteri geçmemelidir.</p></div><div class="card"><h4>Keywords</h4><p>Sayfayla ilgili temel anahtar kelimeleri içerir.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">6.3</span><h3>Diğer Meta Etiketleri</h3></div>
+    <div class="card-grid"><div class="card"><h4>alt</h4><p>Google botları resmin ne olduğunu alt etiketine bakarak anlar. Görüntü aramalarında önemlidir.</p></div><div class="card"><h4>robots</h4><p>Arama motoru botlarına sayfayı nasıl işleyeceğini söyler.</p><div class="code-block"><code>&lt;meta name="robots" content="index, follow" /&gt;</code></div></div><div class="card"><h4>author</h4><p>Sayfayı yazan kişinin adını ve iletişim bilgisini belirtir.</p></div><div class="card"><h4>refresh</h4><p>Sayfanın belirli bir süre sonra kendini yenilemesini veya başka adrese yönlenmesini sağlar.</p></div><div class="card"><h4>copyright</h4><p>Sitenin veya içeriğin telif hakkının kime ait olduğunu bildirir.</p></div><div class="card"><h4>notranslate / noarchive</h4><p><strong>notranslate</strong> sayfanın çevrilmemesini ister. <strong>noarchive</strong> önbellek yedeği alınmasını engeller; genellikle SEO açısından önerilmez.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">6.4</span><h3>URL’i Oluşturan 4 Parça</h3></div>
+    <div class="card-grid"><div class="card"><strong>1. HTTP / HTTPS</strong><p>HTTPS, veri alışverişine SSL güvenlik sertifikası ekler ve günümüzde güvenlik ile SEO için önemlidir.</p></div><div class="card"><strong>2. Alan Adı</strong><p><code>www.siteniz.com</code> sitenin ana adresidir.</p></div><div class="card"><strong>3. Kategori ve Alt Kategori</strong><p>Örnek: <code>/isletme-fakultesi/YBS</code></p></div><div class="card"><strong>4. Alt Sayfa</strong><p>İçerik sayfası; örneğin <code>/SEO-I</code></p></div></div>
+    <div class="topic-heading"><span class="topic-no">6.5</span><h3>URL Derinliği ve İdeal URL Yapısı</h3></div>
+    <p>Alan adından sonra gelen kategori, alt kategori ve sayfa kırılım sayısına <strong>Domain Depth / Alan Adı Derinliği</strong> denir. Derinlik sınırı en fazla 4 olmalıdır.</p>
+    <div class="card-grid three"><div class="card"><h4>Kategorisiz</h4><code>duzce.edu.tr/YBS</code></div><div class="card"><h4>Tireli Tek Seviye</h4><code>duzce.edu.tr/fakulteler-isletme-YBS</code></div><div class="card"><h4>Hiyerarşik</h4><code>duzce.edu.tr/fakulteler/isletme/YBS</code></div></div>
+    <div class="note-panel success card"><p><strong>En iyi yapı:</strong> Klasörlü/hiyerarşik URL yapısıdır. /YBS altına eklenen içerikler /isletme ve /fakulteler ana kategorilerini besleyip güçlendirir.</p></div>
+    <div class="topic-heading"><span class="topic-no">6.6</span><h3>Breadcrumbs ve ID Kullanan URL</h3></div>
+    <p><strong>Breadcrumbs (Ekmek Kırıntıları)</strong>, ziyaretçinin sitenin neresinde olduğunu ve bir önceki sayfaya nasıl döneceğini gösterir: Ana Sayfa > Fakülte > YBS.</p>
+    <div class="comparison"><div class="bad"><h4>Kötü URL</h4><code>ucuzsistem.com/kxp/urun/prsx258134/15253481</code></div><div class="good"><h4>İyi URL</h4><code>ucuzsistem.com/tv/samsung-8550S</code></div></div>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.5</span><h3>SEO (Search Engine Optimization) Çalışmaları vs Google Adwords</h3></div>
-        <div class="note-panel">
-          <p>SEO çalışmaları, Google Adwords (ppc: Pay Per Click-Tıklama Başına Ödeme) ile karıştırılır ve sonuç alma süreci ücretli online pazarlama kampanyalarına göre çok daha uzundur.</p>
-          <p>SEO çalışmaları ile yapılan iyileştirmelerin arama motorları tarafından fark edilmesi, dikkate alınması ve sonuç vermesi zaman alır. İlk olumlu sonuçlar en az 2 3 ay sürer.</p>
-          <p>Google Adwords kampanyası başladığında trafik hemen sağlanır fakat bittiğinde trafik anında kesilir. SEO çalışması dursa bile arama motorlarındaki pozisyonun korunması ve trafik alınması mümkündür.</p>
-        </div>
-      </section>
+  <section class="unit" id="unit7">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">07</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Görseller ve Harita</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">7.1</span><h3>Görselleri Nereden Bulmalıyız?</h3></div>
+    <p>Özgün görseller kullanılmalıdır. İnternetten alınacak görseller için Flickr.com ve freeimages.com gibi siteler kullanılabilir. Görsel <strong>MS Paint veya Photoshop</strong> ile boyutlandırılmalı, arka plan rengi veya kontrastı değiştirilmeli ve ufak efektler eklenmelidir.</p>
+    <div class="topic-heading"><span class="topic-no">7.2</span><h3>Google Kopya Resmi Nasıl Anlar?</h3></div>
+    <p>Her dosyanın matematiksel bir dijital parmak izi vardır; buna <strong>MD5 hash</strong> denir. Görsel değiştirilmeden alınırsa MD5 kodu birebir aynı çıkar. Görsel yeniden boyutlandırılıp efekt veya logo eklenirse dosya kodu değişir.</p>
+    <div class="topic-heading"><span class="topic-no">7.3</span><h3>Dosya Adı ve Görsel Boyutları</h3></div>
+    <div class="card-grid"><div class="card"><h4>Dosya Adı</h4><p>Dosya adında anahtar kelime geçmeli ve görselin ne olduğunu anlatmalıdır. Örnek: <strong>YBS-3-sınıf-öğrencileri.jpg</strong></p></div><div class="card"><h4>Görsel Boyutu</h4><p>Sayfanın yüklenme süresini belirleyen en önemli iki etkenden biri görsel boyutları, diğeri hosting hızıdır.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">7.4</span><h3>Alt Tag</h3></div>
+    <p><strong>Alt etiketi</strong> iki görev üstlenir:</p>
+    <div class="card-grid"><div class="card"><h4>Google için</h4><p>Botların görselin neyle ilgili olduğunu anlamasını sağlar.</p></div><div class="card"><h4>Ziyaretçi için</h4><p>Resim yüklenmediği zaman alternatif bilgi sunar.</p></div></div>
+    <div class="slide-visual"><img class="tiny" src="assets/seo/visual-marker-1.png" alt="Görseller ve Harita slayt görseli"><img class="tiny" src="assets/seo/visual-marker-2.png" alt="Görseller ve Harita slayt görseli"><span class="visual-caption">Alt etiketiyle ilgili slayttaki görsel işaretleri</span></div>
+    <p>Alt etiketi, görme engelli kullanıcılar için ekran okuyucular tarafından da okunur. Görseli açıklayan ve mümkünse anahtar kelimeyi içeren alternatif metin kullanılmalıdır.</p>
+    <div class="topic-heading"><span class="topic-no">7.5</span><h3>Alt Tag ve Image Title Farkı</h3></div>
+    <div class="comparison"><div class="good"><h4>alt</h4><p>Resim yüklenemediğinde ekranda görünen yazıdır.</p></div><div class="info"><h4>title</h4><p>Resim normale açıkken fare resmin üzerine geldiğinde çıkan bilgi baloncukudur.</p></div></div>
+    <div class="code-block"><code>&lt;img src="kar-botu.jpg" alt="Kar botu satın alma düğmesi" title="Bu ürünü bugüne mahsus özel kampanya indirimiyle alın!"&gt;</code></div>
+    <div class="topic-heading"><span class="topic-no">7.6</span><h3>Site Haritası — XML ve HTML</h3></div>
+    <div class="card-grid"><div class="card"><h4>XML</h4><p>Arama motoru botları içindir; sayfa linklerini, güncelleme zamanını, değişim sıklığını ve önem derecesini bildirir.</p></div><div class="card"><h4>HTML</h4><p>Ziyaretçilere yol göstermeyi amaçlar. XML ve HTML site haritaları SEO için birlikte kullanılmalıdır.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">7.7</span><h3>XML Site Haritası Ne Zaman Şarttır?</h3></div>
+    <div class="card-grid three compact"><div class="card">Yeni kurulan site</div><div class="card">Dış backlink sayısı az olan site</div><div class="card">Çok sayfalı büyük site</div><div class="card">Sayfalar arasında bağlantı olmayan site</div></div>
+    <div class="note-panel warning card"><p><strong>NOT:</strong> Site haritası kullanmanın olumsuz etkisi yoktur. Ancak sitemap.xml göndermek, sayfanın kesinlikle taranacağı veya Google dizinine ekleneceği anlamına gelmez.</p></div>
+    <div class="topic-heading"><span class="topic-no">7.8</span><h3>sitemap.xml Oluşturma ve Google’a Bildirme</h3></div>
+    <div class="step-list"><div class="step-item"><span class="step-num">1</span><p>Standart siteler için xml-sitemaps.com kullanılabilir; WordPress için Google Sitemap Generator eklenebilir.</p></div><div class="step-item"><span class="step-num">2</span><p>Hazırlanan dosya sitenin kök dizinine yüklenir.</p></div><div class="step-item"><span class="step-num">3</span><p>Google Search Console açılır ve doğrulama yapılır.</p></div><div class="step-item"><span class="step-num">4</span><p>Site haritası Google’a bildirilir.</p></div></div>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.6</span><h3>SEO (Search Engine Optimization) Süreci</h3></div>
-        <ul class="short-list">
-          <li>Web sitenin başlangıç arama motoru pozisyonu,</li>
-          <li>Sektörün rekabet boyutu,</li>
-          <li>Rakiplerin SEO çalışmaları,</li>
-          <li>Yapılacak geliştirmelerin siteye uygulanma zamanı ve kalitesi gibi faktörler önemli rol oynar.</li>
-        </ul>
-      </section>
+  <section class="unit" id="unit8">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">08</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Robots</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">8.1</span><h3>Robots.txt Nedir?</h3></div>
+    <p>Botların ilk baktığı dosyalardan biridir. Botlara sitenin hangi bölümlerine girmemeleri gerektiğini söyleyen bir kısıtlama dosyasıdır. <strong>Robots.txt zorunlu değildir.</strong> Yanlış bir kural, önemli sayfaların indekslenmesini engelleyebilir.</p>
+    <div class="topic-heading"><span class="topic-no">8.2</span><h3>Robots.txt’nin 4 Görevi</h3></div>
+    <div class="card-grid two"><div class="card">Henüz yapım aşamasındaki sayfaların Google’da çıkmasını engellemek</div><div class="card">Arama motorları dışındaki zararlı botları engellemek</div><div class="card">Site haritasının yerini botlara göstermek</div><div class="card">Gelen botlara izinlerini söylemek</div></div>
+    <div class="note-panel danger card"><p><strong>Dikkat:</strong> Bir sayfa Disallow ile engellenmiş olsa bile başka sitelerden gelen linkler botlara sayfaya ulaşma yolu verebilir.</p></div>
+    <div class="topic-heading"><span class="topic-no">8.3</span><h3>Temel Komutlar</h3></div>
+    <div class="card-grid three"><div class="card"><h4>User-agent</h4><p>Hangi bot için kural yazıldığını belirtir.</p></div><div class="card"><h4>Disallow</h4><p>Botun belirtilen klasöre veya sayfaya girmesini yasaklar.</p></div><div class="card"><h4>Allow</h4><p>Kapalı ana klasörün içindeki tek bir alt klasöre izin verir.</p></div></div>
+    <div class="slide-visual"><img src="assets/seo/robots-url.png" alt="Robots.txt URL engelleme örneği"><span class="visual-caption">robots.txt URL engelleme örneği</span></div>
+    <div class="topic-heading"><span class="topic-no">8.4</span><h3>Kalıp Eşleme Kuralları</h3></div>
+    <div class="card-grid"><div class="card"><h4>* — Yıldız</h4><p>Herhangi bir karakter dizisini temsil eder.</p></div><div class="card"><h4>? — Soru İşareti</h4><p>URL içinde dinamik parametreleri engeller.</p></div><div class="card"><h4>$ — Dolar</h4><p>URL’nin sonunu belirler. Örneğin .xls ile biten tüm linkleri engeller.</p></div><div class="card"><h4>Birlikte Kullanım</h4><p><code>Allow: /*?$</code> ve <code>Disallow: /*?</code> gibi kurallarla dinamik kopya URL’ler düzenlenebilir.</p></div></div>
+    <div class="slide-visual"><img src="assets/seo/robots-wildcard.png" alt="Robots.txt wildcard eşleme görseli"><span class="visual-caption">Kalıp eşleme görseli</span></div>
+    <div class="topic-heading"><span class="topic-no">8.5</span><h3>robots.txt Yerleşim Kuralları</h3></div>
+    <div class="card"><ul><li>Dosya sitenin en üst, kök klasöründe olmalıdır.</li><li>Adı harfi harfine <strong>robots.txt</strong> olmalıdır.</li><li><code>www.goldtahmin.com/robots.txt</code> bulunabilir; alt klasördeki robots.txt dosyası bulunmaz.</li></ul></div>
+    <div class="topic-heading"><span class="topic-no">8.6</span><h3>.htaccess</h3></div>
+    <p><strong>.htaccess</strong>, Hypertext Access dosyasıdır. Sunucuda klasör bazında kısıtlamalar, yönlendirmeler ve özel ayarlar yapar. Unix/Linux Apache sunucularında çalışır; Windows IIS sunucularında .htaccess yerine web.config dosyası kullanılır.</p>
+    <div class="slide-visual"><img src="assets/seo/robots-htaccess.png" alt="Htaccess yönlendirme görseli"><img src="assets/seo/robots-ip.png" alt="Htaccess IP veya hata sayfası görseli"><span class="visual-caption">Slaytlardaki .htaccess görselleri</span></div>
+    <div class="topic-heading"><span class="topic-no">8.7</span><h3>Htaccess ile Yapılabilecekler</h3></div>
+    <div class="badges"><span class="tag">SEO uyumlu linkler</span><span class="tag">Dosya gizleme</span><span class="tag">404 sayfası</span><span class="tag">IP engelleme</span><span class="tag">Domain yönlendirme</span><span class="tag">Veri sıkıştırma</span><span class="tag">Bakım sayfası</span><span class="tag">Spam engelleme</span><span class="tag">Hotlink koruma</span></div>
+    <div class="topic-heading"><span class="topic-no">8.8</span><h3>www Yönlendirmesi ve 301 Yönlendirmesi</h3></div>
+    <p>Hem <code>www.siteadi.com</code> hem de <code>siteadi.com</code> adresleri ayrı açılıyorsa Google bunları iki farklı veya kopya site olarak görebilir. Biri .htaccess ile 301 yönlendirmesiyle diğerine yönlendirilmelidir.</p>
+    <div class="code-block"><code>RewriteEngine On
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ http://www.siteadi.com/$1 [R=301,L]</code></div>
+    <div class="topic-heading"><span class="topic-no">8.9</span><h3>404 ve 301 Kullanımı</h3></div>
+    <div class="card"><h4>404 Hata Sayfası</h4><div class="code-block"><code>ErrorDocument 404 /404.html</code></div></div>
+    <div class="card"><h4>301 Kalıcı Taşıma</h4><div class="code-block"><code>Header("HTTP/1.1 301 Moved Permanently");
+Header("Location: http://yönlendirilecek-site-adresi.com");</code></div><p>301 yönlendirmesi eski sayfadaki faydalı backlinkleri yeni adrese aktarır.</p></div>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.7</span><h3>Google'da Üst Sıralarda Yer Almak</h3></div>
-        <div class="note-columns">
-          <div class="note-panel"><span class="note-label">Sayfa</span><p>Sayfalar doğru optimize edilmeli.</p></div>
-          <div class="note-panel"><span class="note-label">Teknik altyapı</span><p>Site teknik altyapısı iyileştirilmeli.</p></div>
-          <div class="note-panel"><span class="note-label">Bağlantı</span><p>Link inşası çalışması yapılması gerekir.</p></div>
-          <div class="note-panel"><span class="note-label">Başlıca amaç</span><p>Web sitesine gelen organik trafiği artırmak ve bunun sayesinde marka bilinirliğini artırmak, içerik siteleri için reklam alımlarını ve e-ticaret siteleri için ürün satışlarını artırmaktır.</p></div>
-        </div>
-      </section>
+  <section class="unit" id="unit9">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">09</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Link İnşası</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">9.1</span><h3>Link İnşası Nedir?</h3></div>
+    <div class="card-grid"><div class="card"><h4>Site İçi Link İnşası</h4><p>Kendi sitenizdeki bir yazıdan yine kendi sitenizdeki başka bir yazıya link vermektir.</p></div><div class="card"><h4>Site Dışı Link İnşası</h4><p>Başka web sitelerinin sayfalarından sitenize backlink vermesidir.</p></div></div>
+    <div class="note-panel warning card"><p><strong>Altın şart:</strong> İçerikler özgün ve kaliteli olmalıdır. Sitenin dışarıdan link alması, içi boş ve kötü bir içeriği iyileştirmeye yetmez.</p></div>
+    <div class="topic-heading"><span class="topic-no">9.2</span><h3>Site İçi Link İnşası</h3></div>
+    <p>Bir konudan bahsederken konuyla alakalı başka bir yazıya link verilebilir. Böylece Google kendi kendine referans veren destekleyici içerikler olduğunu algılar ve ziyaretçi sitede daha uzun kalabilir.</p>
+    <div class="note-panel info card"><p>Bir sayfadaki iç link sayısı, o sayfadaki dış link sayısından fazla olmamalıdır. Öncelikler; 1) içeriklerin birbiriyle alakalı olması, 2) linklerin gerçekten ziyaretçi alan sayfalardan verilmesidir.</p></div>
+    <div class="topic-heading"><span class="topic-no">9.3</span><h3>Linklerin Değerini Belirleyen Faktörler</h3></div>
+    <div class="card-grid three"><div class="card"><h4>Global Popülarite</h4><p>Link veren site ne kadar büyük ve popülerse link o kadar değerlidir.</p></div><div class="card"><h4>Lokal Popülarite</h4><p>Konu alakasıdır. Spor malzemesi sitesi sağlıklı yaşam veya spor forumundan tek bir link alabilir.</p></div><div class="card"><h4>Anchor Text</h4><p>Tıklanabilir link metnidir. Google’a sayfanın ne hakkında olduğu konusunda güçlü sinyal verir.</p></div><div class="card"><h4>TrustRank</h4><p>Güvenilirliğin derecesidir. .edu ve .gov sitelerinden gelen linkler genellikle güven değeridir.</p></div><div class="card"><h4>Site-Wide Link</h4><p>Sidebar veya footer’da bulunan sitenin tüm sayfalarında görünen linktir.</p></div><div class="card"><h4>Spam ve Paravan Blog</h4><p>Spam sitelerle karşılıklı linkleşmek ve aynı kişiye ait blog ağları yapay backlink oluşturur.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">9.4</span><h3>Anchor Text ve Doğallık</h3></div>
+    <p>Link profiline ne kadar çok elle müdahale edilip yapaylaştırılırsa Google’ın hileyi anlama ihtimali artar. Değerli olan doğal link profilidir.</p>
+    <div class="code-block"><code>&lt;a href="https://www.sayfaadresi.com"&gt;İlgili Anahtar Kelime&lt;/a&gt;</code></div>
+    <div class="topic-heading"><span class="topic-no">9.5</span><h3>İçeriksel Link Building</h3></div>
+    <p>Sitenizle aynı veya benzer konudaki kaliteli sitelerden backlink almak gerekir. Bilgisayar satan bir site için teknoloji forumundan gelen link, ders notları paylaşan ilgisiz bir blogdan gelen linkten daha değerlidir.</p>
+    <div class="topic-heading"><span class="topic-no">9.6</span><h3>Sonuç — 5 Altın Kural</h3></div>
+    <div class="step-list"><div class="step-item"><span class="step-num">1</span><p>A sitesini uçuran taktik B sitesinde aynı sonucu vermeyebilir.</p></div><div class="step-item"><span class="step-num">2</span><p>Google’ın manipülasyon sayacağı işlerden uzak durulmalıdır.</p></div><div class="step-item"><span class="step-num">3</span><p>Link inşasının gerçek başarısı, sitenize getirdiği trafikle doğru orantılıdır.</p></div></div>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.8</span><h3>SEM (Search Engine Marketing- Arama Motoru Pazarlamacılığı)</h3></div>
-        <div class="note-panel">
-          <p>NOT: İnternetten etkin pazarlama yöntemleri: SEO ve SEM'dir.</p>
-          <p>SEO ile aynı amacı vardır: Google arama motorunda ilk sıralara çıkmak.</p>
-          <p>Yöntemi: Fiyatını ödeyerek arama motorlarında en üst sıralara çıkmaktır (Ücretli Reklam Gösterimi)</p>
-        </div>
-      </section>
+  <section class="unit" id="unit10">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">10</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Backlink Analizi</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">10.1</span><h3>Dofollow ve Nofollow</h3></div>
+    <div class="card-grid"><div class="card"><h4>Dofollow</h4><p>Link veren sitenin size PageRank aktarmasıdır. Bir linkin kodu varsayılan olarak dofollow olarak çalışır.</p></div><div class="card"><h4>Nofollow</h4><p>Google botuna “Bu linki takip etme, kefaletim yok” komutu verir. PageRank veya anahtar kelime gücü aktarmaz.</p></div></div>
+    <div class="note-panel danger card"><p><strong>Dikkat:</strong> Dışarıdan alınan bütün linkler dofollow olursa Google bu durumdan yapaylık şüphesine düşebilir.</p></div>
+    <div class="topic-heading"><span class="topic-no">10.2</span><h3>Nofollow Nerelerde Kullanılır?</h3></div>
+    <div class="card-grid"><div class="card"><h4>Güvenilmeyen İçerikler</h4><p>Başkalarının link bırakabildiği alanlarda kötü sitelere kefil olunmasını engeller.</p></div><div class="card"><h4>Sponsor ve Ücretli Bağlantılar</h4><p>Bir bağlantı para karşılığında eklenmişse nofollow kullanılmalıdır.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">10.3</span><h3>Noindex ve Nofollow Farkı</h3></div>
+    <div class="comparison"><div class="bad"><h4>Noindex</h4><p>Sayfayı ve içeriğini komple görmezden gel; arama sonuçlarında görünmesin.</p></div><div class="good"><h4>Nofollow</h4><p>Sayfa görülsün ama bağlantı üzerinden PageRank geçişi kapanılsın.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">10.4</span><h3>Nofollow Hakkında Önemli Bilgiler</h3></div>
+    <ul><li>Nofollow Google tarafından geliştirilmiştir.</li><li>Google nofollow linklerden SEO değeri aktarmaz.</li><li>Yandex ve Yahoo nofollow linklerini dikkate alabilir.</li><li>Reklamlarda nofollow kullanılmalıdır.</li><li>Nofollow linkten gelen ziyaretçi sayılır.</li><li>Güvenilmeyen dış linklere nofollow eklemek sitenin itibarını koruyabilir.</li></ul>
+    <div class="topic-heading"><span class="topic-no">10.5</span><h3>Tercihler</h3></div>
+    <div class="card-grid"><div class="card"><h4>Alaka vs DoFollow</h4><p>Az link çıkışı yapan farklı konudaki dofollow link yerine, az link çıkışı yapan aynı konudaki nofollow link daha iyidir.</p></div><div class="card"><h4>Kalite vs Site-Wide Risk</h4><p>Kaliteli ve az link çıkışı yapan bir siteden nofollow link, kaliteli ama çok fazla link çıkışı yapan bir siteden dofollow linkten daha iyidir.</p></div><div class="card"><h4>Şartlar Aynıysa</h4><p>Dofollow link kazanır; hem kaliteli siteden gelir hem de PageRank gücünü doğrudan aktarır.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">10.6</span><h3>Backlink Alırken Bakılacak 11 Detay</h3></div>
+    <div class="badges"><span class="tag">Domain yaşı</span><span class="tag">Domain otoritesi</span><span class="tag">TrustRank</span><span class="tag">Alexa sırası</span><span class="tag">Alexa backlink sayısı</span><span class="tag">Backlinklerin kalitesi</span><span class="tag">PageRank</span><span class="tag">Link çıkışı</span><span class="tag">İçerik uyumu</span><span class="tag">Spam olmama</span><span class="tag">Kalıcı backlink</span></div>
+    <div class="note-panel warning card"><p><strong>En önemlisi:</strong> Backlinklerin kalıcı olmasıdır. Süre bitince link silinirse sıralama düşer ve Google bunu yapay link alımı olarak algılayabilir.</p></div>
+    <div class="topic-heading"><span class="topic-no">10.7</span><h3>Backlink Hızı ve Çeşitliliği</h3></div>
+    <p>Kısa sürede çok backlink almak yerine az ama kaliteli link hedeflenmelidir. Farklı türlerden, otoriter ve kalıcı linkler alınmalıdır; linkler diğer sayfalara da dağıtılmalıdır.</p>
+    <div class="topic-heading"><span class="topic-no">10.8</span><h3>Backlink Analiz Araçları</h3></div>
+    <div class="card-grid"><div class="card"><h4>Google Search Console</h4><p>Ücretsizdir ancak bütün backlinkleri tam olarak listelemeyebilir.</p></div><div class="card"><h4>Ahrefs / SeoMOZ</h4><p>Eksiksiz backlink listesi için ücretli olarak önerilir.</p></div><div class="card"><h4>MOZbar</h4><p>Domain Otoritesi (DA), Sayfa Otoritesi (PA) ve Spam Puanını gösterir.</p></div><div class="card"><h4>Netpeak Checker</h4><p>Binlerce linkin PR, Alexa, Domain yaşı, Dmoz, TrustRank, Majestic ve MozRank değerlerini topluca çıkarır.</p></div></div>
+  </section>
 
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.9</span><h3>SEO (Search Engine Optimization) ve SEM (Search Engine Marketing) Farkı</h3></div>
-        <div class="note-panel"><p>İlk sıralara çıkmak SEO ile zaman alacaktır ama en azından ilk sayfaya çıkmak için SEM ile parası hızlıca ilk sayfaya çıkabiliriz.</p></div>
-      </section>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.10</span><h3>Google Adwords</h3></div>
-        <div class="note-panel">
-          <p>"Kabin" kelimesi için Google arama ekranında 1 yazan yerdeki sonuçlar Adwords ile yayınlanan Reklam / Sponsor linklerdir.</p>
-          <p>Adwords, SEM için önemlidir.</p>
-          <p>Sponsor linkler, metin ve video reklamları istenilen konumda, zaman diliminde, kıtada veya sadece belli dilleri konuşan ülkelere göre ayarlanabilir.</p>
-          <p>Yaş, cinsiyet, ilgi alanları gibi kriterler belirlenip özelleştirilmiş reklamlar hazırlanabilir.</p>
-        </div>
-        <figure class="serp-figure">
-          <figcaption>SEM ve SEO farkı · Arama sonuçlarında reklam ve organik sonuç</figcaption>
-          <div class="serp-demo">
-            <div class="serp-query"><span aria-hidden="true">⌕</span>"Kabin" araması</div>
-            <div class="serp-results" aria-label="Ücretli reklam sonuçları">
-              <div class="serp-result"><small>Reklam · www.karmod.com</small><strong>En İyi Konteyner En İyi Fiyata - Türkiye'nin Avrupai Konteyneri</strong><p>Her Ebata Ofis Şantiye Konteyner En Uygun Fiyatlara Konteyner Ev Sipariş Verin</p></div>
-              <div class="serp-result"><small>Reklam · www.yelkencilerpazarlama.com.tr</small><strong>Hesaplı Polyester Mobo Kabin - YELKENCİLER Kabin Çeşitleri</strong><p>Kaliteli ve Ekonomik Bekçi Kabinleri Bütçe WC Duş Modüler Özel Amaçlı Kabinler</p></div>
-              <div class="serp-result"><small>Reklam · www.kabin.com.tr</small><strong>Polyester Mobo Kabin Fiyatları - Güvenlik Kabini Bekçi Kulübesi</strong><p>Her Ebata Ekonomik Modüler Kabinler, Güvenlik Kabin Kulübeleri Mobil WC Duşlar</p></div>
-            </div>
-            <div class="serp-organic">
-              <div class="serp-result"><small>www.karmod.com/kabin</small><strong>Kabin | Polyester Modüler Kabinler, Karmod</strong><p>Değişik ebatlarda ve ölçülerde modüler kabin modellerini görebilirsiniz.</p></div>
-            </div>
-            <div class="serp-legend"><span><b>1</b> Sponsor linkler · Ücretli reklam</span><span><b>2</b> Organik arama sonucu</span></div>
-          </div>
-        </figure>
-      </section>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.11</span><h3>SEM (Search Engine Marketing) Ücretlendirme</h3></div>
-        <div class="note-panel">
-          <ol>
-            <li><strong>BGBM (Bin Gösterim Başı Maliyet)</strong><br>İngilizcesi CPM Cost Per Mille (1000). Her binlik gösterim için belli bir fiyat belirlenir.</li>
-            <li><strong>ABM Aksiyon Başına Maliyet</strong><br>Müşterinin kayıt olma veya talepte bulunması gibi faaliyetleri ile yapılan ücretlendirme tipidir. Uygulaması zor olduğu için nadiren görülür.</li>
-            <li><strong>TBM Tıklama Başına Maliyet</strong><br>Reklam gösterilir ancak ödeme, reklama tıklanma durumlarında yapılır. CPC Cost Per Click olarak bilinir. En çok tercih edilendir.</li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">01.12</span><h3>Arama Motorları</h3></div>
-        <div class="note-panel"><p>Google ve Bing en popüleridir.</p><p>Yandex ise piyasada ağırlığını gitgide artırıyor.</p></div>
-      </section>
-    </section>
-
-    <section class="unit" id="seo-terimleri">
-      <div class="unit-header">
-        <div class="unit-num-block"><span class="unit-num">02</span><div class="unit-line"></div></div>
-        <div><h2 class="unit-title">SEO (Search Engine Optimization) Terimleri</h2></div>
-      </div>
-      <div class="unit-divider"></div>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">02.1</span><h3>Web Sitesi ve Yönetimi</h3></div>
-        <div class="term-list">
-          <article class="term"><div class="term-name">Webmaster<small>Site Sorumlusu, Yöneticisi</small></div><div class="term-copy"><p>Siteyi geliştiren ve yöneten kişidir.</p><p>Sitenin yazılım, grafik tasarım, SEO gibi teknik işleriyle uğraşır.</p></div></article>
-          <article class="term"><div class="term-name">Domain<small>Alan Adı</small></div><div class="term-copy"><p>Sitenin adresini gösterir.</p><p>google.com adresinde "google" domain adı, ".com" ise domain uzantısıdır.</p></div></article>
-          <article class="term"><div class="term-name">Hosting<small>Barındırma Hizmeti</small></div><div class="term-copy"><p>Site içindeki resim, metin, video vb. dosyaların depolandığı, internet üzerinden erişmemizi sağlayan bir hizmettir.</p><p>Sitenin yayında kalabilmesi için dosyalarını bir bilgisayarda saklaması gerekir işte bu saklama hizmetine hosting (barındırma) denir.</p><p>Hosting firmaları büyük veri merkezlerindeki güçlü sunucuları kullanır. Bu merkezlerde:</p><ul><li>Yüksek hızlı internet bağlantısı,</li><li>Yedekli sistemler,</li><li>UPS (Kesintisiz Güç Kaynağı): Elektrik gidince kısa süreli enerji sağlar.</li><li>Yangın söndürme sistemleri: Donanımları korur.</li></ul></div></article>
-          <article class="term"><div class="term-name">CMS<small>Content Management System / İçerik Yönetim Sistemi</small></div><div class="term-copy"><p>Siteyi kod yazmadan yönetmeyi sağlayan bir yönetim panelidir.</p><p>Siteye içerikler (yazı, resim, haber, ürün gibi) eklemek için kodlarla uğraşmak yerine hazır bir panel kullanır.</p><p>CMS; siteyi kaç kişi ziyaret etti, görüntülenme sayısı, sayfada kalma süresi gibi verileri raporlar.</p></div></article>
-          <article class="term"><div class="term-name">WordPress</div><div class="term-copy"><p>En yaygın CMS'dir. Açık kaynak kodludur, bu yüzden sürekli gelişir.</p><p>Template (tema/şablon) ve pluginler (eklentiler) içerir.</p><p>Template: Bir tema haber sitesi görünümü verir, diğeri e-ticaret sitesi görünümü verir.</p><p>Plugin: Form eklentisi ile iletişim formu eklenebilir, güvenlik eklentisi siteyi korur.</p></div></article>
-          <article class="term"><div class="term-name">Joomla</div><div class="term-copy"><p>Popüler açık kaynak araçlardan biridir.</p><p>Temel mantığı WordPress ile aynıdır.</p></div></article>
-        </div>
-      </section>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">02.2</span><h3>Link / Bağlantı</h3></div>
-        <div class="note-panel">
-          <p>Tıklandığında kullanıcıyı başka sayfaya götüren adreslerdir.</p>
-          <p>Hypertext: Metinlerin içine bağlantı eklemesini sağlayan yapıdır.</p>
-          <p>Eskiden sayfaların PageRank'ının yükselmesi büyük ölçüde linklere dayalıydı.</p>
-        </div>
-        <div class="term-list" style="margin-top:12px">
-          <article class="term"><div class="term-name">1. İç Bağlantı<small>Internal Link</small></div><div class="term-copy"><p>Aynı sitedeki başka bir sayfaya verilen bağlantıdır.</p><p>ÖR: SEO tekniklerini öğrenmek için SEO rehberimize bakabilirsiniz.</p></div></article>
-          <article class="term"><div class="term-name">2. Backlink<small>Inbound Link · Tavsiye Bağlantı</small></div><div class="term-copy"><p>Başka sitenin senin sitene verdiği bağlantıdır.</p><p>Bir siteye hangi sitelerin link verdiğini görmek için Google Webmaster Tools (günümüzde Google Search Console) ve Open Site Explorer kullanılır.</p><p>Organik yollarla alınan bağlantılardan yapılan backlinkler marka bilinirliği açısından olumlu etki yapar.</p></div></article>
-          <article class="term"><div class="term-name">3. Dış bağlantı<small>Outbound Link</small></div><div class="term-copy"><p>Kendi sitenden başka siteye verilen bağlantıdır.</p><p>Örnek: Bir blog yazısı yazdın ve "Google'ın SEO rehberine buradan ulaşabilirsiniz" dedin. Link çıkışı, harici link de denir.</p><p>NOT: Google eskiden şöyle düşünürdü. "Bir site başka siteye link veriyorsa, ona bir miktar değer aktarıyor olabilir". Bu yüzden siteler verdiği linklerin kendi SEO değerini düşürmemesi için nofollow etiketi ekler. Günümüzde bu etiket etkisini kaybetmiştir çünkü Google algoritmaları gelişmiştir.</p></div></article>
-          <article class="term"><div class="term-name">4. Hacklink<small>İzinsiz BackLink</small></div><div class="term-copy"><p>Sitenin güvenlik açığından yararlanarak, site sahibinden habersiz eklenen backlinktir.</p><p>Sayfada görünmeyebilir ancak kaynak kodunda göründüğünden arama motorları tarafından algılanır.</p></div></article>
-        </div>
-      </section>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">02.3</span><h3>Arama Motoru ve Sonuçları</h3></div>
-        <div class="term-list">
-          <article class="term"><div class="term-name">Algoritma</div><div class="term-copy"><p>Bir amaca ulaşmak için gerekli olan sıralı adımlardır.</p><p>Arama motorları için de bir algoritma vardır.</p><p>Google Algoritmaları:</p><ul><li>Panda (The Content Algorithm - İçerik Algoritması)</li><li>Penguin (The Links Algorithm - Bağlantı Algoritması)</li><li>Pirate (The Copyright Algorithm - Telif Hakkı Algoritması)</li><li>Pigeon (The Local Search Algorithm - Yerel Arama Algoritması)</li><li>Page Layout (The Layout Algorithm - Sayfa Düzeni Algoritması)</li></ul></div></article>
-          <article class="term"><div class="term-name">SERP<small>Search Engine Results Pages · Arama Motoru Sonuç Sayfaları</small></div><div class="term-copy"><p>Arama motorunun önümüze getirdiği listeleme sayfanın kendisidir.</p></div></article>
-          <article class="term"><div class="term-name">Robots.txt</div><div class="term-copy"><p>Arama motoru botlarının bir web sitesini ilk ziyaret ettiğinde baktığı ilk dosyadır.</p><p>Arama motorunun sitede hangi sayfaları ziyaret edeceği, hangilerini kayıt altına alması veya almaması gerektiği ile ilgili bilgileri içerir.</p><p>Arama motoru botları: Google siteleri kendi kendine gezer ve bunları yapan yazılımlara Googlebot veya arama motoru botları denir.</p></div></article>
-          <article class="term"><div class="term-name">Sitemap<small>Site Haritası</small></div><div class="term-copy"><p>Sitedeki tüm önemli sayfaların listesini içeren dosyadır.</p><p>Amacı: Google'a "Benim sitemde şu sayfalar var, bunları bulabilirsin" demektir.</p><p>Google'ın siteyi daha kolay taramasını sağlar.</p></div></article>
-          <article class="term"><div class="term-name">Meta Tags<small>Meta Etiketleri</small></div><div class="term-copy"><p>HTML kodunda bulunan site hakkında bilgiler içeren etiketlerdir.</p><p>Description: açıklama etiketi</p><p>Keywords: Anahtar kelimeler</p><p>Content Language: Sayfanın hangi dilde olduğu.</p></div></article>
-          <article class="term"><div class="term-name">Title<small>Başlık</small></div><div class="term-copy"><p>Arama motorları 55 karakter gösterir.</p><p>Her sayfanın başlıklarının farklı olması tıklanma oranlarını artırır.</p></div></article>
-          <article class="term"><div class="term-name">Meta Description<small>Meta Açıklama</small></div><div class="term-copy"><p>Sitede yer alan her bir sayfa ile ilgili kısa özetlerdir.</p><p>160 karakter gösterilir.</p><p>Her sayfa için farklı olması tıklanma oranlarını artırır.</p></div></article>
-          <article class="term"><div class="term-name">PageRank</div><div class="term-copy"><p>Google'ın geçmişte sayfaların değerini ölçmek için kullandığı bir puanlama sistemidir.</p></div></article>
-        </div>
-      </section>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">02.4</span><h3>SEO (Search Engine Optimization) Türleri ve Sıralama</h3></div>
-        <div class="term-list">
-          <article class="term"><div class="term-name">On Site / On Page SEO<small>Site İçi SEO</small></div><div class="term-copy"><p>Sitenin kendi içinde yapılan tüm SEO çalışmalarıdır.</p><p>Sayfa başlıkları, meta açıklamaları, URL düzeni, iç bağlantılar, site hızı, mobil uyumluluk.</p><p>Amaç: Kullanıcı deneyimini artırmak ve Google'ın siteyi daha kolay anlamasını sağlamaktır.</p></div></article>
-          <article class="term"><div class="term-name">Off Site / Off Page SEO<small>Site Dışı SEO</small></div><div class="term-copy"><p>Sitenin dışında yapılan SEO çalışmalarıdır.</p><p>Backlink almak, marka bilinirliği artırmak, sosyal medyada paylaşılmak, başka sitelerde adının geçmesi.</p></div></article>
-          <article class="term"><div class="term-name">Google Dance<small>Dalgalanma</small></div><div class="term-copy"><p>Google'ın algoritma değişiklikleri nedeniyle arama sonuçlarındaki büyük sıralama değişiklikleridir.</p></div></article>
-          <article class="term"><div class="term-name">Filtre<small>Sıralama Cezası</small></div><div class="term-copy"><p>Google'ın kurallara uymayan veya hileli SEO yapan siteleri arama sonuçlarında geriye atmasıdır. Ceza bildirimi gönderilmez ancak Google Analytics üzerinden takip edilebilir.</p><p>Sandbox: Site uzun süre ciddi şekilde görünürlüğünü kaybedebilir.</p></div></article>
-          <article class="term"><div class="term-name">Sandbox</div><div class="term-copy"><p>Sitenin arama sonuçlarında ciddi şekilde görünürlük kaybetmesidir.</p><p>Domain yani site adını arattığında çıkmıyorsa, çok arka sayfalarda yer alıyorsa site sandbox'a düşmüştür.</p><p>Kopya ve tekrarlanan içerik kullanmak, aşırı etiketleme, alakasız keywordsler, yeni sitenin hızlı backlink alması durumu, hızlı ve yoğun SEO çalışmaları cezaya neden olur.</p></div></article>
-          <article class="term"><div class="term-name">White Hat SEO<small>Legal SEO</small></div><div class="term-copy"><p>Arama motoru kurallarına uygun olarak siteyi üst sıralara ulaştırma teknikleridir.</p></div></article>
-          <article class="term"><div class="term-name">Black Hat SEO<small>Illegal SEO</small></div><div class="term-copy"><p>Yasal olmayan yollarla siteyi üst sıralara getirmeyi sağlayan tekniklerdir.</p><p>Arama motorlarının spam olarak algılayabileceği işlemler yapmaktır.</p></div></article>
-        </div>
-      </section>
-
-      <section class="topic">
-        <div class="topic-heading"><span class="topic-no">02.5</span><h3>Reklam, Analiz ve Dönüşüm</h3></div>
-        <div class="term-list">
-          <article class="term"><div class="term-name">Cookie<small>Çerez</small></div><div class="term-copy"><p>Siteye girdiğinde tarayıcına kaydedilen küçük metin dosyasıdır. Bu dosya sayesinde site seni hatırlar.</p><p>Ne İşe Yarar:</p><ul><li>Kullanıcı oturumunu hatırlar.</li><li>Google Analytics: Ziyaretçilerin siteyi nasıl kullandığını analiz etmek.</li><li>Google Ads Remarketing: Siteye gelen kişilere daha sonra başka sitelerden reklam göstermek.</li></ul><p>Örneğin: Bir telefon sitesine baktın, sonra YouTube'a girdin karşına aynı telefonun reklamı çıkması çerezlerden dolayıdır.</p></div></article>
-          <article class="term"><div class="term-name">Remarketing<small>Yeniden Pazarlama</small></div><div class="term-copy"><p>Siteni ziyaret eden kişilere siteden ayrıldıktan sonra başka web sitelerinde reklam göstermektir.</p><p>Kullanıcı siteye girer, tarayıcısına cookie bırakılır, başka sitelere girer ve reklam tekrar karşısına çıkar.</p><p>Marka bilinirliği artırılır, satışa dönüşüm oranı artar.</p></div></article>
-          <article class="term"><div class="term-name">AdSense</div><div class="term-copy"><p>Site sahiplerinin sitelerine reklam koyarak para kazanmasını sağlayan Google hizmetidir.</p><p>Sahip AdSense'e başvurur, Google siteyi inceler; eğer uygunsa reklam yayınlama izni verir.</p><p>AdSense: Site sahipleri para kazanır.</p></div></article>
-          <article class="term"><div class="term-name">AdWords<small>Günümüzde Google Ads</small></div><div class="term-copy"><p>Google'ın reklam verenler için sunduğu reklam platformudur.</p><p>AdWords: Reklam verenler para öder ve reklam çıkar.</p><p>Yeni açılmış veya henüz gelişmemiş siteler beklemek yerine tercih edebileceği yöntemdir.</p></div></article>
-          <article class="term"><div class="term-name">Analytics</div><div class="term-copy"><p>Ziyaretçiler hakkında analiz ve raporlar sunan ücretsiz Google hizmetidir.</p></div></article>
-          <article class="term"><div class="term-name">Alexa</div><div class="term-copy"><p>Sitelerin trafiklerine göre popülerliğini sıralayan bir analiz sitesidir.</p></div></article>
-          <article class="term"><div class="term-name">Landing Page<small>Varış Sayfası, Karşılama Sayfası</small></div><div class="term-copy"><p>Ziyaretçiyi belli hedefe yönlendirmek için özel hazırlanmış tek web sayfasıdır.</p><p>Amaç: Ziyaretçiyi sadece bilgilendirmek değil harekete geçirmektir.</p></div></article>
-          <article class="term"><div class="term-name">Lead</div><div class="term-copy"><p>Şirketin ürün ve hizmetleri ile ilgilenen ve firmaya iletişim bilgilerini bırakan potansiyel müşteridir.</p><p>Örneğin: Bir yazılım şirketinin sitesine girdin, “Ücretsiz demo al” dedin ve adını e-postanı girdin, artık o firma için potansiyel müşterisin yani lead'sin.</p></div></article>
-          <article class="term"><div class="term-name">CTA<small>Call to Action · Eylem Çağrısı</small></div><div class="term-copy"><p>Ziyaretçileri harekete geçirmeye yönlendiren mesaj ve butonlardır.</p></div></article>
-        </div>
-        <div class="flow" aria-label="Landing Page, CTA ve Lead ilişkisi">
-          <div class="flow-step"><b>1. Landing Page</b><span>Ziyaretçiyi belirli bir amaca yönlendiren özel hazırlanmış sayfa.</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><b>2. CTA</b><span>Ziyaretçiye yapılacak eylemi gösteren buton/mesaj.</span></div>
-          <div class="flow-arrow" aria-hidden="true">→</div>
-          <div class="flow-step"><b>3. Lead</b><span>CTA sayesinde bilgilerini bırakan veya iletişim kuran potansiyel müşteri.</span></div>
-        </div>
-      </section>
-
-    </section>
-
-    <footer class="footer"><a href="index.html">← MIS Portal'a dön</a><span>Arama Motoru Optimizasyonu · Ders notları</span></footer>
+  <section class="unit" id="unit11">
+    <div class="unit-header"><div class="unit-num-block"><span class="unit-num">11</span><div class="unit-line"></div></div><div class="unit-title-block"><h2 class="unit-title">Sosyal Ağlar</h2></div></div>
+    <div class="topic-heading"><span class="topic-no">11.1</span><h3>Sahte Takipçi Tuzağı</h3></div>
+    <p><strong>Bot Takipçi:</strong> Sosyal medya hesabına parayla binlerce sahte/bot takipçi satın almak, binlerce spam backlink almakla birebir aynıdır ve spam olarak algılanır.</p>
+    <div class="topic-heading"><span class="topic-no">11.2</span><h3>Google Veri Merkezi İş Ortağı</h3></div>
+    <p>Google, “Google Veri Merkezi İş Ortağı” olan sosyal ağlara ayrı önem verir. Özellikle Google+ ve Reddit paylaşımlarının ve trafiğinin diğer ağlara göre daha değerli olduğu düşünülür.</p>
+    <div class="card"><h4>Neden Facebook, Twitter ve LinkedIn Listede Yok?</h4><p>Bu ağlar Google’ın doğrudan rakipleridir. Kullanıcı verilerini Google’a sunmak istememiş olabilirler.</p></div>
+    <div class="topic-heading"><span class="topic-no">11.3</span><h3>Facebook ve Nofollow</h3></div>
+    <p>Facebook’tan dışarı verilen bütün linkler nofollow etiketlidir; PageRank aktarımı olmaz. Buradaki asıl amaç PageRank kasmak değil, etkileşim ve gerçek ziyaretçi trafiği elde etmektir.</p>
+    <div class="topic-heading"><span class="topic-no">11.4</span><h3>Twitter ve SEO</h3></div>
+    <p>Twitter sosyal ağ ve mikroblog platformudur. Google’ın hesabı indeksleyebilmesi için profil %100 doldurulmalıdır. <strong>Yerel SEO</strong> için konum ve telefon bilgisi mutlaka girilmelidir.</p>
+    <div class="card-grid"><div class="card"><h4>Profilde Olması Gerekenler</h4><ul><li>İletişim bilgileri</li><li>Şirket web sitesi / blog URL’si</li><li>160 karakterlik bio açıklaması</li></ul></div><div class="card"><h4>Düzenli Retweet</h4><p>Profilde anahtar kelimeler içeren paylaşımlar çoğaldıkça Google bağlantılı siteyi yükseltme eğilimi gösterebilir.</p></div></div>
+    <div class="topic-heading"><span class="topic-no">11.5</span><h3>Kolayca Retweet Almanın Yolları</h3></div>
+    <div class="card-grid three"><div class="card">Hedef kitlenin ilgisini çekecek metinler</div><div class="card">Özgün kelimeler ve cümleler</div><div class="card">İnsanların internette aktif olduğu saatlerde paylaşım</div><div class="card">Doğru hashtag kullanımı</div></div>
+    <p><strong>Hashtag (#):</strong> Sosyal ağlarda konuları birbirine bağlayan en güçlü araçtır. İdeal hashtag kullanımı; hesabınıza dikkat çekebilir, Google sıralamasını artırabilir ve satış, tanınırlık ve etkileşimi yükseltebilir.</p>
+  </section>
 </main>
 </div>
 <script>
-function goToSection(id){
-  const section=document.getElementById(id);
-  if(!section)return;
-  section.scrollIntoView({behavior:'smooth',block:'start'});
-  if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('open');
-}
+function goToSection(id){const el=document.getElementById(id);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'start'});if(innerWidth<=768)document.getElementById('sidebar').classList.remove('open')}
 function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
-const sections=document.querySelectorAll('.unit');
-const navItems=document.querySelectorAll('.nav-item');
-const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){
-    navItems.forEach(item=>item.classList.toggle('active',item.getAttribute('onclick')?.includes(entry.target.id)));
-  }
-}),{rootMargin:'-20% 0px -60% 0px'});
+const sections=document.querySelectorAll('.unit');const navItems=document.querySelectorAll('.nav-item');
+const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navItems.forEach(item=>item.classList.toggle('active',item.getAttribute('onclick')?.includes(entry.target.id)))}})},{rootMargin:'-20% 0px -60% 0px'});
 sections.forEach(section=>observer.observe(section));
-const progressFill=document.getElementById('progressFill');
-function updateProgress(){
-  const total=document.documentElement.scrollHeight-window.innerHeight;
-  progressFill.style.width=(total>0?window.scrollY/total*100:0)+'%';
-}
-window.addEventListener('scroll',updateProgress,{passive:true});
-window.addEventListener('resize',updateProgress);
-updateProgress();
+window.addEventListener('scroll',()=>{const el=document.getElementById('progressFill');const max=document.documentElement.scrollHeight-innerHeight;el.style.width=(max>0?(scrollY/max*100):0)+'%'},{passive:true});
 </script>
 <script src="theme.js" defer></script>
 </body>
