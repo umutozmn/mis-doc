@@ -198,7 +198,28 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       <a class="nav-item" href="#h7-22"><span class="nav-item-num">97</span>Hibrit Metodoloji</a>
       <a class="nav-item" href="#h7-23"><span class="nav-item-num">98</span>Metodoloji Karşılaştırma Matrisi ve RAID Log</a>
       <a class="nav-item" href="#h7-24"><span class="nav-item-num">99</span>Sınıf İçi Rol Oynama Simülasyonu</a>
-      <a class="nav-item" href="#ekstra"><span class="nav-item-num">100</span>Ekstra</a>
+      <a class="nav-item week-nav-item" href="#hafta-8"><span class="nav-item-num">100</span>Hafta 8</a>
+      <a class="nav-item" href="#h8-1"><span class="nav-item-num">101</span>İş Süreci ve SIPOC Modeli</a>
+      <a class="nav-item" href="#h8-2"><span class="nav-item-num">102</span>Süreç Seviyeleri ve Mevcut Durum Analizi</a>
+      <a class="nav-item" href="#h8-3"><span class="nav-item-num">103</span>Süreç Analizi ve Bilgi Toplama</a>
+      <a class="nav-item" href="#h8-4"><span class="nav-item-num">104</span>Gri Alanlar ve IPO Analiz Tablosu</a>
+      <a class="nav-item" href="#h8-5"><span class="nav-item-num">105</span>Veri Akış Diyagramları (DFD)</a>
+      <a class="nav-item" href="#h8-6"><span class="nav-item-num">106</span>İş Akış Şemaları ve DFD Karşılaştırması</a>
+      <a class="nav-item" href="#h8-7"><span class="nav-item-num">107</span>Darboğazlar, Bilgi Siloları ve KPI'lar</a>
+      <a class="nav-item" href="#h8-8"><span class="nav-item-num">108</span>Kök Neden ve Katma Değer Analizi</a>
+      <a class="nav-item" href="#h8-9"><span class="nav-item-num">109</span>As-Is Raporu, Çalıştay ve Onay</a>
+      <a class="nav-item week-nav-item" href="#hafta-9"><span class="nav-item-num">110</span>Hafta 9</a>
+      <a class="nav-item" href="#h9-1"><span class="nav-item-num">111</span>İş Süreçlerinin Yeniden Yapılandırılması</a>
+      <a class="nav-item" href="#h9-2"><span class="nav-item-num">112</span>En İyi Uygulamalar ve Süreç Olgunluğu</a>
+      <a class="nav-item" href="#h9-3"><span class="nav-item-num">113</span>To-Be Tasarımının İlkeleri</a>
+      <a class="nav-item" href="#h9-4"><span class="nav-item-num">114</span>Boşluk (Gap) Analizi ve Kararları</a>
+      <a class="nav-item" href="#h9-5"><span class="nav-item-num">115</span>Özelleştirme Kararı ve Gap Log</a>
+      <a class="nav-item" href="#h9-6"><span class="nav-item-num">116</span>Parametrizasyon ve Özelleştirme</a>
+      <a class="nav-item" href="#h9-7"><span class="nav-item-num">117</span>Teknik Geliştirme Nesneleri — RICEFW</a>
+      <a class="nav-item" href="#h9-8"><span class="nav-item-num">118</span>Business Blueprint (BBP)</a>
+      <a class="nav-item" href="#h9-9"><span class="nav-item-num">119</span>FDD ve TDD Tasarım Dokümanları</a>
+      <a class="nav-item" href="#h9-10"><span class="nav-item-num">120</span>Kapsam Değişikliği ve Karar Simülasyonu</a>
+      <a class="nav-item" href="#ekstra"><span class="nav-item-num">121</span>Ekstra</a>
   </nav>
 </aside>
 
@@ -2818,6 +2839,355 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         <div class="step"><span class="num">1</span><div><strong>Müşteri Proje Yöneticisi:</strong> Önce sakinleşip süreci inceler: Satış Direktörü'nün isteği gerçekten ticari bir zorunluluk mu, yoksa mevcut standart ekranla küçük bir uyarlamayla çözülebilir mi diye sorgular.</div></div>
         <div class="step"><span class="num">2</span><div><strong>Danışman Proje Yöneticisi:</strong> Sözleşme kapsamını (SOW) ve bütçeyi savunur. "Bedavaya yapın" baskısına direnir; yapılacaksa resmi bir Değişim Talebi (Change Request) formu doldurup 4 hafta gecikme ve 25 adam/gün maliyet etkisini yazılı olarak sunar.</div></div>
         <div class="step"><span class="num">3</span><div><strong>SteerCo Başkanı (Yönlendirme Komitesi):</strong> İki taraf orta yolda buluşamazsa konu eskalasyonla SteerCo'ya çıkar. Komite nihai hakem olarak bağlayıcı kararı verir: Ya "Ek 25 adam/gün bütçeyi ve 4 haftalık gecikmeyi onaylıyorum, yapılsın" der; ya da "Hayır, bütçe aşılamaz, standart ekranla devam edilecek, bu istek Faz-2'ye ertelendi" der.</div></div>
+      </div>
+    </section>
+    <div class="wk" id="hafta-8"><span>8</span>
+      <h1><strong>Hafta 8: Süreç Analitiği — Mevcut Durumun Modellenmesi ("As-Is"), Veri Akış Mimarisi ve Darboğaz Tespiti</strong>
+      </h1>
+    </div>
+    <section id="h8-1">
+      <h2><strong>"İş Süreci" Nedir ve SIPOC Modeli</strong></h2>
+      <p><strong>İş Süreci Nedir?</strong> Bir işi başından sonuna kadar belli adımlarla yapmaktır.</p>
+      <p><strong>Örnek:</strong> Bir hamburgerci düşün. Ham eti ve ekmeği alıp pişirip müşteriye sıcak menü olarak vermen bir "iş sürecidir".</p>
+      <p>Bu süreci kolayca anlamak için SIPOC diye 5 harfli bir şablon kullanırız:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>S — Suppliers (Tedarikçiler):</strong> Sana malzemeyi veya bilgiyi veren kişi/kurum (Örn: Eti getiren kasap ya da talebi açan satışçı).</div></div>
+        <div class="step"><span class="num">2</span><div><strong>I — Inputs (Girdiler):</strong> İşlemek için aldığın ham kaynak (Örn: Kıyma, ekmek veya müşterinin sipariş formu).</div></div>
+        <div class="step"><span class="num">3</span><div><strong>P — Process (Süreç Adımları):</strong> Aldığın şeyi dönüştürdüğün adımlar (Örn: Köfteyi pişirmek, ekmeğe koymak).</div></div>
+        <div class="step"><span class="num">4</span><div><strong>O — Outputs (Çıktılar):</strong> İşlem bitince ortaya çıkan ürün, hizmet veya doğrulanmış bilgi (Örn: Hazır hamburger veya onaylanmış fatura).</div></div>
+        <div class="step"><span class="num">5</span><div><strong>C — Customers (Müşteriler):</strong> O çıktıyı kullanan son alıcı ya da bir sonraki departman (Örn: Hamburgeri yiyen müşteri ya da faturayı ödeyecek muhasebe birimi).</div></div>
+      </div>
+    </section>
+    <section id="h8-2">
+      <h2><strong>Süreçleri Büyükten Küçüğe Bölme (Seviyelendirme / Leveling)</strong></h2>
+      <p>Bir işi ne kadar detaylı anlattığın ile ilgilidir.</p>
+      <div class="grid">
+        <div class="card"><strong>Seviye 0 (Makro Süreç / Mega Process):</strong> En uzaktan bakış. Burada sadece şirketin en büyük işleri görünür. "Şirket hangi büyük işleri yapıyor?" Örnek: Satın alma.</div>
+        <div class="card"><strong>Seviye 1 (Temel / Alt Süreç):</strong> Bir tık yaklaştık. Örneğin "Satın Alma" sürecini seçtik. Bunun içinde şunlar olabilir: Sipariş oluşturma, teklif toplama vs.</div>
+        <div class="card"><strong>Seviye 2 (Aktivite / İş Adımı):</strong> Biraz daha yaklaştık. Örneğin "Sipariş oluşturma" adımının içine girdik ve burada ürün seçimi, miktar girişi vb. vardır. Çalışanların yaptığı gerçek iş adımlarıdır.</div>
+        <div class="card"><strong>Seviye 3 (Görev / Task / Mikro Adım):</strong> En detaylı seviyedir. Kullanıcının bilgisayar başında hangi ekrana tıkladığı, hangi kutucuğa ne yazdığı ve bunun veritabanına nasıl kaydolduğu.</div>
+      </div>
+      <h3><strong>Mevcut Durumu ("As-Is") Neden İnceleriz?</strong></h3>
+      <p>Yeni bir sistem kurmadan önce, şirketin şu anda nasıl çalıştığını anlamamız gerekir.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Mevcut Röntgeni Çekmek:</strong> Doktor röntgen çekmeden ameliyat etmez. Şirketin neyi iyi yaptığını, bilginin nereden aktığını ve nerede aksadığını netleştirmek için röntgen çekeriz.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Kafadaki Gizli Bilgiyi (Zımni Bilgi) Yazıya Dökmek:</strong> Bazı şirketlerde işler belirli kişilerin tecrübesine bağlıdır. İşten ayrılma vs. gibi durumlarda işler aksar. Bunun için şirket bütün bilgileri belge hâline getirir.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Kaosu Bilgisayara Taşımamak:</strong> Bozuk süreçler bilgisayara aktarılırsa çok hızlı ilerleyen karmaşa olur. Eskiden kâğıtla yaptığın saçmalığı artık bilgisayarla daha hızlı yaparsın! Buna "Otomasyona bağlanmış kaos" denir.</div></div>
+      </div>
+      <h3><strong>Büyük Tuzak: "Varsaymak" (De Jure vs. De Facto)</strong></h3>
+      <p>Bir analizci şirkete gidip "Herhalde siparişler önce müdüre gidiyordur." diye düşünürse yanlış analiz yapabilir. Çünkü belki de gerçekte öyle değildir.</p>
+      <div class="grid">
+        <div class="card"><strong>De Jure (Resmi Kural):</strong> Bu, şirketin kâğıt üzerinde yazan kurallarıdır.</div>
+        <div class="card"><strong>De Facto (Sahadaki Gerçek Hayat):</strong> Gerçek hayatta işler farklı olabilir. Örneğin bazen muhasebe kontrolleri atlanabilir, sipariş hemen hazırlanır.</div>
+      </div>
+    </section>
+    <section id="h8-3">
+      <h2><strong>Süreç Analizi Nasıl Yapılır? (5 Adımlık Metodoloji)</strong></h2>
+      <p>Analiz yaparken sırayla şu 5 adımı takip ederiz:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Kapsam &amp; Süreç Ağacı:</strong> Önce hangi işi inceleyeceğimize karar veririz. Örneğin bir e-ticaret şirketinde sadece Sipariş Süreci incelenecek olsun.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Saha Mülakatları:</strong> Sahaya iner, çalışanlarla konuşur, onları izler ve kullandıkları belgeleri toplarız.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Standart Modelleme:</strong> Topladığımız bilgileri çizimlere dönüştürürüz.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Darboğaz &amp; Kök Neden:</strong> Çizdiğimiz haritada işin nerede tıkandığını, israfın nerede olduğunu ve bunun gerçek sebebini buluruz.</div></div>
+        <div class="step"><span class="num">5</span><div><strong>Paydaş Doğrulaması:</strong> Şirketteki ilgili herkesi toplayıp "Bakın mevcut hâliniz bu, onaylıyor musunuz?" diye onay (As-Is Sign-Off) alırız.</div></div>
+      </div>
+      <h3><strong>Bilgiyi Sahadan Nasıl Toplarız? (3 Yöntem)</strong></h3>
+      <p>Dedektif gibi çalışırız ve şu 3 yöntemi kullanırız:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Derinlemesine Yapılandırılmış Mülakatlar:</strong> İşi yapan kişiyle konuşuruz. Sürecin adımlarını kişinin ağzından öğreniriz.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>İş Başı Gölgeleme (Job Shadowing):</strong> Çalışanları iş yaparken izleriz.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Belge Arkeolojisi:</strong> Şirket içinde kullanılan tüm belgeleri inceleriz.</div></div>
+      </div>
+      <h3><strong>Mülakat Yaparken Nasıl Soru Sorulur?</strong></h3>
+      <p>Görüşmeye eli kolu sallayarak gidilmez. Önce ön hazırlık yapılır; yani görüşeceğin birimin şirketteki yerini ve ne iş yaptığını önceden öğrenip gidersin.</p>
+      <p>Görüşmede soracağın 3 sihirli soru kalıbı şudur:</p>
+      <ol class="ul">
+        <li>"Bu bilgi sana kimden ve hangi olay olunca geliyor?" Bu soru sürecin başlangıcını, girdiyi bulmak içindir.</li>
+        <li>"Kararı neye göre veriyorsun?" Bu soru süreç içindeki kuralları ve kontrolleri anlamak içindir.</li>
+        <li>"İş bitince sonucu kime ve nasıl gönderiyorsun?" Bu soru çıktının nereye gittiğini öğrenmek içindir.</li>
+      </ol>
+    </section>
+    <section id="h8-4">
+      <h2><strong>Sahipsiz İşler: Departmanlar Arası "Gri Alanlar" (No Man's Land)</strong></h2>
+      <p>Bir departmanın görevinin bittiği, diğer departmanın görevinin başladığı o ara bölgede bazen kimsenin sahip çıkmadığı işler kalır. Buna "Gri Alan" veya "Sahipsiz Topraklar" denir.</p>
+      <div class="callout"><strong>Slayttaki Örnek Problem:</strong> Tedarikçiden mal geldi, Kalite Kontrol birimi baktı ve "Bu mal bozuk, reddediyorum" dedi. Peki şimdi ne olacak? Bu bozuk malı fiziksel olarak iade deposuna kim taşıyacak? (Depo mu, Kalite mi?)</div>
+      <p><strong>Analizcinin Görevi:</strong> İşte bu kopuklukları yakalayıp "Bu adımın sorumlusu şu kişidir" diyerek netleştirmektir.</p>
+      <h3><strong>Her İşi Standart Tabloya Dökmek (IPO Analiz Tablosu)</strong></h3>
+      <p>Topladığımız bilgileri karışık notlar hâlinde bırakmayız, her işi aynı formatta yazarız. Bu formata IPO (Input Process Output) Analiz Tablosu denir.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Tetikleyici Olay (Trigger):</strong> Bu işi başlatan kıvılcım ne? (Örn: Stok azaldı vs.)</div></div>
+        <div class="step"><span class="num">2</span><div><strong>İcracı Rol (Actor):</strong> Bu işi kim yapıyor? (Örn: Depo Sorumlusu.)</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Girdi Dokümanı/Verisi:</strong> İşi yaparken hangi bilgiye veya belgeye bakıyor? (Örn: Günlük stok listesi.)</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Kontrol ve Karar Mantığı:</strong> Hangi kuralı uyguluyor? (Örn: Stok kritik sınırın altındaysa talep aç.)</div></div>
+        <div class="step"><span class="num">5</span><div><strong>Çıktı Dokümanı/Kayıt:</strong> İşin sonunda ne üretiyor? (Örn: Satınalma Talep Formu.)</div></div>
+        <div class="step"><span class="num">6</span><div><strong>Hedef Alıcı/Birim:</strong> Bu çıktıyı kime yolluyor? (Örn: Satınalma Departmanı.)</div></div>
+      </div>
+    </section>
+    <section id="h8-5">
+      <h2><strong>Neden Yazıyla Değil de Çizimle (Görsel) Anlatıyoruz?</strong></h2>
+      <p>Görsel çizim (modelleme) ortak dil ve netlik sağlar.</p>
+      <p>Bunun için dünyaca kabul görmüş 2 standart çizim yöntemi kullanırız: Veri Akış Şemaları (DFD) ve Kulvarlı İş Akış Şemaları (Swimlane Flowcharts / BPMN).</p>
+      <h3><strong>Veri Akış Diyagramları (DFD) — Temel Semboller</strong></h3>
+      <p>DFD, bir şirkette verinin nereden geldiğini, nerede işlendiğini ve nereye gittiğini gösterir.</p>
+      <p>4 temel şekli vardır (Yourdon / DeMarco Standardı):</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Dikdörtgen — Dış Varlık (External Entity):</strong> Bizim sistemin dışındaki aktörler. (Örn: Müşteri, Tedarikçi, Banka, Vergi Dairesi.)</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Daire veya Yuvarlak Kutu — Süreç (Process):</strong> Gelen veriyi işleyen ve değiştiren yerdir. (Örn: Fatura Hesapla.)</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Açık Çift Çizgi — Veri Deposu (Data Store):</strong> Verinin saklandığı yer. (Örn: Dosya dolabı, Excel klasörü veya SQL veritabanı tablosu.)</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Ok — Veri Akışı (Data Flow):</strong> Bilginin hangi yönde hareket ettiğini gösterir.</div></div>
+      </div>
+      <h3><strong>DFD Çizerken Asla Yapılmayacak 4 Yasak Kural!</strong></h3>
+      <p>DFD çizerken bilgisayar bilimleri gereği uyulması zorunlu 4 kural vardır:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Kural 1:</strong> İki Dış Varlık (örneğin Müşteri ile Banka) birbirine doğrudan okla bağlanamaz. Sanki müşteri bankaya doğrudan veri gönderiyormuş gibi olur. Önce veri bizim sistemimize gelir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Kural 2:</strong> Veri depoları birbirine bağlanamaz. Kendi kendilerine konuşuyorlarmış gibi olurlar.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Kural 3 — "Mucize" (Miracle) Hatası:</strong> İçine hiçbir girdi oku girmeyen bir süreç balonundan durduk yere çıktı oku çıkamaz! Örneğin: Hiç bilgi gelmeden fatura oluşamaz. Sipariş → Fatura Oluştur → Fatura olmalıdır.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Kural 4 — "Kara Delik" (Black Hole) Hatası:</strong> Veri girdi, onaylandı mı, kaydedildi mi, çıktı üretildi mi? Süreç mutlaka sonuç üretmelidir.</div></div>
+      </div>
+    </section>
+    <section id="h8-6">
+      <h2><strong>İş Akış Şemaları (Flowcharts) ve Şekilleri</strong></h2>
+      <p>DFD verinin hareketini gösterir, İş Akış Şeması (Flowchart) ise işin hangi sırayla yapıldığını gösterir. Bir işi yaparken hangi adımlardan geçiyoruz ve hangi durumda ne karar veriyoruz?</p>
+      <p>4 temel şekli vardır:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Elips (Terminatör):</strong> Bu şekil sürecin nerede başladığını veya bittiğini gösterir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Dikdörtgen:</strong> Bir kişinin veya sistemin yaptığı işi gösterir. (Örn: Siparişi sisteme gir.)</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Eşkenar Dörtgen / Baklava:</strong> Karar / Koşul Noktası! Bir soru sorulur ve yol ikiye ayrılır. (Evet / Hayır.)</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Altı Dalgalı Dikdörtgen:</strong> Çıktı alınan Belge / Doküman (Örn: İrsaliye, Fatura.)</div></div>
+      </div>
+      <h3><strong>Karar Noktaları</strong></h3>
+      <p>Akış şemasında karar noktaları net olmalıdır ve hata olduğunda sürecin nereye geri döneceği gösterilmelidir.</p>
+      <p><strong>Deterministik Dallanma:</strong> Aynı şartta her zaman aynı sonuç çıkmalıdır. Örneğin: "Kredi limiti 50.000 TL üzerindeyse onay ver" nettir. "Kredi limiti biraz iyiyse onay ver" belirsizdir, herkes farklı yorumlar.</p>
+      <h3><strong>Kulvarlı İş Akış Şeması (Cross-Functional / Swimlane)</strong></h3>
+      <p>Normal akış şeması "hangi işler yapılıyor?" der. Swimlane (kulvarlı akış şeması) ise "bu işi kim yapıyor?" sorusunu da gösterir. Yani departmanlara ayrılmış akış şemasıdır.</p>
+      <h3><strong>Büyük Karşılaştırma: DFD vs. İş Akış Şeması</strong></h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Neye Bakar?</th><th>Veri Akış Diyagramı (DFD)</th><th>İş Akış Şeması (Flowchart / Swimlane)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ana Odağı</strong></td><td>"Bilgi nereden geliyor, nerede işleniyor, nereye kaydediliyor?"</td><td>Hangi işi, kim, hangi sırayla yapar?</td></tr>
+            <tr><td><strong>Zaman / Sıra</strong></td><td>Zaman sırası önemli değil, "veri hangi süreçlerden geçiyor".</td><td>Tamamen zaman ve işlem sırasına göredir.</td></tr>
+            <tr><td><strong>Karar (Evet/Hayır)</strong></td><td>Amaç karar vermek değil, veri hareketi göstermektir.</td><td>Bolca karar düğümü ve geri dönüş döngüsü vardır.</td></tr>
+            <tr><td><strong>Kim Ne İçin Kullanır?</strong></td><td>Yazılımcılar veritabanı ve yazılım mimarisini kurmak için.</td><td>Yöneticiler ve analizciler işleyişi görüp hızlandırmak için.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="h8-7">
+      <h2><strong>Şirketteki İsraf ve Tıkanıklık (Darboğaz / Bottleneck) Türleri</strong></h2>
+      <p>Darboğaz, tıpkı bir şişenin ince ağzı gibi bütün akışı yavaşlatan noktadır. 3 ana türü vardır:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Bekleme Süreleri:</strong> Bir faturanın veya siparişin müdürün masasında imza beklerken boş boş yattığı günler.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Mükerrer Veri Girişi:</strong> Aynı müşterinin adını ve adresini önce müşteri ilişkileri (CRM) programına, sonra satışçının Excel'ine, sonra muhasebe programına 3 kere elle yazmak! (Hem zaman kaybı hem yazım hatası.)</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Aşırı Kontrol ve Bürokrasi:</strong> İşe hiçbir faydası olmayan, sadece çalışanlara güvenilmediği için konulmuş 4-5 basamaklı gereksiz imza süreçleri.</div></div>
+      </div>
+      <h3><strong>Bilgi Siloları ve "Gölge Excel" (Shadow IT) Tehlikesi</strong></h3>
+      <p>Şirketin ortak bir sistemi olmazsa herkes kendi küçük sistemini kurar ve zamanla büyük karmaşa oluşur.</p>
+      <p>Her departman kendi içine kapanıp bilgiyi sakladığı için bunlara Bilgi Silosu, bu Excel'lere de Gölge IT / Gölge Excel denir.</p>
+      <p><strong>Neden Çok Tehlikelidir?</strong></p>
+      <ul class="ul">
+        <li>Bir çalışan Excel'deki formülü bozabilir, fark edilmez ve hesaplar yanlış çıkar.</li>
+        <li>Veriler çalışanın kişisel bilgisayarında durduğu için bilgisayar bozulursa silinir, çalışan giderse veya USB'ye atarsa şirket dışına sızar.</li>
+        <li><strong>"Tek Doğruluk Kaynağı" (SSOT)</strong> kaybolur: Toplantıda Satış Müdürü "Bu ay 500 sattık" der, Muhasebe "Hayır 420" der, Depo "460 çıktı" der. Çünkü herkes kendi Excel'ine bakar!</li>
+      </ul>
+      <h3><strong>Mevcut Durumu Sayılarla Ölçmek (As-Is KPI Metrikleri)</strong></h3>
+      <p>Bir sistemi (KKP/ERP) kurmadan önce, şirketin şu anki durumunu ölçmeliyiz ki sonradan gerçekten iyileşme oldu mu anlayabilelim.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Süreç Çevrim Süresi:</strong> "Bir işin başlamasıyla bitmesi arasında ne kadar zaman geçiyor?"</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Hata ve İade Oranları:</strong> Yanlış veri girişi yüzünden müşteriye yanlış ürün gönderme veya hatalı kesilip iptal/revize edilen fatura oranı.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>İşlem Başına İdari Maliyet:</strong> "Bir siparişi veya faturayı yönetmek şirkete ne kadara mal oluyor?"</div></div>
+      </div>
+    </section>
+    <section id="h8-8">
+      <h2><strong>Sorunun Köküne İnmek: Balık Kılçığı (Ishikawa) ve "5 Neden"</strong></h2>
+      <p>"Sevkiyatlar gecikiyor" cümlesi de bir sorun değil, sadece belirtidir. Asıl kök sebebi bulmak için Ishikawa (Balık Kılçığı) diyagramı veya arka arkaya 5 kez "Neden?" sorduğumuz 5 Neden (5-Whys) metodunu kullanırız.</p>
+      <p><strong>Slayttaki 5 Neden Örneği:</strong></p>
+      <ol class="ul">
+        <li><strong>Sevkiyat neden gecikti?</strong> Depoda ürünü saracak ambalaj malzemesi yoktu.</li>
+        <li><strong>Ambalaj neden yoktu?</strong> Satınalma siparişi geç verdi.</li>
+        <li><strong>Satınalma neden geç verdi?</strong> Depodan satınalmaya "ambalaj bitti" diye ihtiyaç bildirimi yapılmadı.</li>
+        <li><strong>Bildirim neden yapılmadı?</strong> Ambalaj stoğu Excel'den takip ediliyordu ve bakmak unutuldu.</li>
+        <li><strong>Neden Excel'de unutuldu?</strong> Çünkü şirkette merkezi bir KKP ve malzemeleri otomatik hesaplayan bir MPS/MRP (üretim/malzeme planlama) sistemi yok!</li>
+      </ol>
+      <p>5 adımda "sevkiyat gecikmesi" belirtisinden asıl kök nedene (KKP eksikliğine) ulaştık!</p>
+      <h3><strong>Katma Değer Analizi (Hangi İş Faydalı, Hangisi Çöp?)</strong></h3>
+      <p>Süreçteki her adımı tek tek inceleyip 3 sepete ayırırız:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Katma Değerli Faaliyetler:</strong> Müşterinin para ödemeye razı olduğu, ürüne gerçekten değer katan işler. (Örn: Ürünün üretilmesi, montajının yapılması, paketlenmesi.)</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Zorunlu Katma Değersiz Faaliyetler:</strong> Müşteri "Bunu yaptınız diye ekstra para vermem" der ama devlet/kanun zorunlu tuttuğu için mecburen yaptığımız işler. (Örn: Vergi beyannamesi vermek, resmi devlet bildirimleri.)</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Saf İsraf Faaliyetler:</strong> Ne müşteriye faydası var ne kanunen zorunlu! (Örn: Aynı veriyi 3 yere elle girmek, onay için günlerce beklemek, mükerrer kontroller.) İşte yeni KKP sisteminde bu adımları tamamen çöpe atacağız!</div></div>
+      </div>
+    </section>
+    <section id="h8-9">
+      <h2><strong>"As-Is" Mevcut Durum Analiz Raporunun İçinde Neler Olur?</strong></h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Yönetici Özeti:</strong> Üst yönetime sunulan kısa özet. Şirketin genel durumu ve en önemli sorunlar anlatılır.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Süreç Haritaları Kataloğu:</strong> Şirkette işlerin nasıl yürüdüğünü gösteren tüm süreç diyagramlarının (DFD ve iş akış şemaları) bulunduğu bölüm.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Enformasyon ve Form Envanteri:</strong> Şirkette kullanılan tüm belgelerin, formların, raporların ve Excel dosyalarının listesi.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Darboğaz ve Risk Matrisi:</strong> Süreçlerde tespit edilen sorunlar, gecikmeler, kontrol eksikleri ve verimsizliklerin listelendiği bölüm. Bu sayede hangi alanların iyileştirilmesi gerektiği görülür.</div></div>
+      </div>
+      <h3><strong>Süreç Doğrulama Çalıştayı (Walkthrough Sessions)</strong></h3>
+      <p>Raporu yazdık ama kendi kendimize onaylayamayız. Danışmanlık ekibi olarak şirketteki anahtar kullanıcıları ve bölüm müdürlerini bir toplantı odasına toplarız.</p>
+      <p>Çizdiğimiz akışları madde madde onlara sunarız ve şu ortak onayı (konsensüsü) alırız:</p>
+      <div class="callout">"Evet, biz sahada tam olarak bu adımları uyguluyoruz; unutulan hiçbir istisna veya sahipsiz gri alan kalmadı."</div>
+      <h3><strong>Mevcut Durum Onayı (As-Is Sign-Off)</strong></h3>
+      <p>Çalıştayda herkes "Doğrudur" dedikten sonra, yönetime ve bölüm sorumlularına bu dokümanı resmi olarak imzalatırız (As-Is Sign-Off).</p>
+      <p><strong>Bu İmza Ne İşe Yarar?</strong></p>
+      <div class="grid">
+        <div class="card"><strong>Projenin Anayasası (Baseline):</strong> Bu belge artık projenin resmi başlangıç noktasıdır.</div>
+        <div class="card"><strong>Hukuki ve Yönetsel Güvence:</strong> Bir sonraki aşamada "Yeni sistemde nasıl çalışmalıyız?" (To-Be / Hedef Durum) ve "Eskisiyle yenisi arasında ne fark var?" (Gap Analysis / Boşluk Analizi) çalışması yapacağız. İleride bir yönetici çıkıp "Biz eskiden bu işi böyle yapmıyorduk ki, siz yanlış kurmuşsunuz!" diye itiraz ederse, bu imzalı belge çıkarılır ve tartışma baştan önlenir.</div>
+      </div>
+    </section>
+    <div class="wk" id="hafta-9"><span>9</span>
+      <h1><strong>Hafta 9: Hedef Durum Tasarımı ("To-Be"), Boşluk (Gap) Analitiği ve Kavramsal Tasarım (Business Blueprint)</strong>
+      </h1>
+    </div>
+    <section id="h9-1">
+      <h2><strong>İş Süreçlerinin Yeniden Yapılandırılması (BPR — Hammer &amp; Champy Modeli)</strong></h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Radikal Yeniden Tasarım:</strong> Süreci düzeltmeye çalışmak yerine baştan tasarlamak daha iyidir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Obliterate (Yok Et) İlkesi:</strong> Gereksiz bir işi bilgisayara aktarmayın. Faydası yok çünkü o işi tamamen kaldırmak en iyisidir.</div></div>
+      </div>
+    </section>
+    <section id="h9-2">
+      <h2><strong>Best Practices — En İyi Uygulamalar</strong></h2>
+      <p><strong>Avantajları:</strong></p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Kararlılık ve Düşük Risk:</strong> Daha önce binlerce kez test edilmiş, sorunsuz çalışan yöntemlerdir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Hızlı Devreye Alma:</strong> Sıfırdan icat çıkarmadığınız için yazılım hızlı kurulur, teknik hata az olur.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Otomatik Olgunluk:</strong> Kurumsallaşması zayıf küçük/orta ölçekli bir firma bile bu standartları kullanarak bir anda dünya devi şeklinde çalışabilir.</div></div>
+      </div>
+      <h3><strong>Süreç Olgunluk Seviyeleri (CMMI Modeli)</strong></h3>
+      <p>Bir şirketin kurumsallaşma olgunluğu:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Başlangıç / Kaotik:</strong> İşler çalışanların bilgisine bağlıdır. Bir kişi gelmezse işler aksayabilir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Yönetilen:</strong> Bazı projelerde başarı vardır ama şirket genelinde ortak standart yoktur.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Tanımlanmış (KKP Giriş Eşiği):</strong> Süreçler yazılı hâle gelmiştir ve herkes aynı kurallara göre çalışır. ERP kullanmak için şirketin en az bu seviyede olması gerekir.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Niceliksel Yönetilen:</strong> Performans göstergeleri sayılarla takip edilir. Teslim süresi, satış miktarı vs. veriler ölçülür.</div></div>
+        <div class="step"><span class="num">5</span><div><strong>Optimize Edilen:</strong> Yapay zekâ ve veri analitiği ile süreçler daha verimli hâle getirilir.</div></div>
+      </div>
+    </section>
+    <section id="h9-3">
+      <h2><strong>"To-Be" Tasarımının 4 Mühendislik İlkesi</strong></h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Yalınlaştırma:</strong> Değer katmayan gereksiz imzaları ve manuel kontrolleri kesip atmak.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Otomasyon:</strong> İnsanların yaptığı tekrarlı işleri yazılıma bırakmaktır.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Veriyi Kaynağında Toplama:</strong> Bilgiyi en başta doğru sisteme girmektir. Örneğin depoya giren ürünün barkodunu okutunca bilgilerin direkt sisteme aktarılması.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Paralel Süreç Koşturma:</strong> Birbirini beklemek zorunda olmayan iki işi sıraya sokmak yerine aynı anda (eşzamanlı) yürütmek.</div></div>
+      </div>
+    </section>
+    <section id="h9-4">
+      <h2><strong>Boşluk (Gap) Analizi Nedir?</strong></h2>
+      <p><strong>Gap Analizi:</strong> Şirketin istediği çalışma şekli ile ERP yazılımının sunduğu özellikler arasındaki farkı bulmaktır.</p>
+      <p>Örneğin: Şirket, "Siparişleri otomatik onaylamak istiyoruz" der. ERP bunu yapıyorsa zaten sorun yoktur ama yapamıyorsa aradaki eksikliği gidermek gerekir.</p>
+      <h3><strong>Boşluk (Gap) Analizinin 4 Kararı</strong></h3>
+      <p>İstenilen süreç ile ERP özellikleri karşılaştırmasında 4 farklı sonuç çıkabilir:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Tam Uyum (Standard Fit):</strong> Müthiş! Yazılım tek bir ayar bile yapmadan sizin istediğinizi zaten aynen yapıyor.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Parametrik Uyum (Configuration Fit):</strong> Kod yazmaya gerek yok; yazılımın içindeki ayarlardan istenilen yapılır.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Süreç Adaptasyonu (Process Adaptation):</strong> Yazılım mükemmel çalışıyor; o yüzden biz yazılıma uymaya çalışacağız.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Fonksiyonel Boşluk (True Gap / Customization):</strong> Yazılım iyi değilse o zaman şirkete özel yeni geliştirmeler yapılır.</div></div>
+      </div>
+    </section>
+    <section id="h9-5">
+      <h2><strong>Ne Zaman Özel Kod (Özelleştirme) Yazılabilir?</strong></h2>
+      <p>Her şeye özel kod yazılmaz ama şu 2 istisna durumda yazılır:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Temel Yetkinlik:</strong> O süreç şirketi farklı yapan bir şey ise veya benzersiz bir müşteri deneyimi sağlıyorsa. (Örn: Amazon'un tek tıkla sipariş veya benzersiz kargo algoritması.)</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Aşılmaz Regülasyon Kısıtları:</strong> Bulunduğunuz ülkenin kanunları bunu şart koşuyorsa ve standart yabancı ERP yazılımı bunu henüz desteklemiyorsa (Örn: Türkiye'ye özgü e-Fatura, BA/BS veya SGK mevzuatları).</div></div>
+      </div>
+      <h3><strong>Gap Kütüğü (Gap Log) Yönetimi</strong></h3>
+      <p>Gap analizi sonucunda bulunan eksiklikler unutulmaz, bir tabloya kaydedilir. Buna Gap Log denir.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Modül ve Süreç Adı:</strong> Hangi bölümde ve hangi işlemde sorun olduğu yazılır.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>İş Gerekçesi:</strong> Bu değişikliğin neden gerekli olduğu açıklanır.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Çözüm Tipi:</strong> Ayarla mı çözülecek (Parametrizasyon), süreç mi değişecek, yoksa kod mu yazılacak (RICEFW)?</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Efor ve Maliyet:</strong> Yapılacak değişikliğin ne kadar zaman ve para gerektirdiği hesaplanır.</div></div>
+        <div class="step"><span class="num">5</span><div><strong>Onay Statüsü:</strong> İmzalandı mı, reddedildi mi, yoksa "Şimdi yetişmez, Faz-2'ye (sonraki aşamaya) ötelendi" mi?</div></div>
+      </div>
+    </section>
+    <section id="h9-6">
+      <h2><strong>Parametrizasyon (Configuration) Nedir?</strong></h2>
+      <p><strong>Basitçe:</strong> Parametrizasyon, ERP'nin kodunu değiştirmeden sadece ayarlarını değiştirerek sistemi şirkete uygun hâle getirmektir.</p>
+      <p><strong>Örnekler:</strong></p>
+      <ul class="ul">
+        <li>Ödeme sürelerini belirlemek.</li>
+        <li>Fatura numara sıralarını ayarlamak.</li>
+        <li>Muhasebe hesap planını eklemek.</li>
+      </ul>
+      <h3><strong>Özelleştirme (Customization) ve 2 Büyük Riski</strong></h3>
+      <p><strong>Basitçe:</strong> Ayarlamalar yetersiz kalırsa özel geliştirme kodları yazmaktır.</p>
+      <p><strong>2 Kritik Riski:</strong></p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Versiyon Kilitlenmesi:</strong> ERP güncellemelerinde özel yazdırdığınız kodlar yeni sürümle uymayabilir; bu yüzden şirket yıllarca eski sürümde kalır.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Performans Kayıpları:</strong> Acemice yazılmış, veritabanını yoran bir özel kod, bütün şirketin ekranlarını yavaşlatabilir.</div></div>
+      </div>
+      <h3><strong>Karşılaştırma Tablosu — Parametrizasyon vs. Özelleştirme</strong></h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Karşılaştırma</th><th>Parametrizasyon</th><th>Özelleştirme (Customization)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Maliyet ve Süre</strong></td><td>Daha ucuzdur ve hızlı yapılır.</td><td>Daha pahalı ve uzun sürer.</td></tr>
+            <tr><td><strong>Güncellemeler</strong></td><td>Güncelleme geldiğinde sorun çıkarma ihtimali düşüktür.</td><td>Yeni sürümlerde uyarlama sorunları çıkarabilir.</td></tr>
+            <tr><td><strong>Sistem Kararlılığı</strong></td><td>Sistem daha kararlı çalışır.</td><td>Sistemin kalitesi yazılan koda bağlıdır.</td></tr>
+            <tr><td><strong>Esneklik</strong></td><td>Ancak şirket tamamen kendine özel bir yapı oluşturamaz.</td><td>Şirkete tamamen özel çözümler sunar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="h9-7">
+      <h2><strong>Teknik Geliştirme Nesneleri — RICEFW Sınıflandırması</strong></h2>
+      <p>ERP projelerinde özel bir kodlama yapılacaksa bu 6 harften birinin içine girer:</p>
+      <div class="steps">
+        <div class="step"><span class="num">R</span><div><strong>Reports (Özel Raporlar):</strong> ERP'de olmayan özel raporların hazırlanması. (Örneğin yöneticiler için özel satış raporu.)</div></div>
+        <div class="step"><span class="num">I</span><div><strong>Interfaces (Arayüzler):</strong> ERP ile dış sistemlerin (Bankalar, CRM, üretim makineleri, IoT) konuşmasını sağlayan veri köprüleri.</div></div>
+        <div class="step"><span class="num">C</span><div><strong>Conversions (Veri Dönüştürme):</strong> Eski sistemdeki verileri yeni ERP'ye uygun hâle getirip aktarır.</div></div>
+        <div class="step"><span class="num">E</span><div><strong>Enhancements (İyileştirmeler):</strong> ERP'nin mevcut özelliklerine, standart yapıyı bozmadan yeni kurallar eklenmesidir.</div></div>
+        <div class="step"><span class="num">F</span><div><strong>Forms (Formlar):</strong> Fatura, irsaliye gibi çıktıların hazırlanmasını sağlar.</div></div>
+        <div class="step"><span class="num">W</span><div><strong>Workflows (İş Akışları):</strong> Onay süreçlerini otomatik yönetir. Örneğin bir satın alma talebini sırayla ilgili kişilere gönderir.</div></div>
+      </div>
+    </section>
+    <section id="h9-8">
+      <h2><strong>Kavramsal Tasarım Raporu (Business Blueprint — BBP) Nedir?</strong></h2>
+      <p><strong>Nedir?</strong> Şirketin yeni ERP sistemiyle nasıl çalışacağını ayrıntılı olarak anlatır.</p>
+      <div class="grid">
+        <div class="card"><strong>Projenin Anayasası:</strong> ERP kurulmadan önce hazırlanır. Sistemin nasıl çalışacağı ve hangi kuralların uygulanacağı burada yazılır.</div>
+        <div class="card"><strong>Bağlayıcılığı:</strong> ERP kurulurken yapılacak tüm ayarlar ve yazılacak özel kodlar bu belgeye göre yapılır. Kimse kafasına göre değişiklik yapamaz.</div>
+      </div>
+      <h3><strong>Kavramsal Tasarım Belgesinin 5 Ana Bölümü</strong></h3>
+      <p>İyi bir BBP dokümanının içinde şu 5 ana başlık bulunur:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Organizasyonel Yapı Modeli:</strong> Şirketin fabrika, depo gibi yapıları sisteme nasıl tanımlanacak gösterilir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>To-Be Süreç Şemaları:</strong> Şirketin ERP ile birlikte yeni iş süreçlerinin nasıl işleyeceği anlatılır.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Gap Analizi ve RICEFW Listesi:</strong> Hangi eksikliklerin olduğu ve hangi özel geliştirmelerin yapılacağı yazılır.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Ana Veri ve Migrasyon Kuralları:</strong> Eski sistemdeki müşteri, ürün ve muhasebe gibi bilgilerin yeni ERP'ye nasıl aktarılacağı açıklanır.</div></div>
+        <div class="step"><span class="num">5</span><div><strong>Yetkilendirme Matrisi:</strong> Hangi çalışanın hangi ekranlara erişebileceği ve hangi işlemleri yapabileceği belirlenir.</div></div>
+      </div>
+    </section>
+    <section id="h9-9">
+      <h2><strong>FDD vs. TDD Tasarım Dokümanları</strong></h2>
+      <p>Bir özel geliştirme (RICEFW) yapılacağında iki ayrı belge yazılır:</p>
+      <div class="grid">
+        <div class="card"><strong>FDD (Functional Design Document — İş Birimi Dili):</strong> Bunu süreç danışmanı yazar. "Bu geliştirme hangi iş sorununu çözecek, ekranda hangi kutular olacak, hangi kural işleyecek?" sorularını anlatır.</div>
+        <div class="card"><strong>TDD (Technical Design Document — Yazılımcı Dili):</strong> Bunu yazılım mühendisi yazar. FDD'yi okur ve arka planda "Hangi SQL tablolarından veri çekeceğim, hangi indeksleri kullanacağım?" sorularını teknik olarak modeller.</div>
+      </div>
+    </section>
+    <section id="h9-10">
+      <h2><strong>Kapsam Değişiklik Yönetimi (Change Request — CR Protokolü)</strong></h2>
+      <p>İmza sonrası çok acil yeni bir ihtiyaç doğarsa resmi bir değişiklik yönetimi süreci izlenir:</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Zorunlu Yeni Süreç:</strong> İmza sonrası çok acil yeni bir ihtiyaç doğar.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>CR Formu:</strong> Resmi Değişim Talep Formu doldurulur.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Etki Analizi:</strong> Danışmanlar maliyeti çıkarır.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Yönlendirme Komitesi:</strong> Üst yönetim masaya oturur ve karar verir: Ya ek bütçe/süreyle onay verir ya da "Canlı geçişi riske atmayalım, bunu Faz-2'ye erteleyelim" der.</div></div>
+      </div>
+      <h3><strong>Sınıf İçi Karar Simülasyonu — Özel Geliştirme İkilemi</strong></h3>
+      <div class="callout"><strong>Senaryo:</strong> Bir perakende zincirinin ERP Proje Yöneticisisiniz. Pazarlama Direktörü, standart iskontoyu beğenmeyip hava durumuna ve sadakat skoruna bağlı 12 parametreli özel bir algoritma istiyor. Danışmanlar ise bunun 45 adam/gün süreceğini, veritabanını yoracağını ve canlı geçişi 1 ay geciktireceğini söylüyor. BPR, TCO (Toplam Sahip Olma Maliyeti) ve Gap analizi açısından bunu nasıl yönetirsiniz?</div>
+      <p><strong>İdeal Çözüm Mantığı (Sınavda/Derste Nasıl Cevaplamalı?):</strong></p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><strong>Gap &amp; BPR Açısından:</strong> Önce ERP'nin standart özellikleri veya ayarları ihtiyacı karşılıyor mu diye bakılır. Eğer büyük ölçüde karşılıyorsa özel geliştirme yapılmaz. Ancak bu özellik şirkete gerçekten rakiplerine karşı önemli bir avantaj sağlıyorsa <strong>Temel Yetkinlik (Core Competence)</strong> özel geliştirme düşünülebilir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>TCO (Maliyet ve Risk) Açısından:</strong> Özel geliştirme; daha fazla zaman, para ve bakım maliyeti getirir. Ayrıca sistemi yavaşlatabilir ve projenin gecikmesine neden olabilir. Bu riskler yönetime <strong>Etki Analizi</strong> ile sunulur.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Yönetim Kararı (CR / Faz-2):</strong> En doğru yaklaşım, ERP'yi önce standart hâliyle zamanında canlıya almaktır. Özel geliştirme gerçekten gerekli görülüyorsa daha sonraki aşamaya (Faz-2 / Change Request) bırakılır veya farklı bir çözüm (örneğin harici bir sistemle entegrasyon) değerlendirilir.</div></div>
       </div>
     </section>
     <section id="ekstra">
