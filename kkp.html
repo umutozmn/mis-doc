@@ -120,6 +120,31 @@ body.kkp-layout .sales-document-note>strong:first-child::before{content:'📄';m
 body.kkp-layout .info-note>strong:first-child::before{content:'💡';margin-right:8px}
 body.kkp-layout .risk-heading::before{content:'⚠️';margin-right:8px}
 body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
+#h7-13 .raci-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#h7-13 .raci-card{min-width:0;padding:20px;border:1px solid var(--raci-border)!important;border-radius:12px;background:var(--raci-bg)!important;box-shadow:0 9px 22px rgba(11,31,77,.16)!important}
+#h7-13 .raci-card>strong{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:#0b1f4d!important;font-size:17px}
+#h7-13 .raci-card>strong span{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:rgba(11,31,77,.1);font-size:20px}
+#h7-13 .raci-card p{margin:0;color:#222}
+#h7-13 .raci-r{--raci-bg:#edf3ff;--raci-border:#cbd8f2}
+#h7-13 .raci-a{--raci-bg:#e1ebff;--raci-border:#b7c9ee}
+#h7-13 .raci-c{--raci-bg:#d5e2fb;--raci-border:#a9bee8}
+#h7-13 .raci-i{--raci-bg:#c9d9f7;--raci-border:#99b0df}
+@media(max-width:600px){#h7-13 .raci-grid{grid-template-columns:1fr}}
+#h7-16 .escalation-flow{display:flex;align-items:stretch;gap:14px;margin:20px 0;padding:0;list-style:none}
+#h7-16 .escalation-stage{display:grid;flex:1;place-items:center;min-width:0;padding:18px 14px;border:1px solid #cbd8f2;border-radius:10px;background:#edf3ff;text-align:center;box-shadow:0 4px 12px rgba(11,31,77,.08)}
+#h7-16 .escalation-arrow{display:grid;place-items:center;flex:none;color:#0b1f4d;font-size:28px;font-weight:700}
+@media(max-width:600px){#h7-16 .escalation-flow{flex-direction:column;align-items:stretch;gap:8px}#h7-16 .escalation-stage{padding:14px}#h7-16 .escalation-arrow{height:24px;font-size:24px}}
+#h7-19 .two>.card{padding:20px;border-radius:12px;box-shadow:0 8px 20px rgba(11,31,77,.12)}
+#h7-19 .two>.card:first-child{border-color:rgba(11,31,77,.28);border-left:8px solid #0b1f4d;background:rgba(11,31,77,.12)!important;color:#10234b;box-shadow:inset 4px 0 0 rgba(5,15,42,.45),0 8px 20px rgba(11,31,77,.16)}
+#h7-19 .two>.card:last-child{border-color:rgba(180,35,35,.28);border-left:8px solid #9b1c1c;background:rgba(180,35,35,.1)!important;color:#6f1b1b;box-shadow:inset 4px 0 0 rgba(75,8,8,.42),0 8px 20px rgba(100,18,18,.15)}
+#h7-19 .two>.card>b{display:block;margin-bottom:10px;font-size:18px}
+#h7-19 .two>.card:first-child>b{color:#0b1f4d!important}
+#h7-19 .two>.card:last-child>b{color:#8f2020!important}
+#h7-19 .two>.card .ul{margin-bottom:0}
+#h7-19 .two>.card li{color:#222!important}
+#h7-19 .two>.card:last-child li{color:#481616!important}
+#h7-23 .raid-card>strong:first-child{display:flex;align-items:center;gap:9px;color:#0b1f4d}
+#h7-23 .raid-card>strong:first-child .raid-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:rgba(11,31,77,.08);font-size:20px}
 @media(max-width:700px){.license-models{grid-template-columns:1fr}}
 </style>
 </head>
@@ -2513,7 +2538,7 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       </div>
       <div class="callout"><strong>Stratejik Mantık:</strong> Merkezde kontrolü elinde tutarken, sahadaki birimlerin elini kolunu ağır yazılımla bağlamayıp onlara hız ve düşük maliyet kazandırmaktır. Alt katmandaki veriler düzenli olarak üst merkeze aktarılır.</div>
     </section>
-   
+
     <section id="h6-13" class="hofstede-section">
       <h2><strong>Hofstede Boyutları</strong></h2>
       <div id="hofstede-guc-mesafesi" class="hofstede-dimension">
@@ -2561,22 +2586,20 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       <div class="unit-num-block"><span class="unit-num">07</span><div class="unit-line"></div></div>
       <div class="unit-title-block"><h1 class="unit-title">Proje Yönetişimi, Organizasyonel Mimari ve Ekiplerin Yapılandırılması</h1></div>
     </div>
-    <div class="callout">
-      <p>En pahalı, en gelişmiş yazılımı satın almış olabilirsin. Ama projede "Kararı kim verecek?", "Kimin yetkisi nerede bitiyor?" soruları net değilse ve çalışanlar projeyi sahiplenmiyorsa o proje çöker. Başarı; teknik kaliteden çok, iyi kurulmuş bir yönetim düzenine bağlıdır.</p>
-    </div>
+    
     <section id="h7-1">
-      <h2><strong>KKP Projelerinde "Yönetişim" (Governance) Neden Hayatidir?</strong>
+      <h2><strong>KKP Projelerinde "Yönetişim" (Governance)</strong>
       </h2>
       <div class="grid">
         <div class="card">
           <strong>Yönetim (Management)</strong>
-          <p>İşleri planlayan, yürüten ve günlük kararları alan kişilerin faaliyetidir.</p>
+          <p>Günlük işleri planlama, yürütme ve operasyonel karar alma sürecidir.</p>
           <p><strong>Örnek:</strong> "Bugün 500 ürün sevk edin."</p>
         </div>
         <div class="card">
           <strong>Yönetişim (Governance)</strong>
           <p>Daha üst seviyededir. "Şirket nasıl yönetilmeli, kurallar ne olmalı ve kim hangi yetkiye sahip olmalı?" sorularının cevabıdır.</p>
-          <p><strong>Örnek:</strong> "50.000 TL üzerindeki satın almalar ERP üzerinden iki yönetici onayı almalı."</p>
+          <p><strong>Örnek:</strong> "50.000 TL üzerindeki satın almalar iki yönetici onayı almalı."</p>
         </div>
       </div>
       <h3><strong>Yönetişim Olmazsa Ne Olur?</strong>
@@ -2584,10 +2607,10 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       <div class="steps">
         <div class="step"><span class="num">1</span><div><strong>Sahipsiz İş Süreçleri:</strong> "Depo giriş ekranını Üretim mi onaylayacak, Lojistik mi?" derken iş ortada kalır.</div></div>
         <div class="step"><span class="num">2</span><div><strong>Kontrolsüz Kapsam Kayması (Scope Creep):</strong> Projeye başta konuşulmayan özelliklerin süreç içinde "Şunu da ekleyelim, bunu da yapalım" diye eklenmeye çalışılmasıdır. Sonuçta 6 aylık proje 2 yıla uzar, bütçe ikiye katlanır.</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Çözümsüz Departman Çatışmaları:</strong> Satış ile Muhasebe anlaşamaz; tepede hakem yoksa proje kilitlenir.</div></div>
-        <div class="step"><span class="num">4</span><div><strong>Kurumsal Atalet:</strong> Herkes topu birbirine atar ve proje yerinde saymaya başlar.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Departman Çatışmaları:</strong> Bölümler arasında anlaşmazlıklar çözülmezse proje ilerleyemez.</div></div>
+        <div class="step"><span class="num">4</span><div><strong>Kurumsal Atalet:</strong> Sorumluluk alınmaz, herkes işi başkasına bırakır.</div></div>
       </div>
-      <div class="callout"><strong>Sistemik Meşruiyet:</strong> Yönetişim, projeyi "Bilgi İşlem'e özel" olmaktan çıkarıp tüm şirketin uymak zorunda olduğu resmi ve bağlayıcı bir düzene dönüştürür.</div>
+      <div class="callout"><strong>Sistemik Meşruiyet:</strong> Yönetişim, ERP projesini sadece Bilgi İşlem'in işi saymak yerine tüm şirketin uyması bir yapı hâline getirir.</div>
     </section>
     <section id="h7-2">
       <h2><strong>Çok Katmanlı KKP Proje Organizasyon Şeması</strong>
@@ -2595,12 +2618,12 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       <p>Büyük bir KKP projesinde herkes aynı masada aynı yetkiye sahip olamaz. Yapı 3 katmandan oluşur:</p>
       <div class="steps">
         <div class="step"><span class="num">1</span><div><strong>Operasyonel ve Fonksiyonel Katman (Mutfak / Uygulama Ekibi):</strong>
-          <p><strong>Kimler var?</strong> Süreç Sahipleri (Müdürler), Modül Danışmanları (dışarıdan gelen uzmanlar), Teknik Geliştiriciler (yazılımcılar) ve Anahtar Kullanıcılar (şirketin en bilgili uzman çalışanları).</p>
+          <p><strong>Kimler:</strong> Süreç sahipleri (müdürler), danışmanlar, yazılımcılar, anahtar kullanıcılar</p>
           <p><strong>Görevi:</strong> Sistemi kurmak, verileri hazırlamak, test etmek.</p>
         </div></div>
-        <div class="step"><span class="num">2</span><div><strong>Taktik ve Koordinasyon Katmanı (Orkestra Şefleri):</strong>
-          <p><strong>Kimler var?</strong> Müşteri Proje Yöneticisi, Danışman Proje Yöneticisi ve Proje Yönetim Ofisi (PMO).</p>
-          <p><strong>Görevi:</strong> Günlük/haftalık iş planını takip etmek, kaynakları dağıtmak, takvimden sapmaları önlemek.</p>
+        <div class="step"><span class="num">2</span><div><strong>Taktik ve Koordinasyon Katmanı:</strong>
+          <p><strong>Kimler:</strong> Müşteri Proje Yöneticisi, Danışman Proje Yöneticisi ve Proje Yönetim Ofisi (PMO).</p>
+          <p><strong>Görevi:</strong> Planlama yapmak, kaynakları yönetmek ve proje takibini sağlamak.</p>
         </div></div>
         <div class="step"><span class="num">3</span><div><strong>Stratejik Katman (En Tepe Karar Merkezi):</strong>
           <p><strong>Kimler var?</strong> Proje Sponsoru ve Yönlendirme Komitesi (SteerCo).</p>
@@ -2609,30 +2632,29 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       </div>
     </section>
     <section id="h7-3">
-      <h2><strong>Katman 1 — Proje Sponsoru</strong>
+      <h2><strong>Proje Sponsoru</strong>
       </h2>
       <div class="callout"><strong>Stratejik katmanın en tepesindeki kişidir.</strong></div>
       <p><strong>Şirketteki makamı kimdir?</strong> CEO, Genel Müdür.</p>
-      <p><strong>Neden bu kadar yüksek biri olmalı?</strong> Çünkü müdürler birbirine laf geçiremez; sadece Genel Müdür'ün sözü herkesi bağlar.</p>
       <h3><strong>3 Temel Görevi</strong>
       </h3>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>Bütçeyi Tahsis Etmek ve Korumak:</strong> Projeye hem para hem de çalışacak personel ayırmak; kriz anında "Bütçeyi kısalım" diyenlere karşı projenin kaynağını korumak.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Vizyon ve Meşruiyet Sağlamak:</strong> Tüm şirkete "Bu KKP projesi benim en öncelikli şirket hedefimdir" diyerek ciddiyet kazandırmak.</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Politik Dirençleri Aşmak:</strong> Bazı eski müdürler koltuk/yetki kaybetmekten korkup projeyi yavaşlatabilir (statüko çatışması). Sponsor, makamı ve otoritesiyle bu direnci ve bürokratik engelleri kırar.</div></div>
+        <div class="step"><span class="num">1</span><div><strong>Bütçe ve Kaynak Sağlamak:</strong> Projeye hem para hem de çalışacak personel ayırmak; kriz anında "Bütçeyi kısalım" diyenlere karşı projenin kaynağını korumak.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Vizyon ve Destek Sağlamak:</strong> Projenin şirket için önemli olduğunu gösterir. Çalışanların projeyi benimsemesini sağlar.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Dirençleri Aşmak:</strong> Yetki kaybından korkan çalışanların direncini yönetir.</div></div>
       </div>
     </section>
     <section id="h7-4">
-      <h2><strong>Katman 2 — Yönlendirme Komitesi (Steering Committee / SteerCo)</strong>
+      <h2><strong>Yönlendirme Komitesi (Steering Committee / SteerCo)</strong>
       </h2>
-      <p>Sponsor tek başına her toplantıya yetişemez; projenin en yüksek karar kurulu Yönlendirme Komitesi'dir.</p>
+      <p>KKP projesinin <strong>en üst karar ve denetim kuruludur</strong>.</p>
       <div class="grid">
         <div class="card"><strong>Kimlerden Oluşur?</strong>
           <p><strong>Şirketten:</strong> Üst yöneticiler (CFO – Mali İşler, COO – Operasyon, CIO – Bilişim) ve önemli Bölüm Direktörleri.</p>
           <p><strong>Danışman firmadan:</strong> Sıradan çalışan değil, sözleşmeye imza atan Kıdemli Yönetici / Şirket Ortağı (Partner / Director).</p>
         </div>
         <div class="card"><strong>Nasıl Çalışır?</strong>
-          <p>Her gün toplanmaz. Genellikle ayda bir veya önemli aşama (Milestone / Kilometre Taşı) geçişlerinde (örneğin "Analiz bitti, kuruluma geçiyoruz" dendiğinde) toplanır.</p>
+          <p>Genellikle aylık veya önemli kilometre taşı geçişlerinde toplanır.</p>
         </div>
       </div>
       <div class="callout"><strong>Ana görevi:</strong> "Projede büyük resim ne durumda? Takvimde geri miyiz, bütçe aşıldı mı?" sorularını denetlemektir.</div>
@@ -2640,137 +2662,117 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
     <section id="h7-5">
       <h2><strong>Yönlendirme Komitesinin Stratejik Sorumlulukları</strong>
       </h2>
-      <p>SteerCo kurulunun çözdüğü 3 hayati görev vardır.</p>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>Bütçe ve Takvim Revizyonları:</strong> Proje başlarken öngörülemeyen büyük bir olay oldu diyelim (örneğin devlet aniden yeni bir e-Defter zorunluluğu getirdi veya fabrika yeni bir depo satın aldı). Proje yöneticisi kendi başına "Bütçeyi 1 milyon artırdım, bitişi 2 ay erteledim" diyemez. Bunu SteerCo onaylar.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Nihai Hakemlik (Departman Kavgalarını Çözmek):</strong> Örnek: Satış Müdürü "Müşteriden sipariş geldiği an depodaki malı o müşteriye kilitleyelim (rezerve edelim), kimseye satılmasın" diyor. Üretim Müdürü ise "Hayır, belki büyük bir VIP müşteriye acil mal lazım olacak, stoku kilitlemeyin" diyor. İki müdür de eşit rütbede olduğu için anlaşamıyorlar. Konu SteerCo'ya gelir; SteerCo şirketin genel menfaatine göre "Stok rezervasyonu şu kuralla çalışacak" der ve konu kapanır. Herkes uymak zorundadır!</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Kapsam Değişikliklerinin Onayı:</strong> Başta sözleşmede olmayan ama sonradan çok kritik görülen, ekstra para veya yazılım mimarisi değişikliği gerektiren Değişim Taleplerini değerlendirir; "Evet, yapılsın, ek bütçe çıktı" ya da "Hayır, kapsam dışı, 2. faza kalsın" kararını verir.</div></div>
+        <div class="step"><span class="num">1</span><div><strong>Bütçe ve Takvim Kararları:</strong> Proje başlarken öngörülemeyen büyük bir olay oldu diyelim (örneğin devlet aniden yeni bir e-Defter zorunluluğu getirdi veya fabrika yeni bir depo satın aldı). Proje yöneticisi kendi başına "Bütçeyi 1 milyon artırdım, bitişi 2 ay erteledim" diyemez. Bunu SteerCo onaylar.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Nihai Hakemlik:</strong> Departmanlar arası anlaşmazlıkları çözer. Herkes karara uymak zorundadır.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Kapsam Değişikliklerinin Onayı:</strong> Sonradan gelen önemli değişiklik taleplerini değerlendirir.</div></div>
       </div>
     </section>
     <section id="h7-6">
-      <h2><strong>KKP Proje Yöneticisi (Project Manager - PM) Profili</strong>
+      <h2><strong>Proje Yöneticisi</strong>
       </h2>
-      <p>Teknik detaydan anlar ama asıl gücü empati kurabilmesi, diplomasi yapabilmesi (küs müdürleri barıştırması), kriz yönetmesi ve şirketin iş süreçlerini bir bütün olarak görebilmesidir.</p>
+      <p>KKP projesini yönetendir. Teknik bilgiden çok <strong>iletişim, kriz yönetimi vb.</strong> meselelerle ilgilenir.</p>
       <h3><strong>Çift Kaptan Modeli</strong>
       </h3>
-      <p>KKP projelerinde tek kaptan yetmez, 2 Proje Yöneticisi yan yana çalışır:</p>
       <div class="grid">
-        <div class="card"><strong>Müşteri Proje Yöneticisi</strong><p>Şirketin içinden biridir; şirket personelini ve iç dinamikleri yönetir.</p></div>
-        <div class="card"><strong>Danışman Proje Yöneticisi</strong><p>Yazılım firmasından biridir; danışman ekibi ve teknik teslimatları yönetir.</p></div>
+        <div class="card">
+          <strong>Müşteri Proje Yöneticisi</strong>
+          <p>Şirketin içinden biridir; şirket personelini ve iç dinamikleri yönetir.</p>
+          <strong>Görevleri:</strong>
+          <ul class="ul">
+            <li><strong>Kaynak yönetimi:</strong> Çalışanların proje ve günlük işleri arasındaki dengesini sağlar.</li>
+            <li><strong>Risk ve takvim takibi:</strong> Gecikmeleri takip eder, RAID Log'u günceller.</li>
+            <li><strong>Raporlama:</strong> SteerCo ve yönetime proje durumunu aktarır.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>Danışman Proje Yöneticisi</strong>
+          <p>Yazılım firmasından biridir; danışman ekibi ve teknik teslimatları yönetir.</p>
+          <strong>Görevleri:</strong>
+          <ul class="ul">
+            <li>Danışman ve geliştirici ekibin planlamasını yapar.</li>
+            <li><strong>Kapsamı korur:</strong> SOW (kapsam belgesi) dışındaki talepleri kontrol eder.</li>
+            <li>Teslimatların tamamlanmasını ve hakediş süreçlerini takip eder.</li>
+          </ul>
+        </div>
       </div>
     </section>
-    <section id="h7-7">
-      <h2><strong>Müşteri Proje Yöneticisinin Operasyonel Sorumlulukları</strong>
-      </h2>
-      <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>İç Kaynak Orkestrasyonu:</strong> Çalışanların hem normal işlerini yapması hem de KKP projesine vakit ayırması gerekir. Müşteri Proje Yöneticisi müdürle görüşerek çalışanları buna göre yönetir.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Risk ve Takvim Takibi:</strong> Projedeki küçük gecikmeleri erkenden yakalar ve RAID Log'u (Risk, Varsayım, Problem ve Bağımlılıkların yazıldığı takip kütüğü tablosunu) güncel tutar.</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Kurumsal Raporlama:</strong> Süreç sahiplerine ve SteerCo kuruluna gerçek durumu gösteren düzenli ve şeffaf Durum Raporları (Status Reports) sunar.</div></div>
-      </div>
-    </section>
-    <section id="h7-8">
-      <h2><strong>Danışman Proje Yöneticisinin Rolü ve Çıkar Çatışmaları</strong>
-      </h2>
-      <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>Danışman Ekip Yönetimi:</strong> Kendi ekibindeki modül danışmanlarının (Finans, Üretim vb.) ve yazılımcıların hangi gün ne yapacağını planlar; sözleşmedeki adam/gün (1 danışmanın 1 günlük çalışma süresi) kotalarını yönetir.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Kapsam Koruma Refleksi:</strong> Müşteri tarafı sürekli "Şu raporu da ekleyin, bu butonu da yapın" diyebilir. Danışman PM, imzalanan sözleşme ve Kapsam Belgesi (SOW - Statement of Work) dışına çıkılmasını engeller.</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Hakediş Doğrulaması:</strong> Tamamlanan her aşamanın (analiz, kurulum, test) teslim edildiğini onaylatıp kendi firmasının kilometre taşı ödemelerini (faturasını) hak etmesini sağlar.</div></div>
-      </div>
-      <div class="callout"><strong>Neden "Çıkar Çatışması" başlığı var?</strong> Çünkü doğal bir gerilim vardır: Müşteri aynı paraya en fazla işi yaptırmak isterken, Danışman PM kendi kârını ve ekibinin saatlerini korumak için kapsam dışına izin vermez. Bu çatışma sözleşme ve SteerCo ile sağlıklı şekilde yönetilir.</div>
-    </section>
-    <section id="h7-9">
-      <h2><strong>Süreç Sahipleri (Process Owners) ve Karar Otoritesi</strong>
-      </h2>
-      <p><strong>Kimdir?</strong> Departman müdürleri ve yöneticileridir. (Örneğin: Satınalma Müdürü, Fabrika Müdürü, Mali İşler Müdürü.)</p>
-      <p><strong>Süreç Tasarımında Nihai İmza:</strong> KKP kurulurken kendi departmanında işlerin nasıl yürütüleceğine karar verir ve bu kuralları onaylar.</p>
-      <p><strong>Değişim Temsilciliği:</strong> Çalışanların yeni sisteme uyum sağlamasını sağlar, onları destekler ve değişimin arkasında durur.</p>
-    </section>
+          
     <section id="h7-10">
       <h2><strong>Anahtar Kullanıcılar</strong>
       </h2>
       <p><strong>Kimdir?</strong> İşi yıllardır yapan, süreçleri en iyi bilen deneyimli çalışanlardır.</p>
-      <h3><strong>3 Fazda Çok Kritik Rolleri Vardır</strong>
+      <h3><strong>Görevleri</strong>
       </h3>
       <div class="steps">
         <div class="step"><span class="num">1</span><div><strong>Analiz Fazında:</strong> Danışmana şirketin işleyişini ve özel durumlarını anlatırlar.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Geliştirme / Test Fazında:</strong> Kurulan sistemi gerçek işlemlerle dener, doğru olup olmadığını kontrol eder. Kullanıcı Kabul Testlerini (UAT) yapar.</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Canlı Geçiş Fazında:</strong> Diğer çalışanlara sistemi öğretir ve sorun yaşayanlara destek verir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Geliştirme / Test Fazında:</strong> Sistemi gerçek işlemlerle test ederler. Kullanıcı Kabul Testlerini (UAT) yapar.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Canlıya Geçiş Fazında:</strong> Diğer çalışanlara sistemi öğretir ve sorun yaşayanlara destek verir.</div></div>
       </div>
+
+            <div class="info-note"><strong>War Room:</strong> KKP projelerinde anahtar kullanıcılar ve danışmanların birlikte çalıştığı ortak çalışma ortamıdır.</div>
+
     </section>
     <section id="h7-11">
       <h2><strong>Anahtar Kullanıcı Seçiminde Yapılan Kritik Stratejik Hata</strong>
       </h2>
       <p><strong>Yanlış Refleks:</strong> Bazı şirketler en deneyimli çalışanı vermek yerine, işi az olan veya yeni başlayan birini KKP ekibine gönderir.</p>
-      <p><strong>Yıkıcı Sonuç:</strong> Bu kişi iş süreçlerini tam bilmediği için yanlış bilgi verir, hataları fark edemez ve sistemde sorunlar oluşur. Canlı kullanıma geçildiğinde işler aksayabilir.</p>
+      <p><strong>Yıkıcı Sonuç:</strong> Bu kişi iş süreçlerini tam bilmediği için yanlış bilgi verir, hataları fark edemez ve sistemde sorunlar oluşur.</p>
       <div class="callout"><strong>Doğru İlke:</strong> Bir departmanda yokluğu en çok hissedilen, en yetkin ve en vazgeçilmez uzmanlar KKP projesine atanmalıdır. (Gerekirse onların günlük işini yapacak geçici personel alınır ama KKP'ye mutlaka en iyiler verilir.)</div>
     </section>
     <section id="h7-12">
-      <h2><strong>KKP Danışman Kadrosunun Anatomik Yapısı</strong>
+      <h2><strong>KKP Danışman Kadrosu</strong>
       </h2>
-      <p>KKP'yi kuran danışmanlar 3 gruba ayrılır:</p>
       <div class="steps">
         <div class="step"><span class="num">1</span><div><strong>Fonksiyonel Modül Danışmanları:</strong> Kod yazmazlar, iş süreçlerini bilirler ve programın ayarlarını yaparlar.
-          <ul class="ul"><li>FI: Finans / Genel Muhasebe</li><li>CO: Maliyet ve Kontrol</li><li>MM: Malzeme Yönetimi (Satınalma ve Stok)</li><li>SD: Satış ve Dağıtım</li><li>PP: Üretim Planlama</li></ul>
         </div></div>
         <div class="step"><span class="num">2</span><div><strong>Teknik Danışmanlar (Yazılımcılar):</strong> Sistemde olmayan özellikleri geliştirir.</div></div>
         <div class="step"><span class="num">3</span><div><strong>Sistem ve Altyapı Danışmanları (Basis / Admin):</strong> Sunucu, veritabanı, yedekleme, performans ve kullanıcı yetkileri gibi sistem altyapısını yönetirler.</div></div>
       </div>
     </section>
     <section id="h7-13">
-      <h2><strong>Sorumlulukların Netleştirilmesi: RACI Matrisi Metodolojisi</strong>
+      <h2><strong>RACI Matrisi Metodolojisi: Sorumlulukların Netleştirilmesi</strong>
       </h2>
-      <p>RACI, projede kimin ne görev yapacağını belirlemek için kullanılan bir yöntemdir.</p>
-      <div class="grid">
-        <div class="card"><strong>R — Responsible (Yapan)</strong><p>İşi bizzat elleriyle yapan, belgeyi yazan, testi uygulayan kişi veya ekip. (Bir görevde birden fazla R olabilir.)</p></div>
-        <div class="card"><strong>A — Accountable (Nihai Sorumlu)</strong><p>İşin doğru yapıldığından sorumlu olan, son onayı/imzayı veren TEKİL makam. (Çok önemli sınav/uygulama kuralı: Her görev satırında yalnızca 1 kişi A olmalıdır! Hesap sorulacak tek bir kişi olmalı.)</p></div>
-        <div class="card"><strong>C — Consulted (Danışılan)</strong><p>Görüşü ve bilgisi alınan kişidir.</p></div>
-        <div class="card"><strong>I — Informed (Bilgilendirilen)</strong><p>İşi yapmaz, fikri de alınmaz; sadece "Şu iş bitti, bilginiz olsun" diye kendisine rapor/bilgi iletilen kişilerdir. (Tek yönlü iletişimdir.)</p></div>
+<p><strong>Kim ne yapacak</strong> ve <strong>kimden hesap sorulacak</strong> sorularını netleştiren yöntemdir.</p>
+      <div class="grid raci-grid">
+        <div class="card raci-card raci-r"><strong><span aria-hidden="true">🛠️</span>R — Responsible (Yapan)</strong><p>İşi bizzat elleriyle yapan, belgeyi yazan, testi uygulayan kişi veya ekip. (Bir görevde birden fazla R olabilir.)</p></div>
+        <div class="card raci-card raci-a"><strong><span aria-hidden="true">🎯</span>A — Accountable (Nihai Sorumlu)</strong><p>Son onayı veren ve işten hesap sorulan kişidir. Her görev için <strong>yalnızca 1 kişi A</strong> olmalıdır.</p></div>
+        <div class="card raci-card raci-c"><strong><span aria-hidden="true">💬</span>C — Consulted (Danışılan)</strong><p>Görüşü ve bilgisi alınan kişidir.</p></div>
+        <div class="card raci-card raci-i"><strong><span aria-hidden="true">📣</span>I — Informed (Bilgilendirilen)</strong><p>İşi yapmaz, fikri de alınmaz; sadece "Şu iş bitti, bilginiz olsun" diye kendisine rapor/bilgi iletilen kişilerdir.</p></div>
       </div>
     </section>
     <section id="h7-14">
       <h2><strong>Proje Başlatma Belgesi (Project Charter / Proje Tüzüğü)</strong>
       </h2>
-      <p>Projenin resmen başlamasını sağlayan ve üst yönetim tarafından onaylanan temel belgedir. Proje yöneticisine gerekli yetkiyi verir.</p>
-      <h3><strong>İçinde Mutlaka Bulunan 3 Şey</strong>
+
+<p>Projenin resmen başlamasını sağlayan ve üst yönetim tarafından onaylanan temel belgedir.</p>
+      <h3><strong>Temel İçerikleri</strong>
       </h3>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>Stratejik İş Gerekçesi (Business Case) ve Misyon:</strong> Projenin neden yapıldığını ve hangi probleme çözüm olacağını açıklar.</div></div>
+        <div class="step"><span class="num">1</span><div><strong>İş Gerekçesi:</strong> Projenin <strong>neden yapıldığını</strong> ve hangi probleme çözüm olacağını açıklar.</div></div>
         <div class="step"><span class="num">2</span><div><strong>Ölçülebilir Hedefler ve Başarı Kriterleri (KPI):</strong> "Proje bittiğinde neyi başarmış sayılacağız?"</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Bütçe, Zaman Planı ve Proje Yöneticisi:</strong> Projenin bütçe sınırı, önemli tarihler ve sorumlu proje yöneticisi belirtilir.</div></div>
+        <div class="step"><span class="num">3</span><div><strong>Bütçe, Zaman ve Proje Yöneticisi:</strong> Projenin bütçe sınırı, önemli tarihler ve proje sorumlusu belirtilir.</div></div>
       </div>
     </section>
-    <section id="h7-15">
-      <h2><strong>İletişim Yönetim Planı</strong>
-      </h2>
-      <p>Proje içinde bilginin kimden kime, ne zaman ve nasıl aktarılacağını belirleyen plandır.</p>
-      <h3><strong>3 Seviyeli Toplantı ve Raporlama Ritmi</strong>
-      </h3>
-      <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>Günlük / Haftalık Operasyonel Eşgüdüm:</strong> Anahtar Kullanıcılar ve Modül Danışmanları bir araya gelir; "Bugün şu ekran testinde takıldık, hemen çözelim" derler.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>İki Haftalık Durum Değerlendirmesi:</strong> Proje yöneticileri ve süreç sahipleri ilerlemeyi, gecikmeleri ve sorunları değerlendirir.</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Aylık Stratejik Denetim:</strong> Üst yönetim; bütçe, riskler ve önemli kararları görüşür.</div></div>
-      </div>
-    </section>
+   
     <section id="h7-16">
       <h2><strong>Eskalasyon (Sorun İletim ve Çözüm) Hiyerarşisi</strong>
       </h2>
-      <p>Eskalasyon, çözülemeyen sorunların daha üst yetkiye aktarılmasıdır. Amaç, her sorunun doğrudan üst yönetime gitmesini engellemektir.</p>
-      <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>Çekirdek (İç Halka — Acil Çözüm):</strong> Anahtar kullanıcı ve modül danışmanı sorunu kendi aralarında çözmeye çalışır.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Orta Katman:</strong> Çözülemeyen veya birden fazla bölümü ilgilendiren sorunlar proje yöneticilerine aktarılır.</div></div>
-        <div class="step"><span class="num">3</span><div><strong>Dış Katman (En Tepe):</strong> Büyük bütçe kararları veya önemli anlaşmazlıklar üst yönetim ve Yönlendirme Komitesi'ne (SteerCo) gönderilir.</div></div>
+      <p>Eskalasyon, çözülemeyen sorunların daha üst yetkiye aktarılmasıdır. Amaç, her sorunun doğrudan üst yönetime gitmesini engellemektir.
+      </p>
+      <div class="escalation-flow" aria-label="Sorun önce anahtar kullanıcı ve modül danışmanına, ardından proje yöneticilerine, sonra üst yönetim ve Yönlendirme Komitesi'ne aktarılır">
+        <div class="escalation-stage">Anahtar Kullanıcı<br>+<br>Modül Danışmanı</div>
+        <span class="escalation-arrow" aria-hidden="true">→</span>
+        <div class="escalation-stage">Proje Yöneticisi</div>
+        <span class="escalation-arrow" aria-hidden="true">→</span>
+        <div class="escalation-stage">Üst Yönetim<br>+<br>Yönlendirme Komitesi (SteerCo)</div>
       </div>
     </section>
-    <section id="h7-17">
-      <h2><strong>Proje Çalışma Ortamı: "War Room" (Savaş Odası) Konsepti</strong>
-      </h2>
-      <p>War Room, anahtar kullanıcıların ve danışmanların proje süresince birlikte çalıştığı ortak çalışma ortamıdır.</p>
-      <div class="callout"><strong>Avantajı:</strong> Farklı departmanlar arasında e-posta ve uzun onay süreçleri azalır. Sorunlar yüz yüze konuşularak hızlıca çözülür.</div>
-    </section>
+    
     <section id="h7-18">
-      <h2><strong>Slayt 24: Geleneksel Şelale (Waterfall) Uyarlama Metodolojisi</strong>
+      <h2><strong>Şelale (Waterfall) Metodu</strong>
       </h2>
-      <p>Waterfall, KKP projelerinin sıralı ve aşama aşama ilerlediği klasik yöntemdir. Bir aşama tamamlanmadan diğerine geçilmez.</p>
+      <p>KKP projelerinin <strong>aşamalı ve sıralı</strong> ilerlediği klasik yöntemdir</p>
       <div class="steps">
         <div class="step"><span class="num">1</span><div><strong>Proje Hazırlığı:</strong> Projenin planlanması ve ekiplerin oluşturulması.</div></div>
         <div class="step"><span class="num">2</span><div><strong>Kavramsal Tasarım (Blueprint):</strong> Şirket süreçleri analiz edilir ve nasıl çalışacağı dokümante edilir.</div></div>
@@ -2781,11 +2783,9 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       <div class="callout"><strong>Katı Kapı Kontrolleri (Phase Gates):</strong> Her aşamanın sonunda kontrol yapılır. Gerekli belgeler ve onaylar tamamlanmadan bir sonraki aşamaya geçilemez.</div>
     </section>
     <section id="h7-19">
-      <h2><strong>Şelale Modelinin Güçlü Yönleri ve Yapısal Sınırları</strong>
-      </h2>
       <div class="two">
         <div class="card"><b>Güçlü Yönleri</b>
-          <ul class="ul"><li>Proje kapsamı, bütçesi ve zaman planı baştan bellidir.</li><li>Detaylı dokümantasyon oluşturulur.</li><li>Yönetim, projenin ne zaman hangi aşamada olacağını kolayca takip eder.</li></ul>
+          <ul class="ul"><li>Kapsam, bütçe ve takvim baştan belirlenir.</li><li>Detaylı dokümantasyon oluşturulur.</li><li>Proje ilerleyişi kolay takip edilir.</li></ul>
         </div>
         <div class="card"><b>Zayıf Yönleri</b>
           <ul class="ul"><li>Esnekliği düşüktür, değişiklik yapmak zordur.</li><li>Kullanıcılar sistemi son aşamada gördüğü için erken geri bildirim veremez.</li><li>Geç fark edilen hataları düzeltmek maliyetli olur.</li></ul>
@@ -2794,9 +2794,9 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       <div class="callout"><strong>Örnek:</strong> 8 ay boyunca sadece Word dokümanı okuyup imza atarsın; 9. ayda test ekranı önüne geldiğinde "Aaa bu ekran çok kullanışsızmış, biz böyle hayal etmemiştik" dersin ama artık geri dönmek çok pahalı ve zordur.</div>
     </section>
     <section id="h7-20">
-      <h2><strong>Çevik (Agile / Scrum) KKP Uyarlama Yaklaşımı</strong>
+      <h2><strong>Çevik (Agile / Scrum) Yöntemi</strong>
       </h2>
-      <p>Agile, Waterfall yönteminin yavaşlığına karşı geliştirilmiş hızlı ve esnek bir yöntemdir.</p>
+      <p>Agile, Waterfall yönteminin yavaşlığına karşı geliştirilmiş <strong>hızlı ve esnek</strong> bir yöntemdir.</p>
       <div class="steps">
         <div class="step"><span class="num">1</span><div><strong>Döngüsel İlerleme:</strong> 1 yıllık dev proje, 2 ila 4 haftalık kısa, tekrarlanan parçalara (Sprint) bölünür.</div></div>
         <div class="step"><span class="num">2</span><div><strong>Erken Prototipleme:</strong> Aylarca kâğıt imzalamak yerine, daha projenin ilk haftalarında standart çalışan KKP ekranları kullanıcıya gösterilir; kullanıcı hemen dener ve "Şurası olmamış, düzeltelim" diyerek hızlı geri bildirim verir.</div></div>
@@ -2807,8 +2807,8 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       <h2><strong>KKP Projelerinde Saf Agile Neden Zordur?</strong>
       </h2>
       <div class="steps">
-        <div class="step"><span class="num">1</span><div><strong>Modüler Çapraz Bağımlılıklar:</strong> KKP'de finans, satış, üretim, satınalma gibi modüller birbirine bağlıdır. Bir modül değiştiğinde diğerleri de etkilenir.</div></div>
-        <div class="step"><span class="num">2</span><div><strong>Sözleşmesel ve Mali Çelişki:</strong> Şirketlerin yönetim kurulları imza atarken "Bu proje kaça mal olacak ve içinde hangi modüller olacak?" diye baştan sabit bütçe ve sabit kapsam ister. Saf Agile'ın "Yolda müşteri ne isterse onu yaparız, kapsam sürekli değişebilir" yapısı bu durumla çelişebilir.</div></div>
+        <div class="step"><span class="num">1</span><div><strong>Modüler Çapraz Bağımlılıklar:</strong> KKP'de modüller birbirine bağlıdır. Bir modül değiştiğinde diğerleri de etkilenir.</div></div>
+        <div class="step"><span class="num">2</span><div><strong>Sözleşmesel ve Mali Çelişki:</strong> Yönetim projenin maliyetini, süresini başta belli olmasını ister ancak Saf Agilenin esnekliği projede değişiklik yapmayı sağladığından bu durum çelişir.</div></div>
       </div>
     </section>
     <section id="h7-22">
@@ -2817,7 +2817,7 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       <p>Hibrit metodoloji, Waterfall ve Agile yöntemlerinin güçlü yönlerini birleştiren yaklaşımdır.</p>
       <div class="grid">
         <div class="card"><strong>Yönetim Seviyesi (Waterfall)</strong><p>Projenin bütçesi, ana kapsamı ve genel takvimi baştan belirlenir.</p></div>
-        <div class="card"><strong>Uygulama Seviyesi (Agile)</strong><p>Sistem ayarları, testler ve kullanıcı geri bildirimleri küçük sprintlerle ilerletilir.</p></div>
+        <div class="card"><strong>Uygulama Seviyesi (Agile)</strong><p>Geliştirme, test ve iyileştirmeler kısa sprintlerle yapılır.</p></div>
       </div>
       <div class="callout"><strong>Özetle:</strong> Yönetim için kontrol ve planlama sağlarken, kullanıcılar için esneklik ve hızlı geri bildirim sağlar.</div>
     </section>
@@ -2836,12 +2836,12 @@ body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
       </div>
       <h3><strong>Proje Başlangıç Risk Kütüğü (RAID Log Oluşturma)</strong>
       </h3>
-      <p>RAID Log, proje yöneticisinin riskleri, sorunları ve önemli durumları takip ettiği kayıt tablosudur.</p>
+      <p>Projedeki risk, varsayım, sorun ve bağımlılıkların takip edildiği kayıt tablosudur.</p>
       <div class="grid">
-        <div class="card"><strong>R — Risks (Riskler)</strong><p>Henüz gerçekleşmemiş ancak olursa projeyi etkileyebilecek olası sorunlardır.</p><p><strong>Örnek:</strong> Anahtar kullanıcının projeden ayrılma ihtimali.</p></div>
-        <div class="card"><strong>A — Assumptions (Varsayımlar)</strong><p>Planı çizerken "Bunun böyle olacağını varsayıyoruz" dediğimiz ön kabullerdir.</p><p><strong>Örnek:</strong> "Yeni sunucuların 1 ay içinde BT tarafından kurulmuş olacağı varsayılmaktadır."</p></div>
-        <div class="card"><strong>I — Issues (Mevcut Problemler)</strong><p>Artık ihtimal değil, şu anda patlak vermiş ve hemen çözülmesi gereken gerçek krizlerdir.</p><p><strong>Örnek:</strong> "Test sunucusu çöktü, ekip çalışamıyor."</p></div>
-        <div class="card"><strong>D — Dependencies (Bağımlılıklar)</strong><p>Bir görevin başlayabilmesi için önce bitmesi şart olan dış işler/süreçlerdir.</p><p><strong>Örnek:</strong> "Eski stok kartları temizlenmeden yeni sisteme veri göçü başlayamaz."</p></div>
+        <div class="card raid-card"><strong><span class="raid-icon" aria-hidden="true">⚠️</span>R — Risks (Riskler)</strong><p>Gerçekleşirse projeyi etkileyebilecek olası sorunlar.</p><p><strong>Örnek:</strong> Anahtar kullanıcının projeden ayrılma ihtimali.</p></div>
+        <div class="card raid-card"><strong><span class="raid-icon" aria-hidden="true">💭</span>A — Assumptions (Varsayımlar)</strong><p>Planı çizerken "Bunun böyle olacağını varsayıyoruz" dediğimiz ön kabullerdir.</p><p><strong>Örnek:</strong> "Yeni sunucuların 1 ay içinde BT tarafından kurulmuş olacağı varsayılmaktadır."</p></div>
+        <div class="card raid-card"><strong><span class="raid-icon" aria-hidden="true">🚨</span>I — Issues (Mevcut Problemler)</strong><p>Artık ihtimal değil, şu anda patlak vermiş ve hemen çözülmesi gereken gerçek krizlerdir.</p><p><strong>Örnek:</strong> "Test sunucusu çöktü, ekip çalışamıyor."</p></div>
+        <div class="card raid-card"><strong><span class="raid-icon" aria-hidden="true">🔗</span>D — Dependencies (Bağımlılıklar)</strong><p>Bir görevin başlayabilmesi için önce bitmesi şart olan dış işler/süreçlerdir.</p><p><strong>Örnek:</strong> "Eski stok kartları temizlenmeden yeni sisteme veri göçü başlayamaz."</p></div>
       </div>
     </section>
     <section id="h7-24">
