@@ -14,8 +14,7 @@ aside a:hover{color:var(--navy)}aside a.on{color:var(--navy);font-weight:600;bor
 aside a.wl{font-weight:700;color:var(--navy);font-size:14px;margin-top:14px}
 main{margin-left:290px;max-width:900px;padding:56px 48px 120px}
 .top h1{font:700 44px/1.1 inherit;color:var(--navy);margin:0 0 8px;letter-spacing:-.02em}.top p{margin:0 0 40px;color:#333}
-.wk{margin:72px 0 28px;padding:22px 24px;background:var(--navy);border-radius:12px;display:flex;gap:18px;align-items:center}
-.wk span{font:700 40px/1 inherit;color:#fff;opacity:.5}.wk h1{margin:0;font:700 22px/1.3 inherit;color:#fff}
+.wk.unit-header{margin:72px 0 28px!important}
 section{margin-bottom:56px;scroll-margin-top:20px}
 h2{font:700 27px/1.3 inherit;color:var(--navy);margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--navy)}
 h3{font:700 19px/1.4 inherit;color:var(--navy);margin:30px 0 12px}
@@ -95,6 +94,32 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 .license-model:nth-child(2){--model-color:#438462;--model-tint:rgba(67,132,98,.12)}
 .license-model:nth-child(3){--model-color:#b67832;--model-tint:rgba(182,120,50,.12)}
 .license-model:nth-child(4){--model-color:#438a8a;--model-tint:rgba(67,138,138,.12)}
+body.kkp-layout .card,
+body.kkp-layout .grp,
+body.kkp-layout .step,
+body.kkp-layout .tier,
+body.kkp-layout .crit,
+body.kkp-layout .callout,
+body.kkp-layout .hofstede-dimension,
+body.kkp-layout .practice-card,
+body.kkp-layout .cash-step,
+body.kkp-layout .license-model,
+body.kkp-layout .license-model .model-info,
+body.kkp-layout .life-cycle li,
+body.kkp-layout .match-list li,
+body.kkp-layout .sales-documents li,
+body.kkp-layout details,
+body.kkp-layout .tw,
+body.kkp-layout .tl li{box-shadow:0 4px 14px rgba(11,31,77,.07)}
+body.kkp-layout .callout>strong:first-child::before{content:'💡';margin-right:8px}
+body.kkp-layout .definition-note>strong:first-child::before{content:'📘'}
+body.kkp-layout .example-note>strong:first-child::before{content:'🧩';margin-right:8px}
+body.kkp-layout .written-visual>strong:first-child::before{content:'📋';margin-right:8px}
+body.kkp-layout .match-note>strong:first-child::before{content:'🔗';margin-right:8px}
+body.kkp-layout .sales-document-note>strong:first-child::before{content:'📄';margin-right:8px}
+body.kkp-layout .info-note>strong:first-child::before{content:'💡';margin-right:8px}
+body.kkp-layout .risk-heading::before{content:'⚠️';margin-right:8px}
+body.kkp-layout .success-heading::before{content:'✅';margin-right:8px}
 @media(max-width:700px){.license-models{grid-template-columns:1fr}}
 </style>
 </head>
@@ -238,9 +263,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       <h1>Kurumsal Kaynak Planlama (KKP)
       </h1>
     </div>
-    <div class="wk" id="hafta-1"><span>1</span>
-      <h1><strong>Hafta 1: Kavramsal Çerçeve, Tarihsel Evrim ve Kurumsal İhtiyaç Dinamikleri</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-1">
+      <div class="unit-num-block"><span class="unit-num">01</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">Kavramsal Çerçeve, Tarihsel Evrim ve Kurumsal İhtiyaç Dinamikleri</h1></div>
     </div>
     <section id="h1-1">
       <h2><strong>KKP Gerçekte Nedir? (Teknoloji mi, Yaşam Tarzı mı?)</strong>
@@ -708,9 +733,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
       <p>Hepsini KKP altında toplarsak bütün departmanlar tek sistem kullanır. Verilerin tek yerde olacağından ve bilgilerin otomatik paylaşılmasından dolayı <strong>yönetmesi kolay</strong> olacaktır. Ama ERP'nin bazı modülleri, özel yazılım kadar güçlü olmayabilir. Hibrit yapıda en iyi programlar kullanılır ama ERP ile birbirine bağlanır. Her bölüm en güçlü yazılımını kullanmaya devam edeceğinden <strong>performans yüksek</strong> olur. Ama programları entegre etmenin <strong>maliyeti</strong> vardır.
       </p>
     </section>
-    <div class="wk" id="hafta-2"><span>2</span>
-      <h1><strong>Hafta 2: Projelerin Doğası, Uygulama Riskleri ve Başarısızlık Dinamikleri</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-2">
+      <div class="unit-num-block"><span class="unit-num">02</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">Projelerin Doğası, Uygulama Riskleri ve Başarısızlık Dinamikleri</h1></div>
     </div>
     <section id="h2-1">
       <h2><strong>Giriş: Bir KKP Projesi Neden Sıradan Bir Yazılım Kurulumu Değildir?</strong>
@@ -1137,9 +1162,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         </div>
       </div>
     </section>
-    <div class="wk" id="hafta-3"><span>3</span>
-      <h1><strong>Hafta 3: KKP Sistemlerinin Modüler Anatomisi, Veri Mimarisi ve Uçtan Uca Süreç Entegrasyonu</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-3">
+      <div class="unit-num-block"><span class="unit-num">03</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">KKP Sistemlerinin Modüler Anatomisi, Veri Mimarisi ve Uçtan Uca Süreç Entegrasyonu</h1></div>
     </div>
     <section id="h3-1">
       <h2><strong>Modüler Mimari Nedir ve Neden Zorunludur?</strong>
@@ -1621,9 +1646,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         </div>
       </div>
     </section>
-    <div class="wk" id="hafta-4"><span>4</span>
-      <h1><strong>Hafta 4: KKP Yazılımı Temin Stratejileri, Şartname Mühendisliği ve Seçim Metodolojisi</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-4">
+      <div class="unit-num-block"><span class="unit-num">04</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">KKP Yazılımı Temin Stratejileri, Şartname Mühendisliği ve Seçim Metodolojisi</h1></div>
     </div>
     <section id="h4-1">
       <h2><strong>Giriş: Bir KKP Satın Almak Aslında Nedir?</strong>
@@ -2067,9 +2092,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         </div>
       </div>
     </section>
-    <div class="wk" id="hafta-5"><span>5</span>
-      <h1><strong>Hafta 5: Lisanslama Mimarileri, Sözleşme Mühendisliği, Hukuki Riskler ve Fikri Mülkiyet Yönetimi</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-5">
+      <div class="unit-num-block"><span class="unit-num">05</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">Lisanslama Mimarileri, Sözleşme Mühendisliği, Hukuki Riskler ve Fikri Mülkiyet Yönetimi</h1></div>
     </div>
     <section id="h5-1">
       <h2><strong>Giriş: Sözleşme Neden Projenin "Anayasasıdır"?</strong>
@@ -2366,9 +2391,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         <div class="step"><span class="num">5</span><div><strong>Bakım Başlangıcını Erteleyin:</strong> Yıllık bakım ücretlerini sözleşmeyi imzaladığınız gün değil, sistemin fabrikada fiilen canlıya geçtiği (Go-Live) gün başlatın. Canlıya geçene kadar geçen 1 yıllık kurulum sürecinde bakım parası ödemeyin.</div></div>
       </div>
     </section>
-    <div class="wk" id="hafta-6"><span>6</span>
-      <h1><strong>Hafta 6: Satınalmada Pazar Dinamikleri, Kültürel Faktörler ve Örgütsel Uyum</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-6">
+      <div class="unit-num-block"><span class="unit-num">06</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">Satınalmada Pazar Dinamikleri, Kültürel Faktörler ve Örgütsel Uyum</h1></div>
     </div>
     <section id="h6-1">
       <h2><strong>Küresel KKP Pazarının Yapısı ve Konsolidasyon Dinamikleri</strong></h2>
@@ -2532,9 +2557,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         <div class="step"><span class="num">2</span><div><strong>Eylemsizlik Maliyeti Analizi (Cost of Inaction - COI):</strong> Hiçbir şey yapmamanın maliyetidir. "ERP almazsak ne kaybederiz?" sorusuna yanıt arar.</div></div>
       </div>
     </section>
-    <div class="wk" id="hafta-7"><span>7</span>
-      <h1><strong>Hafta 7: Proje Yönetişimi, Organizasyonel Mimari ve Ekiplerin Yapılandırılması</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-7">
+      <div class="unit-num-block"><span class="unit-num">07</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">Proje Yönetişimi, Organizasyonel Mimari ve Ekiplerin Yapılandırılması</h1></div>
     </div>
     <div class="callout">
       <p>En pahalı, en gelişmiş yazılımı satın almış olabilirsin. Ama projede "Kararı kim verecek?", "Kimin yetkisi nerede bitiyor?" soruları net değilse ve çalışanlar projeyi sahiplenmiyorsa o proje çöker. Başarı; teknik kaliteden çok, iyi kurulmuş bir yönetim düzenine bağlıdır.</p>
@@ -2830,9 +2855,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         <div class="step"><span class="num">3</span><div><strong>SteerCo Başkanı (Yönlendirme Komitesi):</strong> İki taraf orta yolda buluşamazsa konu eskalasyonla SteerCo'ya çıkar. Komite nihai hakem olarak bağlayıcı kararı verir: Ya "Ek 25 adam/gün bütçeyi ve 4 haftalık gecikmeyi onaylıyorum, yapılsın" der; ya da "Hayır, bütçe aşılamaz, standart ekranla devam edilecek, bu istek Faz-2'ye ertelendi" der.</div></div>
       </div>
     </section>
-    <div class="wk" id="hafta-8"><span>8</span>
-      <h1><strong>Hafta 8: Süreç Analitiği — Mevcut Durumun Modellenmesi ("As-Is"), Veri Akış Mimarisi ve Darboğaz Tespiti</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-8">
+      <div class="unit-num-block"><span class="unit-num">08</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">Süreç Analitiği — Mevcut Durumun Modellenmesi ("As-Is"), Veri Akış Mimarisi ve Darboğaz Tespiti</h1></div>
     </div>
     <section id="h8-1">
       <h2><strong>"İş Süreci" Nedir ve SIPOC Modeli</strong></h2>
@@ -3027,9 +3052,9 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
         <div class="card"><strong>Hukuki ve Yönetsel Güvence:</strong> Bir sonraki aşamada "Yeni sistemde nasıl çalışmalıyız?" (To-Be / Hedef Durum) ve "Eskisiyle yenisi arasında ne fark var?" (Gap Analysis / Boşluk Analizi) çalışması yapacağız. İleride bir yönetici çıkıp "Biz eskiden bu işi böyle yapmıyorduk ki, siz yanlış kurmuşsunuz!" diye itiraz ederse, bu imzalı belge çıkarılır ve tartışma baştan önlenir.</div>
       </div>
     </section>
-    <div class="wk" id="hafta-9"><span>9</span>
-      <h1><strong>Hafta 9: Hedef Durum Tasarımı ("To-Be"), Boşluk (Gap) Analitiği ve Kavramsal Tasarım (Business Blueprint)</strong>
-      </h1>
+    <div class="wk unit-header" id="hafta-9">
+      <div class="unit-num-block"><span class="unit-num">09</span><div class="unit-line"></div></div>
+      <div class="unit-title-block"><h1 class="unit-title">Hedef Durum Tasarımı ("To-Be"), Boşluk (Gap) Analitiği ve Kavramsal Tasarım (Business Blueprint)</h1></div>
     </div>
     <section id="h9-1">
       <h2><strong>İş Süreçlerinin Yeniden Yapılandırılması (BPR — Hammer &amp; Champy Modeli)</strong></h2>

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
 :root {
   color-scheme: light;
   --bg: #fff !important;
@@ -222,16 +224,26 @@ body {
   line-height: 1.15 !important;
 }
 
-.unit-header,
-.unit-title-block {
+.unit-header {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  align-items: flex-start;
+  gap: 20px;
   margin: 0 0 24px !important;
-  padding: 20px 24px !important;
+  padding: 28px 24px 27px !important;
   border: 0 !important;
   border-radius: 12px !important;
   background: #0b1f4d !important;
+  color: #fff !important;
+}
+
+.unit-title-block {
+  display: flex;
+  align-items: center;
+  margin: 0 !important;
+  padding: 11px 20px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
   color: #fff !important;
 }
 
@@ -245,10 +257,22 @@ body {
 .unit-num {
   color: #fff !important;
   font: 700 36px/1 'Hanken Grotesk', system-ui, sans-serif !important;
+  letter-spacing: .15em !important;
   opacity: .65;
 }
 
+.unit-num-block {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+}
+
 .unit-line {
+  width: 1px;
+  height: 28px;
+  margin-top: 8px;
   background: #fff !important;
   opacity: .45;
 }
@@ -428,6 +452,61 @@ body.sidebar-collapsed .nav-item-num {
   font-size: 9px !important;
 }
 
+/* Keep typography consistent across course pages while preserving code samples. */
+main,
+.main {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+main *,
+.main * {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif !important;
+}
+
+main :is(p, li, dd, dt, td, th, summary, label, blockquote, figcaption),
+.main :is(p, li, dd, dt, td, th, summary, label, blockquote, figcaption) {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif !important;
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+main :is(p, li, dd, dt, td, th, summary, label, blockquote, figcaption) :not(code):not(pre):not(svg),
+.main :is(p, li, dd, dt, td, th, summary, label, blockquote, figcaption) :not(code):not(pre):not(svg) {
+  font-family: inherit !important;
+  font-size: inherit !important;
+}
+
+main h2:not(.unit-title),
+.main h2:not(.unit-title) {
+  font-size: 24px !important;
+  line-height: 1.3 !important;
+}
+
+main h3:not(.unit-title),
+.main h3:not(.unit-title) {
+  font-size: 19px !important;
+  line-height: 1.4 !important;
+}
+
+main h4,
+.main h4 {
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+}
+
+main pre,
+main pre *,
+main code,
+main code *,
+.main pre,
+.main pre *,
+.main code,
+.main code * {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace !important;
+}
+
 body.sidebar-collapsed .sidebar .nav-dot {
   flex: 0 0 7px;
   width: 7px;
@@ -483,8 +562,7 @@ body.sidebar-collapsed .sidebar .nav-dot {
     font-size: 34px !important;
   }
 
-  .unit-header,
-  .unit-title-block {
+  .unit-header {
     padding: 17px 18px !important;
   }
 }
