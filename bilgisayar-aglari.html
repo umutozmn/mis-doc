@@ -199,53 +199,43 @@ button{font:inherit}
     </div>
 
     <section class="unit" id="haberlesme">
-      <h2>Popüler İletişim Araçları</h2>
-      <dl>
-        <dt>Anlık Mesajlaşma (Instant Messaging – IM)</dt>
-        <dd>İnternet üzerinden anında mesajlaşmayı sağlayan uygulamalardır. Örnekler: MSN, ICQ, IRC, WhatsApp.</dd>
-        <dt>Webloglar (Bloglar)</dt>
-        <dd>Bilgi ve yazı paylaşılan web sayfalarıdır.</dd>
-        <dt>Wiki'ler</dt>
-        <dd>Aynı siteyi birçok kişinin birlikte düzenlediği sistemlerdir. Örnek: Wikipedia.</dd>
-        <dt>Podcasting</dt>
-        <dd>Sesli içeriklerdir.</dd>
-        <dt>İşbirliği Araçları</dt>
-        <dd>Aynı dosya üzerinde birçok kişinin birlikte çalışmasını sağlayan araçlardır. Örnekler: Google Docs, Microsoft Teams.</dd>
-      </dl>
+      <div><h2>Popüler İletişim Araçları</h2>
+      <div class="wrap"><table>
+        <tr><th>İletişim Aracı</th><th>Açıklama</th><th>Örnekler</th></tr>
+        <tr><td><strong>Anlık Mesajlaşma (Instant Messaging – IM)</strong></td><td>İnternet üzerinden anında mesajlaşmayı sağlayan uygulamalardır.</td><td>WhatsApp, MSN (Messenger), ICQ, IRC (Internet Relay Chat)</td></tr>
+        <tr><td><strong>Webloglar (Bloglar)</strong></td><td>Bilgi ve yazı paylaşılan web sayfalarıdır.</td><td>—</td></tr>
+        <tr><td><strong>Wiki'ler</strong></td><td>Aynı siteyi birçok kişinin <strong>birlikte düzenlediği</strong> sistemlerdir.</td><td>Wikipedia</td></tr>
+        <tr><td><strong>Podcasting</strong></td><td>Sesli içeriklerdir.</td><td>—</td></tr>
+        <tr><td><strong>İşbirliği Araçları</strong></td><td>Aynı dosya üzerinde birçok kişinin birlikte çalışmasını sağlayan araçlardır.</td><td>Google Docs, Microsoft Teams</td></tr>
+      </table></div></div>
+      <br>
+      
       <h3 style="margin-top:2rem">Intranet ve Extranet</h3>
       <div class="two">
         <div><strong>Intranet</strong><p>Şirketin kendi içindeki özel ağıdır. Yalnızca şirket çalışanları tarafından kullanılabilir.</p></div>
-        <div><strong>Extranet</strong><p>Şirketin dışındaki kişilerle (müşteri, tedarikçi vb.) bilgi paylaşımını sağlayan ağdır.</p></div>
+        <div><strong>Extranet</strong><p>Şirketin dışındaki kişilerle (müşteri, tedarikçi vb.) bilgi paylaşımını sağlayan ağdır.Herkese açık değildir, izin verilen kişiler kullanır.</p></div>
       </div>
     </section>
-
     <section class="unit" id="network">
-      <h2>Haberleşme</h2>
-      <h3>İnsan İletişiminde Kullanılan Bazı Protokoller</h3>
-      <ul>
-        <li>Kimliği belirli bir alıcı ve gönderici</li>
-        <li>İletişim metodunun belirlenmesi (yüzyüze, telefon, mektup vb.)</li>
-        <li>Belirli bir dil ve gramerin belirlenmesi</li>
-        <li>Hız ve zamanın belirlenmesi</li>
-        <li>Doğrulama veya bilgilendirme</li>
-      </ul>
       <h3>İletişimi Etkileyen Faktörler</h3>
       <div class="two">
         <div><strong>Dış Faktörler (Ağdan Kaynaklanan)</strong>
+          
           <ul>
-            <li>Alıcı ile verici arasındaki iletim yolu: Yol uzunsa gecikme olabilir.</li>
-            <li>Mesajın biçim değiştirme sayısı: Mesaj ağ üzerinde ilerlerken farklı cihazlar tarafından işlenebilir ve gecikme yaşanabilir.</li>
-            <li>Mesajın yeniden adreslenme veya yönlendirilme sayısı</li>
+            <li>Mesafe arttıkça gecikme olabilir.</li>
+            <li>Veri ağ üzerinde ilerlerken farklı cihazlardan geçer ve gecikme olabilir.</li>
+            <li>Mesajın yeniden adreslenme (farklı noktalardan geçirilmesi) sayısı</li>
             <li>Aynı anda gönderilen mesajların sayısı</li>
-            <li>Başarılı iletim için ayrılan zaman: Mesajın belli bir sürede ulaşması gerekir.</li>
+            <li>Zaman önemlidir, bazı mesajların belli sürede ulaşması gerek (canlı görüşmeler)</li>
           </ul></div>
         <div><strong>İç Faktörler (Mesajdan Kaynaklanan)</strong>
+
           <ul>
-            <li>Mesajın türü ve karmaşıklığı: Bir yazı ile kaliteli bir video aynı miktarda veri taşımaz.</li>
+            <li>Her veri aynı boyutta değildir. Bir yazı ile kaliteli bir video aynı miktarda veri taşımaz.</li>
             <li>Açık ve kısa mesajlar daha kolay anlaşılır.</li>
-            <li>Önemli bilgiler önem sırasıyla gönderilmelidir.</li>
+            <li>Önemli bilgiler önce gönderilmelidir.</li>
             <li>Büyük boyutlu mesajlar gecikebilir.</li>
-            <li>Düşük öncelikli mesajlar yoğunlukta bekletilebilir.</li>
+            <li>Düşük öncelikli mesajlar bekletilebilir.</li>
           </ul></div>
       </div>
     </section>
@@ -253,70 +243,87 @@ button{font:inherit}
     <section class="unit" id="elemanlar">
       <h2>Network Üzerinden Haberleşme</h2>
       <h3>Network'in Dört Temel Elemanı</h3>
-      <p>Bir ağ (network) dört temel elemana sahiptir:</p>
       <ol>
         <li><strong>Rules (Kurallar):</strong> Mesajların nasıl gönderileceğini ve alınacağını belirleyen kurallar veya anlaşmalar.</li>
         <li><strong>Message (Mesaj):</strong> Bir cihazdan diğerine gidecek mesaj.</li>
-        <li><strong>Medium (Ortam):</strong> Mesajın bir cihazdan diğerine gidebileceği ortam.</li>
-        <li><strong>Devices (Cihazlar):</strong> Mesajı iletecek cihazlar.</li>
+        <li><strong>Medium (Ortam):</strong> Mesajın geçtiği iletişim yoludur. <strong>Örnek:</strong> Ethernet Kablosu, Fiber Kablo, Wi-Fi</li>
+        <li><strong>Devices (Cihazlar):</strong> Mesajı iletecek cihazlar. <strong>Örnek:</strong> PC, telefon, router, switch</li>
       </ol>
-      <h3 style="margin-top:2rem">Network Elemanları</h3>
+      <h3 style="margin-top:2rem">Network Cihazları</h3>
       <ul style="list-style:none;padding:0">
-        <li><strong>Switch (Anahtar):</strong> Veriyi aynı ağ (LAN) içindeki cihazlara iletir. MAC adreslerine göre yönlendirme yapar.</li>
-        <li><strong>Router (Yönlendirici):</strong> Veriyi farklı ağlar (WAN) arasında yönlendirir. IP adreslerine göre yönlendirme yapar.</li>
-        <li><strong>Firewall (Güvenlik Duvarı):</strong> Ağ güvenliğini sağlayan cihazdır.</li>
-        <li><strong>Wireless Router (Kablosuz Yönlendirici):</strong> Kablosuz yönlendirme cihazıdır.</li>
-        <li><strong>Kablolar:</strong> Çeşitli tip ve özelliklere sahip ağ kablolarıdır.</li>
+        <li><strong>🔑 Switch:</strong> Veriyi aynı ağ içindeki cihazlara iletir. Cihazları, <strong>MAC adreslerine</strong> göre tanır.</li>
+        <li><strong>📡 Router (Yönlendirici):</strong> Farklı ağlar arasında veri gönderir. <strong>IP adreslerine</strong> göre yönlendirme yapar.</li>
+        <li><strong>🧱 Firewall:</strong> Ağ güvenliğini sağlar. Ağa giren çıkan trafiği kontrol eder.</li>
+        <li><strong>📶 Wireless Router:</strong> Kablosuz yönlendirme cihazıdır.</li>
+        <li>
+          <strong>🔌 Kablolar:</strong> Çeşitli tip ve özelliklere sahip ağ kablolarıdır.
+          <div style="margin-top:5px">
+            <h4 style="margin-bottom:5px">3 Kablo Tipi Vardır</h4>
+            <div class="grid3">
+              <div class="card"><h4>Bakır Kablolar</h4><p>En yaygın kullanılan kablo türüdür.</p></div>
+              <div class="card"><h4>Koaksiyel Kablolar</h4><p>Merkezdeki iletkenin dışarıdan topraklama kılıfıyla korunmasıyla oluşan kablo türüdür.</p></div>
+              <div class="card"><h4>Fiber (Optik) Kablolar</h4><p>Veriyi elektrik yerine ışık sinyaliyle taşır.</p></div>
+            </div>
+          </div>
+        </li>
       </ul>
     </section>
 
-    <section class="unit" id="kablolar">
-      <h2>Network Kabloları (Medium)</h2>
-      <p><strong>Medium (Ortam):</strong> Kablolu veya kablosuz yapılardır. Üç tipi vardır:</p>
-      <ol>
-        <li>Bakır kablolar
-          <ul><li>Twisted Pair (UTP, STP)</li></ul></li>
-        <li>Koaksiyel kablolar</li>
-        <li>Fiber (Fiber Optik) kablolar
-          <ul><li>Single Mode</li><li>Multi Mode</li></ul></li>
-      </ol>
-    </section>
-
     <section class="unit" id="protokoller">
-      <h2>Protokoller (Rules – Kurallar)</h2>
-      <p><strong>TCP/IP:</strong> Endüstri standardı olan protokol grubudur. Ev veya işyeri ağlarında kullanılır.</p>
+      <h2>🌐 Protokoller (Rules – Kurallar)</h2>
+      <p><strong>TCP/IP:</strong> Endüstri standardı (herkes için ortak) olan protokol grubudur. Ev veya işyeri ağlarında kullanılır.</p>
+      📍 Örnek: Bilgisayarından bir web sitesine girdiğinde bilgiler TCP/IP sayesinde doğru sunucuya gider.
       <h3 style="margin-top:1.6rem">Servis – Protokol Eşleşmeleri</h3>
       <div class="wrap"><table>
         <tr><th>Servis</th><th>Protokol</th></tr>
-        <tr><td>WWW</td><td>HTTP</td></tr>
-        <tr><td>E-posta</td><td>SMTP (Simple Mail Transfer Protocol), POP (Post Office Protocol)</td></tr>
-        <tr><td>Anlık Mesajlaşma (IM)</td><td>XMPP (Extensible Messaging and Presence Protocol), OSCAR</td></tr>
-        <tr><td>IP Telefon</td><td>SIP (Session Initiation Protocol)</td></tr>
+        <tr><td>WWW</td><td>🌐 HTTP</td></tr>
+        <tr><td>E-posta</td><td>📤 SMTP (Simple Mail Transfer Protocol, 📥 POP (Post Office Protocol)</td></tr>
+        <tr><td>Anlık Mesajlaşma (IM)</td><td>💬 XMPP (Extensible Messaging and Presence Protocol),💬 OSCAR</td></tr>
+        <tr><td>IP Telefon</td><td>☎️ SIP (Session Initiation Protocol)</td></tr>
       </table></div>
-    </section>
+  
+    <section class="unit" id="tcp-ip">
+      <h3>Protokoller Neleri Belirler?</h3>
+      <ul>
+        <li>Mesajın biçimini</li>
+        <li>Ağdaki cihazların birbirleriyle nasıl iletişim kuracağını belirler.</li>
+        <li>Hata ve sistem mesajlarının nasıl iletileceğini</li>
+        <li>Veri aktarımının nasıl başlayıp biteceğini belirler</li>
+      </ul>
+      <p>Aynı iletişimde farklı protokoller bulunabilir. Örneğin web isteğinde HTTP, TCP, IP ve Ethernet farklı görevler üstlenir.
+        <br>
+        <li>🌐 HTTP → Web sayfasının nasıl isteneceğini belirler.
+</li>
+<li>
+🚚 TCP → Verilerin doğru ve eksiksiz gitmesini sağlar.</li>
+<li>
 
+📍 IP → Verinin hangi adrese gideceğini belirler.
+</li>
+<li>
+🔌 Ethernet → Verinin yerel ağda nasıl taşınacağını belirler.</li>
+      </p>
+
+      <br>
     <section class="unit" id="mimari">
       <h2>Network Mimarisi</h2>
-      <h3>Fault Tolerance (Hata Toleransı)</h3>
+      <h3>🛡️ Fault Tolerance (Hata Toleransı)</h3>
       <p>Ağda bir sorun olsa bile çalışmaya devam edebilmesidir.</p>
-      <p>Alternatif yollar maliyeti artırır. Bir yol bozulursa alternatifi hazır olmalı; bu da daha fazla kablo ve cihaz demektir.</p>
-      <h3>Scalability (Ölçeklenebilirlik)</h3>
-      <p>Ağın büyüyebilmesidir. Bugün şirkette 100 bilgisayar var, yarın 1000 bilgisayar olursa ağın bunu kaldırabilmesi gerekir.</p>
-      <h3>Quality of Service (QoS – Servis Kalitesi)</h3>
-      <p>Her veri aynı derecede önemli değildir. Ağdaki bazı verilere daha fazla öncelik vermek demektir.</p>
-      <p>Örnek: Telefon konuşması gecikmeli olursa konuşma bozulur; fakat bir e-postanın geç gelmesi büyük sorun olmaz.</p>
-      <h3>İnternetin Yapısı (Scalability)</h3>
-      <p>İnternet büyüse bile çalışmaya devam edebilmesi demektir.</p>
-      <p>İnternet, farklı seviyelerdeki ISP'lerden (Internet Service Provider – İnternet Servis Sağlayıcısı) oluşur.</p>
-      <p>Örnek ISP'ler: Türk Telekom, Turkcell Superonline, Vodafone Net.</p>
+      <p>Bir yol bozulursa alternatifi hazır olmalı; bu da daha fazla kablo ve cihaz demektir ama maliyetlidir.</p>
+      <h3>📈 Scalability (Ölçeklenebilirlik)</h3>
+      <p>Ağın büyüdükçe çalışmaya devam edebilmesidir. Bugün şirkette 100 bilgisayar var, yarın 1000 bilgisayar olursa ağın bunu kaldırabilmesi gerekir.</p>
+      <h3>🚦 Quality of Service (QoS – Servis Kalitesi)</h3>
+      <p>Ağdaki önemli verilere öncelik verilmesidir.</p>
+      <p><strong>Örnek:</strong> Telefon konuşması gecikmeli olursa konuşma bozulur; fakat bir e-postanın geç gelmesi büyük sorun olmaz.</p>
+     
     </section>
 
     <section class="unit" id="anahtarlama">
       <h2>Circuit Switching ve Packet Switching</h2>
-      <h3>Circuit Switching (Devre Anahtarlama)</h3>
-      <p><strong>Mantık:</strong> İletişim başlamadan önce gönderici ile alıcı arasında özel bir yol devre oluşturulur.</p>
-      <p><strong>Bağlantı Temelli (Connection Oriented):</strong> Önce bağlantı kurulur, sonra veri gönderilir. Yani önce hat açılır, sonra konuşulur.</p>
-      <h3>Packet Switching (Paket Anahtarlama)</h3>
+      <h3>📞 Circuit Switching (Devre Anahtarlama)</h3>
+      <p><strong>Mantık:</strong> İletişim başlamadan önce gönderici ile alıcı arasında <strong>özel bir bağlantı (devre)</strong> kurulur.</p>
+      <p><strong>Bağlantı Temelli (Connection Oriented):</strong> Önce bağlantı kurulur, sonra veri gönderilir.</p>
+      <h3>📦 Packet Switching (Paket Anahtarlama)</h3>
       <p>Mesaj küçük paketlere bölünür ve her paket ayrı ayrı gönderilir, karşı tarafta tekrar birleştirilir.</p>
 
       <h3 style="margin-top:2rem">İki Sistemin Farkı</h3>
@@ -337,20 +344,21 @@ button{font:inherit}
           <button id="go">Gönder</button>
           <button id="rs">Sıfırla</button>
         </div>
-        <svg viewBox="0 0 600 220" role="img" aria-label="A ile B arasındaki ağ; hatlara tıklayarak kes"><g id="links"></g><g id="nodes"></g><g id="fly"></g></svg>
+        <svg viewBox="0 0 1000 220" role="img" aria-label="A ile B arasındaki ağ; hatlara tıklayarak kes"><g id="links"></g><g id="nodes"></g><g id="fly"></g></svg>
         <div id="slots" aria-hidden="true"></div>
       </div>
     </section>
 
     <section class="unit" id="guvenlik">
-      <h2>Security (Güvenlik)</h2>
+      <h2>🔒 Security</h2>
       <p>Ağın güvenliği şu üç şeyi sağlamalıdır:</p>
       <ul>
-        <li>Yetkisiz erişimi engellemek</li>
-        <li>Bilginin değiştirilmesini engellemek</li>
-        <li>Denial of Service (DoS) – Hizmet Dışı Bırakma saldırısını engellemek: Saldırgan sisteme çok fazla istek gönderir. Site aşırı yoğun olur ve gerçek kullanıcılar giremez.</li>
+        <li>🚫 Yetkisiz erişimi engellemek</li>
+        <li>✏️ Bilginin değiştirilmesini engellemek</li>
+        <li>⚡ Sistemin çalışmaya devam etmesini sağlamak.
+          <br> <strong>Denial of Service (DoS) – Hizmet Dışı Bırakma saldırısını engellemek:</strong> Saldırgan sisteme çok fazla istek gönderir. Site aşırı yoğun olur ve gerçek kullanıcılar giremez.</li>
       </ul>
-      <h3 style="margin-top:1.6rem">Güvenliği Sağlamak için Üç Temel İlke (CIA — Confidentiality, Integrity, Availability Üçlüsü)</h3>
+      <h3 style="margin-top:1.6rem">🔐 CIA Güvenlik Üçlüsü</h3>
       <ul>
         <li><strong>Gizlilik (Confidentiality):</strong> Bilgiyi sadece yetkililer görebilmelidir.</li>
         <li><strong>Haberleşme Bütünlüğü (Integrity):</strong> Veri gönderilirken bozulmamalıdır.</li>
@@ -364,7 +372,6 @@ button{font:inherit}
     </div>
 
     <section class="unit" id="network-temelleri">
-      <h2>Network Haberleşmesinin Temelleri</h2>
       <h3>Haberleşmenin Üç Elemanı</h3>
       <div class="grid3">
         <div class="card"><h4>Kaynak (Source)</h4><p>Mesajı gönderen cihaz veya kişidir.</p></div>
@@ -374,32 +381,28 @@ button{font:inherit}
 
       <h3>Mesajlar Neden Parçalara Bölünür?</h3>
       <div class="two">
-        <div class="warn-box"><p><strong>Tek parça gönderim:</strong> Büyük bir mesaj hattı uzun süre meşgul eder. Bir sorun çıkarsa mesajın tamamını yeniden göndermek gerekebilir.</p></div>
-        <div class="success-box"><p><strong>Segmentasyon:</strong> Mesaj küçük parçalara ayrılır. Parçalar sırayla iletilirken başka cihazlar da ağı kullanabilir; alıcı parçaları birleştirir.</p></div>
+        <div class="warn-box"><p><strong>📜 Tek parça gönderim:</strong> Büyük bir mesaj, ağı meşgul eder. Bir sorun çıkarsa mesajın tamamını yeniden göndermek gerekir.</p></div>
+        <div class="success-box"><p><strong>✂️ Segmentasyon:</strong> Mesaj küçük parçalara ayrılır. Parçalar sırayla iletilirken başka cihazlar da ağı kullanabilir; alıcı parçaları birleştirir.</p></div>
       </div>
-      <p><strong>TDM (Time Division Multiplexing – Zaman Bölmeli Çoklama)</strong>, aynı iletim ortamını kısa zaman aralıklarıyla farklı iletişimlere paylaştırır. Her iletişim sırayla hattı kullanır; bu yüzden birden çok iletişim aynı anda sürüyormuş gibi görünür.</p>
+      <p><strong>⏱️ TDM (Time Division Multiplexing – Zaman Bölmeli Çoklama)</strong>: Aynı iletişim hattının farklı kullanıcılar tarafından sırayla paylaşılmasıdır. Tek şeritli bir yol gibi.</p>
 
-      <h3>Ağ Bileşenleri ve Cihazlar</h3>
-      <div class="grid3">
-        <div class="card"><h4>Cihazlar (Devices)</h4><p>Bilgisayar, telefon, switch ve router gibi ağa bağlanan veya trafiği ileten donanımlardır.</p></div>
-        <div class="card"><h4>Ortam (Media)</h4><p>Cihazları birbirine bağlayan kablo ya da kablosuz bağlantıdır.</p></div>
-        <div class="card"><h4>Servisler</h4><p>Web ve mesajlaşma gibi haberleşmeyi sağlayan programlardır.</p></div>
-      </div>
+      <br>
+      <h3>Host ve Ara Bağlantı Cihazları</h3>
       <div class="two">
         <div class="card">
-          <h4>Son kullanıcı cihazları (Host)</h4>
+          <h4>💻 Son kullanıcı cihazları (Host)</h4>
           <p>İnsanların ağla doğrudan iletişim kurduğu cihazlardır. Bilgisayar ve telefon birer hosttur. Hostlar ağda adreslenir ve gönderilecek mesajın hedefi bu adresle belirtilir.</p>
         </div>
         <div class="card">
-          <h4>Ara bağlantı cihazları</h4>
-          <p>Hostları veya ağları birbirine bağlar. Veriyi iletir, uygun yolu seçer, gerektiğinde sinyali yeniler; arıza durumunda alternatif yola yönlendirebilir. QoS (Quality of Service – Hizmet Kalitesi) ile öncelikli trafiği öne alabilir ve güvenlik kurallarına uymayan trafiği engelleyebilir.</p>
+          <h4>🔀 Ara bağlantı cihazları</h4>
+          <p>Hostları veya ağları birbirine bağlar. Veriyi iletir, uygun yolu seçer, gerektiğinde sinyali yeniler; arıza durumunda alternatif yola yönlendirebilir. QoS (Quality of Service – Hizmet Kalitesi) ile öncelikli trafiği öne alabilir ve güvenlik kurallarına uymayan trafiği engelleyebilir. <strong>Örnek: </strong>Router, switch, firewall</p>
         </div>
       </div>
       <div class="wrap"><table>
         <tr><th>Cihaz grubu</th><th>Görevi</th><th>Örnek</th></tr>
-        <tr><td>Network Access cihazları</td><td>Kullanıcı cihazlarını yerel ağa bağlar.</td><td>Hub, switch, kablosuz erişim noktası (AP)</td></tr>
+        <tr><td>Network Access cihazları</td><td>Kullanıcı cihazlarını yerel ağa bağlar.</td><td>Hub, switch, kablosuz erişim noktası (AP - Access Point)</td></tr>
         <tr><td>Internetwork cihazları</td><td>Farklı ağları birbirine bağlar.</td><td>Router</td></tr>
-        <tr><td>İletişim sunucuları ve modemler</td><td>Bağlantı sinyallerini uygun biçime dönüştürür.</td><td>Modem</td></tr>
+        <tr><td>İletişim sunucuları ve modemler</td><td>Gelen sinyalleri ağın anlayacağı şekle çevirir ve bağlantıyı sağlar.</td><td>Modem</td></tr>
         <tr><td>Güvenlik cihazları</td><td>Gelen ve giden trafiği kurallara göre süzer.</td><td>Firewall</td></tr>
       </table></div>
 
@@ -412,7 +415,6 @@ button{font:inherit}
       </table></div>
       <h3>Hangi Ortam Seçilmeli?</h3>
       <div class="info-box">
-        <p><strong>Ortam seçerken şu noktaları değerlendirin:</strong></p>
         <ul>
           <li>Bağlantı ne kadar mesafeye ulaşmalı?</li>
           <li>Bağlantı bina içinde mi, dışında mı kullanılacak?</li>
@@ -421,34 +423,34 @@ button{font:inherit}
         </ul>
       </div>
 
-      <h3>Ağ Türleri: LAN (Local Area Network) ve WAN (Wide Area Network)</h3>
+      <h3>Ağ Türleri: LAN ve WAN</h3>
       <p>Ağ altyapısı; kapsadığı alana, kullanıcı sayısına ve sunduğu servislere göre değişir.</p>
       <div class="wrap"><table>
         <tr><th>Özellik</th><th>LAN (Yerel Alan Ağı)</th><th>WAN (Geniş Alan Ağı)</th></tr>
         <tr><td>Alan</td><td>Ev, işyeri veya kampüs gibi sınırlı bir alan</td><td>Farklı şehirler veya ülkeler gibi geniş alan</td></tr>
         <tr><td>Yönetim</td><td>Genellikle tek kurum veya kişi yönetir.</td><td>Kurum kendi LAN'larını yönetebilir; aradaki bağlantıyı TSP sağlayabilir.</td></tr>
-        <tr><td>Bağlantı</td><td>Yerel kablo veya kablosuz ağ kurulur.</td><td>Bir telekomünikasyon sağlayıcısından hat kiralanabilir.</td></tr>
+        <tr><td>Bağlantı</td><td>Kablo veya Wi-Fi </td><td>Bir telekomünikasyon sağlayıcısından hat kiralanabilir.</td></tr>
       </table></div>
-      <p><strong>TSP (Telecommunication Service Provider):</strong> Telekomünikasyon servis sağlayıcısıdır.</p>
+      <p><strong>TSP (Telecommunication Service Provider):</strong> Telekomünikasyon servis sağlayıcısıdır. ISP'den farkı, yalnızca internet değil; ses, SMS, veri ve altyapı hizmetlerini de sağlar.</p>
       <div class="info-box">
         <p><strong>WAN kurmak için kullanılan teknolojiler:</strong></p>
         <ul>
-          <li>Leased line</li>
+          <li>Leased Line (Kiralık Hat)</li>
+                    <li><strong>DSL (ADSL):</strong> Sabit bakır telefon kablosundan internet; ADSL’de indirme > yükleme.</li>
+
           <li>Frame Relay</li>
           <li>ISDN</li>
           <li>ATM</li>
           <li>Metro Ethernet</li>
-          <li>DSL (ADSL)</li>
           <li>G.SHDSL</li>
         </ul>
       </div>
 
-      <h3>İnternet, Intranet ve Sağlayıcılar</h3>
+      <h3>İnternet ve Sağlayıcılar</h3>
       <ul>
         <li><strong>İnternet:</strong> Dünyanın en geniş WAN ağıdır.</li>
         <li><strong>Internetwork:</strong> Birbirine bağlanmış ağlardan oluşan yapıdır.</li>
         <li><strong>ISP (Internet Service Provider):</strong> Kullanıcıları ve şirketleri internete bağlayan internet servis sağlayıcısıdır.</li>
-        <li><strong>Intranet:</strong> Bir kurumun kendi içindeki, yetkili kişilere açık özel ağıdır.</li>
       </ul>
 
       <h3>NIC (Network Interface Card), Port ve Interface</h3>
@@ -456,30 +458,22 @@ button{font:inherit}
         <tr><th>Terim</th><th>Anlamı</th><th>Örnek</th></tr>
         <tr><td>NIC (Network Interface Card)</td><td>Cihazın ağa fiziksel olarak bağlanmasını sağlayan ağ kartıdır.</td><td>Bilgisayarın ağ kartı</td></tr>
         <tr><td>Fiziksel port</td><td>Kablonun takıldığı fiziksel bağlantı noktasıdır.</td><td>Bilgisayarın Ethernet girişi</td></tr>
-        <tr><td>Interface (arayüz)</td><td>Cihazın ağa bağlandığı arayüzdür; fiziksel bağlantıyı veya mantıksal ağ arayüzünü ifade edebilir.</td><td>Router'ın LAN interface'i</td></tr>
+        <tr><td>Interface (arayüz)</td><td>Cihazın ağa bağlandığı arayüzdür; fiziksel bağlantıyı veya yazılımsal olabilir.</td><td>Router'ın LAN interface'i</td></tr>
+
       </table></div>
 
-      <h3>Bağlantıyı Test Etme: Ping ve Tracert</h3>
+      <figure style="margin:16px 0 10px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface)">
+        <img src="assets/bilgisayar-aglari/router-lan-interface.png" alt="TP-Link modem/router yönetim ekranında LAN Interface ayarları" style="width:45%;max-width:760px;margin:0 auto;border-radius:6px">
+        <figcaption style="margin-top:10px;font-size:13px;color:var(--sub);text-align:center"> Router'ın LAN interface ekranı</figcaption>
+      </figure>
+
+      <h3>Ping ve Tracert: Bağlantıyı Test Etme</h3>
       <div class="wrap"><table>
         <tr><th>Komut</th><th>Ne yapar?</th><th>Kullanım</th></tr>
-        <tr><td><code>ping</code></td><td>Hedefe ulaşılıp ulaşılamadığını sınar.</td><td><code>ping host</code> veya <code>ping ip_adresi</code></td></tr>
-        <tr><td><code>tracert</code></td><td>Paketin hedefe giderken geçtiği ara cihazları gösterir.</td><td>Windows: <code>tracert host</code>; Linux: <code>traceroute host</code></td></tr>
+        <tr><td><code>ping</code></td><td>Bir cihazın veya sunucunun ulaşılabilir olup olmadığını kontrol eder.</td><td><code>ping google.com</code> veya <code>ping ip_adresi</code></td></tr>
+        <tr><td><code>tracert</code></td><td>Verinin hedefe giderken hangi cihazlardan geçtiğini gösterir.</td><td>Windows: <code>tracert host</code>; Linux: <code>traceroute host</code></td></tr>
       </table></div>
     </section>
-
-    <section class="unit" id="tcp-ip">
-      <h3>Protokoller Neleri Belirler?</h3>
-      <ul>
-        <li>Mesajın biçimini</li>
-        <li>Yol üzerindeki cihazların bilgiyi nasıl paylaşacağını</li>
-        <li>Hata ve sistem mesajlarının nasıl iletileceğini</li>
-        <li>Veri aktarımının nasıl başlayıp biteceğini (oturum)</li>
-      </ul>
-      <p>Aynı iletişimde farklı protokoller birlikte çalışır. Örneğin web isteğinde HTTP, TCP, IP ve Ethernet farklı görevler üstlenir.</p>
-
-      <h3>Katmanlı Yapı ve TCP/IP (Transmission Control Protocol / Internet Protocol)</h3>
-      <p>Katmanlar, ağ iletişimini yönetilebilir görevlere böler. Böylece bir katman kendi işine odaklanır; farklı üreticilerin uyumlu ürünleri birlikte çalışabilir, bir katmandaki değişiklik diğerlerini daha az etkiler ve ortak bir teknik dil oluşur.</p>
-      <p><strong>TCP/IP</strong>, internetin kullandığı açık protokol grubu ve modelidir. Teknik ve yönetimsel bilgiler RFC (Request for Comments – Yorum İsteği) dokümanlarında yayımlanır.</p>
 
       <h3>Enkapsülasyon: Veri Aşağı İnerken Nasıl Değişir?</h3>
       <p>Gönderici cihazda veri katmanlardan aşağı inerken her katman kendi kontrol bilgisini ekler. Bu paketlemeye <strong>enkapsülasyon</strong> denir. Alıcıda başlıklar ters sırayla çıkarılır; buna <strong>dekapsülasyon</strong> denir.</p>
@@ -499,15 +493,14 @@ button{font:inherit}
     <section class="unit" id="osi">
       <h2>OSI (Open Systems Interconnection) ve TCP/IP (Transmission Control Protocol / Internet Protocol) Katmanları</h2>
       <p><strong>OSI (Open Systems Interconnection)</strong> modeli ağları tasarlarken, iletişim özelliklerini tanımlarken ve sorun giderirken kullanılan yedi katmanlı bir referans modelidir. TCP/IP modeli OSI'nin bazı katmanlarını bir arada ele alır: OSI'nin üst üç katmanı TCP/IP'de Application, alt iki katmanı ise Network Access katmanında toplanır.</p>
-      <p>Aşağıdaki tabloda iki modelin eşleşmesiyle birlikte her katmanın görevi, protokol örneği, veri biriminin adı (PDU) ve enkapsülasyon sırasında eklenen bilgiler yer alır.</p>
       <div class="wrap"><table>
         <tr><th>OSI katmanı</th><th>TCP/IP katmanı</th><th>Görevi</th><th>Protokol örneği</th><th>PDU</th><th>Eklenen / işlenen bilgi</th></tr>
-        <tr><td>7 · Application</td><td>Application</td><td>Uygulama ve ağ servislerinin iletişimini sağlar; web isteği burada hazırlanır.</td><td>HTTP</td><td>Veri</td><td>Kullanıcı verisi ve HTTP isteği/yanıtı.</td></tr>
-        <tr><td>6 · Presentation</td><td>Application</td><td>Verinin biçimini ve kodlamasını düzenler.</td><td>—</td><td>Veri</td><td>Veri, uygulamanın kullanacağı biçimde temsil edilir.</td></tr>
-        <tr><td>5 · Session</td><td>Application</td><td>Oturumun kurulmasını ve sonlandırılmasını yönetir.</td><td>—</td><td>Veri</td><td>Uygulamalar arasındaki oturumun başlangıç ve bitiş bilgileri.</td></tr>
-        <tr><td>4 · Transport</td><td>Transport</td><td>Veriyi segmentlere böler; uçtan uca iletim, sıralama ve teslim kontrolünü sağlar. TCP kontrol sağlar; UDP de bu katmanda kullanılır.</td><td>TCP, UDP</td><td>Segment</td><td>TCP başlığı (TH): kaynak/hedef port, sıra numarası ve onay (ACK) bilgisi.</td></tr>
-        <tr><td>3 · Network</td><td>Internet</td><td>Veriyi ağlar arasında yönlendirir ve yolu belirler.</td><td>IP</td><td>Paket</td><td>IP başlığı (NH): kaynak ve hedef IP adresi.</td></tr>
-        <tr><td>2 · Data Link</td><td>Network Access</td><td>Frame oluşturur ve aynı bağlantı üzerindeki iletimi, ortama erişimi düzenler.</td><td>Ethernet, Token Ring</td><td>Frame (çerçeve)</td><td>Ethernet başlığı (FH): kaynak/hedef MAC adresi; trailer (FT): hata kontrol bilgisi.</td></tr>
+        <tr><td>7 · Application</td><td>Application</td><td>Uygulama ve ağ servislerinin iletişimini sağlar; web isteği burada hazırlanır.</td><td>HTTP, FTP, SMTP</td><td>Veri</td><td>Kullanıcı verisi ve HTTP isteği/yanıtı.</td></tr>
+        <tr><td>6 · Presentation</td><td>Application</td><td>Verinin biçimini ve kodlamasını düzenler.</td><td>ASCII, GIF, JPEG, TIFF, EBCDIC</td><td>Veri</td><td>Veri, uygulamanın kullanacağı biçimde temsil edilir.</td></tr>
+        <tr><td>5 · Session</td><td>Application</td><td>Oturumun kurulmasını ve sonlandırılmasını yönetir.</td><td>NetBIOS, DHCP</td><td>Veri</td><td>Uygulamalar arasındaki oturumun başlangıç ve bitiş bilgileri.</td></tr>
+        <tr><td>4 · Transport</td><td>Transport</td><td>Veriyi segmentlere böler; uçtan uca iletim, sıralama ve teslim kontrolünü sağlar. TCP kontrol sağlar; UDP de bu katmanda kullanılır.</td><td>TCP, UDP, SPX</td><td>Segment</td><td>TCP başlığı (TH): kaynak/hedef port, sıra numarası ve onay (ACK) bilgisi.</td></tr>
+        <tr><td>3 · Network</td><td>Internet</td><td>Veriyi ağlar arasında yönlendirir ve yolu belirler.</td><td>IP, IPX</td><td>Paket</td><td>IP başlığı (NH): kaynak ve hedef IP adresi.</td></tr>
+        <tr><td>2 · Data Link</td><td>Network Access</td><td>Aynı ağdaki cihazlar arasında iletişim sağlar.</td><td>Ethernet, Token Ring</td><td>Frame (çerçeve)</td><td>Ethernet başlığı (FH): kaynak/hedef MAC adresi; trailer (FT): hata kontrol bilgisi.</td></tr>
         <tr><td>1 · Physical</td><td>Network Access</td><td>Bitlerin fiziksel bağlantı ve ortam üzerinden iletimini tanımlar.</td><td>Bakır, fiber, kablosuz ortam</td><td>Bit</td><td>0 ve 1'ler ortamda taşınır: bakırda elektrik, fiberde ışık, kablosuzda elektromanyetik dalga.</td></tr>
       </table></div>
     </section>
@@ -518,39 +511,27 @@ button{font:inherit}
         <div class="unit-title-block"><h2 class="unit-title">Uygulama Katmanı ve Ağ Servisleri</h2></div>
       </div>
 
-      <h3>OSI (Open Systems Interconnection) Katmanlarının Uygulandığı Yerler</h3>
-      <p>En üstteki üç katman genellikle işletim sistemi içindeki yazılımlar aracılığıyla uygulanır. En alttaki üç katman ise çoğunlukla switch, router ve firewall gibi cihazların donanımları içinde uygulanır.</p>
-      <div class="wrap"><table>
-        <tr><th>OSI katmanı</th><th>Uygulandığı yer</th></tr>
-        <tr><td>7 · Application</td><td>Yazılım</td></tr>
-        <tr><td>6 · Presentation</td><td>Yazılım</td></tr>
-        <tr><td>5 · Session</td><td>Yazılım</td></tr>
-        <tr><td>4 · Transport</td><td>Yazılım katmanları ile donanım katmanlarını birbirine bağlar.</td></tr>
-        <tr><td>3 · Network</td><td>Donanım</td></tr>
-        <tr><td>2 · Data Link</td><td>Donanım</td></tr>
-        <tr><td>1 · Physical</td><td>Donanım</td></tr>
-      </table></div>
+    
 
-      <div class="info-box">
-        <p><strong>NOT:</strong> SDN (Software Defined Networking - Yazılım Tanımlı Ağlar), donanım katmanlarının daha fazlasının yazılım aracılığıyla yönetilmesine ve uygulanmasına olanak tanıyan bir teknolojidir.</p>
+      <div class="info-box" >
+        <p><strong>NOT:</strong> <strong>SDN (Software Defined Networking - Yazılım Tanımlı Ağlar)</strong>, donanım katmanlarının daha fazlasının yazılım aracılığıyla yönetilmesine ve uygulanmasına olanak tanıyan bir teknolojidir.</p>
       </div>
       <h3>Uygulama Katmanı</h3>
-      <p>Verilerle etkileşime girdiğimiz katmandır; web tarayıcıları ve e-posta uygulamaları bu katmanda çalışır. Veriler “veri” (data) adını alır.</p>
       <h4>Protokoller</h4>
       <ul>
-        <li><strong>HTTP:</strong> Web uygulamalarına erişmemizi sağlar.</li>
-        <li><strong>FTP:</strong> Dosya aktarımı yapmayı sağlar.</li>
-        <li><strong>SNMP:</strong> Ağ cihazlarını uzaktan yönetmeyi sağlar.</li>
-        <li><strong>DNS:</strong> İnternet adresini IP adresine çevirir.</li>
-        <li><strong>SMTP:</strong> E-postaların taşınması için kullanılır.</li>
-        <li><strong>Telnet:</strong> Sunuculara ve ağ cihazlarına uzaktan erişim sağlar.</li>
+        <li><strong>🌐 HTTP:</strong> Web sitelerine erişmemizi sağlar.</li>
+        <li><strong>📁 FTP:</strong> Dosya aktarımı yapmayı sağlar.</li>
+        <li><strong>🖥️ SNMP:</strong> Ağ cihazlarını uzaktan yönetmeyi sağlar. <strong>Örnek:</strong> Router çalışıyor mu? vs.</li>
+        <li><strong>📌 DNS:</strong> İnternet adresini IP adresine çevirir.</li>
+        <li><strong>📧 SMTP:</strong> E-posta göndermek için kullanılır.</li>
+        <li><strong>⚠️ Telnet:</strong> Sunuculara ve ağ cihazlarına uzaktan erişim sağlar.</li>
       </ul>
       <h3>Presentation (Sunum) Katmanı</h3>
       <p>Veriyi bilgisayar diline çevirir.</p>
       <h4>Görevleri</h4>
       <ul>
         <li><strong>Encoding (Kodlama):</strong> Metinleri <abbr class="term-tip" tabindex="0" aria-label="ASCII: American Standard Code for Information Interchange — Bilgi Değişimi için Amerikan Standart Kodu" data-tooltip="American Standard Code for Information Interchange — Bilgi Değişimi için Amerikan Standart Kodu">ASCII</abbr> ve UTF (Unicode Transformation Format) gibi formatlara çevirir.</li>
-        <li><strong>Encryption (Şifreleme):</strong> Ağ üzerinden güvenli veri aktarımı sağlar. Örneğin banka sayfasına girerken şifrenin korunması.
+        <li><strong>Encryption (Şifreleme):</strong> Verinin başkaları tarafından okunmasını engeller.
           <ul>
             <li><strong>SSL:</strong> Baştan sona şifreli iletişim sağlar.</li>
             <li><strong>TLS:</strong> Şifresiz başlar, sonra sertifikalama ile şifreleme başlar.</li>
@@ -564,20 +545,20 @@ button{font:inherit}
       <h4>Protokoller</h4>
       <ul>
         <li><strong>SIP:</strong> VoIP (Voice over IP - internetten sesli/görüntülü arama) başlatmak için kullanılır.</li>
-        <li><strong>SOCKS:</strong> Proxy sunucuları üzerinden bağlantı kurar.</li>
-        <li><strong>NetBIOS:</strong> Ağdaki cihazların oturum kurup haberleşmesini sağlayan eski bir Windows protokolüdür.</li>
+        <li><strong>SOCKS:</strong> Proxy sunucuları üzerinden bağlantı kurar. <code>Bilgisayar → İnternet</code> yerine <code> Bilgisayar → Proxy → İnternet</code></li>
+        <li><strong>NetBIOS:</strong> Windows ağlarında cihazların haberleşmesini sağlayan eski bir protokoldür..</li>
       </ul>
 
       <h3>İstemci-Sunucu Modeli</h3>
-      <p>Bilgi isteyen client, cevap veren server'dır. Uygulama katmanında asıl çalışan ikisinin işlemleridir. Client bir istek mesajı gönderir, server cevap verir. Protokol bu isteğin ve cevabın yapısını belirler. Client'tan server'a gönderilen bilgiye upload (yükleme), server'dan client'a gelen bilgiye download (indirme) denir.</p>
+      <p>Uygulama katmanında asıl çalışan ikisinin işlemleridir. Client'tan server'a gönderilen bilgiye <strong>upload (yükleme)</strong>, server'dan client'a gelen bilgiye <strong>download (indirme)</strong> denir.</p>
       <h4>Servers</h4>
       <ul>
-        <li>Server'lar, kullanıcının veriye ulaşması için authentication (kimsin?) ve authorization (buna yetkin var mı?) ister.
+        <li>Server'lar, kullanıcının veriye ulaşması için <strong>authentication (kimsin?)</strong> ve <strong>authorization (buna yetkin var mı?)</strong> ister.
           <ul>
             <li>Örneğin bir FTP server, dosya yüklemek için kimlik isteyip indirmek için istemeyebilir.</li>
           </ul>
         </li>
-        <li>Client-server ağlarda server, daemon denen bir servis çalıştırır; işi istekleri dinlemektir. İstek gelirse cevap verir.</li>
+        <li>Client-server ağlarda server, <strong>daemon</strong> denen bir servis çalıştırır; <strong>işi istekleri dinlemektir</strong>. İstek gelirse cevap verir.</li>
       </ul>
       <div class="info-box">
         <p><strong>NOT:</strong> Client = isteyen, server = cevap veren. Upload = client'tan server'a, download = server'dan client'a. Daemon = dinleyen servis. Authentication ile authorization'ı karıştırma: biri “kimsin”, diğeri “yetkin var mı”.</p>
@@ -585,27 +566,26 @@ button{font:inherit}
 
       <h3>P2P Modeli (Peer-to-Peer - Eşler Arası): Sunucusuz Paylaşım</h3>
       <p>İki ya da daha fazla bilgisayar bir ağa bağlıdır ve kaynaklarını birbiriyle paylaşır. Bir bilgisayar bir an başka bir bilgisayardan servis ister, başka bir anda kendisi servis sunar. Merkezde ana sunucu yoktur. Yani her bilgisayar gerektiğinde hem istemci (client) hem de sunucu (server) olabilir.</p>
-      <h4>P2P (Peer-to-Peer) Ağları</h4>
       <div class="wrap"><table>
         <tr><th>Özellik</th><th>İstemci-Sunucu</th><th>P2P</th></tr>
         <tr><td>Kaynaklar</td><td>Tüm dosyalar tek bir ana sunucudadır (merkez sunucu).</td><td>Dosyalar her bilgisayarın kendi içinde bulunur (dağınık).</td></tr>
         <tr><td>Roller</td><td>İstemci ister, sunucu hizmet verir.</td><td>Aynı bilgisayar hem istemci hem sunucu olabilir. Torrent kullanırken hem dosya indirir hem de başkalarına gönderirsin.</td></tr>
         <tr><td>Kullanıcı hesapları</td><td>Hesaplar tek merkezden yönetilir.</td><td>Her bilgisayar kendi kullanıcılarını yönetir.</td></tr>
-        <tr><td>Güvenlik</td><td>Merkez tek olduğundan güvenlik kurallarını uygulamak kolaydır.</td><td>Her bilgisayar ayrı olduğundan hepsini tek tek korumak gerekir.</td></tr>
+        <tr><td>Güvenlik</td><td>Merkez tek olduğundan güvenlik kolaydır.</td><td>Her cihaz ayrı korunmalıdır</td></tr>
       </table></div>
       <h4>P2P (Peer-to-Peer) Uygulamaları</h4>
-      <p>Cihazın hem client hem server olarak çalışmasını sağlayan programlardır. Örneğin instant messaging (anlık mesajlaşma).</p>
+      <p>Cihazın hem client hem server olarak çalışmasını sağlayan programlardır. <strong>Örneğin</strong> instant messaging (anlık mesajlaşma), Torrent</p>
       <h4>Torrent</h4>
       <p>Torrent, dosyanın tek bir kişiden gelmesi yerine aynı dosyaya sahip onlarca veya yüzlerce bilgisayardan farklı parçalarının aynı anda indirilmesi ve indirilen parçaların otomatik olarak başkalarıyla da paylaşılması mantığıyla çalışan bir P2P sistemidir.</p>
 
       <h3>Port Numaraları ve DNS (Domain Name System)</h3>
-      <p>Transport katmanı verinin üstüne port numarası ekler. Port numarası, verinin bilgisayardaki hangi uygulamaya ait olduğunu söyler. Uygulama protokolleri de Transport katmanında TCP veya UDP kullanır.</p>
+      <p>IP adresi, hangi bilgisayara gideceğini söyler. Port numarası, o bilgisayardaki hangi uygulamaya gideceğini söyler zira aynı anda birçok uygulama çalışabilir</p>
       <ul>
-        <li><strong>TCP:</strong> Verilerin sırasını korur, kaybolanları tekrar gönderir. Kullanan servis örnekleri: HTTP, FTP, Gmail.</li>
-        <li><strong>UDP:</strong> Veri gider ama alındı mı diye kontrol etmez. Kullanan servis örnekleri: YouTube, çevrimiçi oyunlar.</li>
+        <li><strong>TCP:</strong> Verilerin sırasını korur, kaybolanları tekrar gönderir. Kullanan servis örnekleri: <strong>HTTP, FTP, Gmail</strong>.</li>
+        <li><strong>UDP:</strong> Veri gider ama alındı mı diye kontrol etmez. Kullanan servis örnekleri: <strong>YouTube, çevrimiçi oyunlar</strong>.</li>
       </ul>
       <h4>DNS (Domain Name System)</h4>
-      <p>İsimleri IP adreslerine çevirir. Tarayıcıya www.google.com yazarsın ama bilgisayar bunu anlamaz; DNS'ye sorar ve DNS bunu IP adresine (142.250.xxx.xxx) çevirir. Bilgisayar soru sorar (client), DNS server cevap verir (server). Sitenin IP adresi değişirse isim aynı kalır, yeni IP'yi de DNS bulur.</p>
+      <p>Sitenin IP adresi değişirse isim aynı kalır, yeni IP'yi de DNS bulur.</p>
       <h4>DNS (Domain Name System) Kayıt Türleri</h4>
       <div class="wrap"><table>
         <tr><th>Kayıt</th><th>Anlamı</th><th>NOT</th></tr>
@@ -615,10 +595,10 @@ button{font:inherit}
         <tr><td>MX</td><td>Mail exchanger: O alanın e-posta sunucusu.</td><td>umut@example.com maili nereye gidecek?</td></tr>
       </table></div>
       <div class="info-box">
-        <p><strong>NOT:</strong> Bugün “youtube.com” girdin. DNS IP'yi öğrendi. PC artık bunu hafızasında (önbellek/cache) tutuyor. Yarın tekrar girince yeniden DNS Server'a sormuyor, hafızadan alıyor ve daha hızlı olmuş oluyor. Windows'ta <code>ipconfig /displaydns</code> ile bu kayıtları görebilirsin.</p>
+        <p><strong>NOT:</strong> Bugün “youtube.com” girdin. DNS IP'yi öğrendi. PC artık bunu hafızasında (önbellek/cache) tutuyor. Yarın tekrar girince yeniden DNS Server'a sormuyor, hafızadan alıyor ve daha hızlı olmuş oluyor. Windows'ta <code style="color: red;">ipconfig /displaydns</code> ile bu kayıtları görebilirsin.</p>
       </div>
       <div class="info-box">
-        <p><strong>NOT:</strong> Terminale <code>nslookup google.com</code> yazarsın ve DNS cevap verir:</p>
+        <p><strong>NOT:</strong> Terminale <code style="color: red;">nslookup google.com</code> yazarsın ve DNS cevap verir:</p>
         <p><code>google.com</code><br>↓<br><code>142.250.xxx.xxx</code></p>
         <p>Yani “Google'ın IP'si nedir” demiş oluyorsun.</p>
       </div>
@@ -638,12 +618,12 @@ button{font:inherit}
           <button type="button" data-step-reset>Başa dön</button>
         </div>
       </div>
-
+(
       <h3>WWW (World Wide Web) Servisi ve HTTP (Hypertext Transfer Protocol)</h3>
       <p>Tarayıcıya bir web adresi (URL, Uniform Resource Locator) yazınca tarayıcı sunucudaki web servisiyle HTTP protokolü üzerinden bağlantı kurar. Ahmet'in yazdığı adres şu olsun: <code>http://www.osym.gov.tr/sinavsonuc.htm</code></p>
       <div class="wrap"><table>
         <tr><th>Parça</th><th>Tarayıcı ne anlar?</th></tr>
-        <tr><td><code>http</code></td><td>HTTP protokolü, istek 80. porta gidecek.</td></tr>
+        <tr><td><code>http</code></td><td>HTTP protokolü, "bu sayfaya http kurallarıyla bağlan", istek 80. porta) gidecek.</td></tr>
         <tr><td><code>www.osym.gov.tr</code></td><td>Alan adı (ulaşılacak sunucunun ismi).</td></tr>
         <tr><td><code>sinavsonuc.htm</code></td><td>İstenen web sayfasının adı.</td></tr>
       </table></div>
@@ -652,7 +632,7 @@ button{font:inherit}
         <ol class="stepper-list" aria-live="polite">
           <li class="stepper-step">Tarayıcı adresi yorumlar: http → istek 80. porta gidecek; www.osym.gov.tr → alan adı; sinavsonuc.htm → istenen sayfa.</li>
           <li class="stepper-step">Tarayıcı DNS'yi kullanarak www.osym.gov.tr adresinin IP'sini bulur.</li>
-          <li class="stepper-step">HTTP ile GET isteği gönderir: “sinavsonuc.htm sayfasını istiyorum.”</li>
+          <li class="stepper-step">HTTP ile <strong>GET</strong> isteği gönderir: “sinavsonuc.htm sayfasını istiyorum.”</li>
           <li class="stepper-step">Sunucu, HTML kodunu içeren sayfayı tarayıcıya gönderir.</li>
           <li class="stepper-step">Tarayıcı HTML kodunu yorumlar ve sayfayı Ahmet'in ekranında gösterir.</li>
         </ol>
@@ -666,7 +646,7 @@ button{font:inherit}
         <tr><th>Komut</th><th>Anlamı</th><th>Örnek</th></tr>
         <tr><td>GET</td><td>Sayfa ister.</td><td>Sonuç sayfasını açar.</td></tr>
         <tr><td>PUT</td><td>Veriyi (içeriği) sunucuya yükler.</td><td>Bir dosyayı siteye yükler.</td></tr>
-        <tr><td>POST</td><td>Web formunu sunucuya gönderir.</td><td>Giriş formunu doldurup “Gönder”e basar.</td></tr>
+        <tr><td>POST</td><td>Sunucuya veri göndermek için kullanılır.</td><td>Giriş formunu doldurup “Gönder”e basar.</td></tr>
       </table></div>
 
       <h3>HTTP (Hypertext Transfer Protocol) ve HTTPS (Hypertext Transfer Protocol Secure)</h3>
@@ -685,10 +665,20 @@ button{font:inherit}
         <li>İstemci, sunucuya upload eder: dosyayı iter (push).</li>
       </ul>
 
-      <h3>DHCP (Dynamic Host Configuration Protocol): IP (Internet Protocol) Adresini Otomatik Alma</h3>
-      <p>DHCP (Dynamic Host Configuration Protocol / Dinamik Ana Bilgisayar Yapılandırma Protokolü): Ağa bağlanan her cihazın IP adresi olmalı ve cihazlar bunu DHCP sayesinde kendileri alır. Client server'dan istekte bulunur, server ona bir IP adresi kiralar. DHCP, UDP kullanır.</p>
+      <br>
+      <br>
+
+       <h2>Ağa Bağlanma Yöntemleri: 3 Yöntem</h2>
+      <ol>
+        <li><strong><abbr class="term-tip" tabindex="0" aria-label="DHCP: Dynamic Host Configuration Protocol — Dinamik Ana Bilgisayar Yapılandırma Protokolü" data-tooltip="Dynamic Host Configuration Protocol — Dinamik Ana Bilgisayar Yapılandırma Protokolü">DHCP</abbr> tipi bağlanma</strong> </li>
+        <li><strong><abbr class="term-tip" tabindex="0" aria-label="APIPA: Automatic Private IP Addressing — Otomatik Özel IP Adresleme" data-tooltip="Automatic Private IP Addressing — Otomatik Özel IP Adresleme">APIPA</abbr> tipi bağlanma:</strong> Aslında DHCP çalışmadığında bilgisayarın kendi kendine IP vermesi durumudur. Ama bu IP ile internete bağlanılamaz.</li>
+        <li><strong>Statik IP (manuel IP):</strong> IP adresini kişi kendisi girer.</li>
+      </ol>
+
+      <h3>DHCP (Dynamic Host Configuration Protocol): IP Adresini Otomatik Alma</h3>
+      <p>Ağa bağlanan her cihazın IP adresi olmalı ve cihazlar bunu DHCP sayesinde kendileri alır. Client server'dan istekte bulunur, server ona bir IP adresi kiralar. DHCP, UDP kullanır henüz IP adresi yoktur çünkü.</p>
       <div class="card stepper" data-stepper="dhcp">
-        <h4>Ayşe'nin telefonu Wi-Fi'a bağlanıyor. IP nasıl alıyor?</h4>
+        <h4>Ayşe'nin telefonu Wi-Fi'a bağlanıyor. IP nasıl alıyor? (DORA)</h4>
         <ol class="stepper-list" aria-live="polite">
           <li class="stepper-step"><strong>Discover (client → herkes):</strong> Telefon “bu ağda DHCP server var mı?” diye ağdaki tüm hostlara seslenir.</li>
           <li class="stepper-step"><strong>Offer (server → client):</strong> DHCP server varsa kiralayacağı bir IP adresi önerisiyle cevap verir.</li>
@@ -704,15 +694,11 @@ button{font:inherit}
         <h4>Örnek</h4>
         <p>Otele gidince resepsiyondan oda anahtarı alırsın. “Boş oda var mı?” diye sorarsın (Discover), resepsiyon “412 numaralı oda boş” der (Offer), sen “Tamam, 412'yi alıyorum” dersin (Request), resepsiyon “Onaylandı, anahtarın bu, 3 gün kalabilirsin” der (ACK). Süre bitince oda sana ait olmaktan çıkar. DHCP'nin IP adresini kiralaması tam olarak böyledir.</p>
       </div>
-      <h4>Ağa Bağlanma Yöntemleri: 3 Yöntem</h4>
-      <ol>
-        <li><strong><abbr class="term-tip" tabindex="0" aria-label="DHCP: Dynamic Host Configuration Protocol — Dinamik Ana Bilgisayar Yapılandırma Protokolü" data-tooltip="Dynamic Host Configuration Protocol — Dinamik Ana Bilgisayar Yapılandırma Protokolü">DHCP</abbr> tipi bağlanma:</strong> Bağlanma zaten anlatıldı.</li>
-        <li><strong><abbr class="term-tip" tabindex="0" aria-label="APIPA: Automatic Private IP Addressing — Otomatik Özel IP Adresleme" data-tooltip="Automatic Private IP Addressing — Otomatik Özel IP Adresleme">APIPA</abbr> tipi bağlanma:</strong> Aslında DHCP çalışmadığında bilgisayarın kendi kendine IP vermesi durumudur. Ama bu IP ile internete bağlanılamaz.</li>
-        <li><strong>Statik IP (manuel IP):</strong> IP adresini kişi kendisi girer.</li>
-      </ol>
+     
 
       <h3>SMB (Server Message Block) ve Telnet</h3>
-      <p><strong>SMB (Server Message Block):</strong> Bir client-server uygulamasıdır. Yazıcı, dosya ve klasör gibi kaynakların paylaşımını tanımlar. Windows'ta SMB kullanılır. Linux ve UNIX ise Samba kullanır.</p>
+      <p><strong>SMB (Server Message Block):</strong> Bir client-server uygulamasıdır. Yazıcı, dosya ve klasör gibi kaynakların paylaşımını tanımlar. <strong>Örnek:</strong> Ana bilgisayara yazıcıyı bağlayıp diğer bilgisayarları da ağdan yazıcıya bağlamak. <strong>Windows'ta SMB</strong> kullanılır. <strong>Linux ve UNIX ise Samba</strong> kullanır.</p>
+      
       <p><strong>Telnet:</strong> Başka yerdeki sunucu veya ağ cihazının komut ekranına, sanki karşısında oturuyormuşuz gibi bağlanırız.</p>
     </section>
 
@@ -722,37 +708,108 @@ button{font:inherit}
         <div class="unit-title-block"><h2 class="unit-title">Transport Katmanı</h2></div>
       </div>
 
-      <h3><strong>Transport Katmanı Nedir ve Neden Var?</strong></h3>
-      <p>Diyelim ki elinizde 1.000 parçalık kocaman bir dolap var ve başka bir şehre göndereceksiniz. Bunu tek parça hâlinde kamyona sığdıramazsınız, sığdırsanız bile yolda bir yeri çizilse tüm dolabı çöpe atmanız gerekir. Bunun yerine dolabı parçalara ayırıp numaralandırılmış kutulara koyarsınız. İşte ağlarda bu kutulama ve taşıma işini Transport (Taşıma) Katmanı yapar.</p>
-      <h4><strong>4 Temel Görevi</strong></h4>
-      <ol>
-        <li>Gönderen ve alan cihazlar arasındaki iletişimi takip eder.</li>
-        <li>Büyük veriyi küçük parçalara (segment) böler.</li>
-        <li>Karşı tarafta bu parçaları tekrar birleştirir (reassembly).</li>
-        <li>Bilgisayarda aynı anda çalışan farklı programları (Chrome, WhatsApp, Spotify vb.) birbirinden ayırır.</li>
-      </ol>
-      <h4><strong>Neden Veriyi Bölüyoruz? (Segmentasyon)</strong></h4>
-      <p>Eğer siz 2 GB'lık bir filmi tek bir dev parça hâlinde kabloya bıraksaydınız, o film gidene kadar ağdaki kimse internete giremezdi! Üstelik son saniyede tek bir harf bozulsa tüm 2 GB'ı baştan göndermek gerekirdi. Oysa küçük paketlere böldüğümüzde sadece bozulan minik paketi tekrar isteriz (tıpkı telefonda karşı tarafın bir kelimesini anlamayınca tüm konuşmayı değil, sadece o kelimeyi tekrar etmesini istemek gibi).</p>
+      <h3>Transport Katmanı Nedir ve Neden Var?</h3>
+      <div class="highlight-box">
+        <p>Elinizde 1.000 parçalık kocaman bir dolap var ve başka bir şehre göndereceksiniz. Bunu tek parça hâlinde kamyona sığdıramazsınız; sığdırsanız bile yolda bir yeri çizilse tüm dolabı çöpe atmanız gerekir. <strong>Bunun yerine dolabı parçalara ayırıp numaralandırılmış kutulara koyarsınız.</strong> Ağlarda bu kutulama ve taşıma işini Transport (Taşıma) Katmanı yapar.</p>
+      </div>
 
-      <h3><strong>4.1. Transport Katmanı Haberleşmesi</strong></h3>
-      <p><strong>Segmentasyon ve Yeniden Birleştirme:</strong> Her ağın taşıyabileceği maksimum bir paket boyutu vardır. Veri göndericide parçalara (PDU) bölünür, alıcıda tekrar eski hâline birleştirilir.</p>
-      <p><strong>Çoklu Haberleşme (Multiplexing):</strong> Aynı anda hem müzik dinleyip hem mail atabilmeniz için her programa ayrı bir kapı numarası (port) verilir, böylece veriler birbirine karışmaz.</p>
-      <p><strong>4 Yeteneği:</strong> Bağlantı kurarak haberleşme (Connection-oriented), güvenli dağıtım (Reliable delivery), veriyi sıraya dizme ve akış hızını kontrol etme.</p>
+      <h4>4 Temel Görev</h4>
+      <div class="grid2">
+        <div class="card">
+          <h4>1. İletişimi Takip Eder</h4>
+          <p>Gönderen ve alan cihazlar arasındaki iletişimi takip eder.</p>
+        </div>
+        <div class="card">
+          <h4>2. Veriyi Bölümlendirir</h4>
+          <p>Büyük veriyi küçük parçalara <strong>(segment)</strong> böler.</p>
+        </div>
+        <div class="card">
+          <h4>3. Veriyi Yeniden Birleştirir</h4>
+          <p>Karşı tarafta parçaları tekrar eski hâline getirir <strong>(reassembly)</strong>.</p>
+        </div>
+        <div class="card">
+          <h4>4. Programları Ayırır</h4>
+          <p>Chrome, WhatsApp, Spotify gibi aynı anda çalışan programları birbirinden ayırır.</p>
+        </div>
+      </div>
 
-      <h4><strong>4.1.1. Haberleşme Kontrolü</strong></h4>
-      <ol>
-        <li><strong>Session Establish (Oturum Kurma):</strong> Veriyi fırlatmadan önce karşı tarafa “Müsait misin, başlıyorum” deyip ön anlaşma yapmaktır.</li>
-        <li><strong>Reliable Delivery (Güvenli Dağıtım):</strong> Yolda kaybolan veya bozulan parça varsa bunun hedefe kesin ulaşmasını sağlamaktır.</li>
-        <li><strong>Acknowledgement (Onay / ACK):</strong> Alıcının “Tamam, gönderdiğin kutuyu sağ salim aldım” diye mesaj dönmesidir.</li>
-        <li><strong>Retransmitting (Yeniden Gönderim):</strong> Onay gelmeyen kayıp kutuyu tekrar göndermektir.</li>
-        <li><strong>Sıralı Dağıtım:</strong> İnternette paketler farklı yollardan gider; bazen 3. kutu 2. kutudan önce varır. Üzerlerindeki sıra numaraları sayesinde alıcı bunları 1-2-3 diye doğru dizer.</li>
-        <li><strong>Flow Control (Akış Kontrolü):</strong> Ağda trafik sıkışıklığı olduğunda göndericinin hızını yavaşlatıp verinin boğulmasını önlemektir (karşıdaki not tutarken çok hızlı konuşunca “biraz yavaşla” demesi gibi).</li>
-      </ol>
+      <h4>Neden Veriyi Bölüyoruz? <span style="color:var(--sub)">(Segmentasyon)</span></h4>
+      <div class="grid3">
+        <div class="card">
+          <h4>🚚 Büyük Gönderim Sorunu</h4>
+          <p>2 GB'lık bir film tek bir dev parça hâlinde kabloya bırakılırsa film gidene kadar ağdaki kimse internete giremez.</p>
+        </div>
+        <div class="card">
+          <h4>💥 Tek Bir Bozulma</h4>
+          <p>Son saniyede tek bir harf bozulsa tüm 2 GB tekrar baştan gönderilmek zorunda kalır.</p>
+        </div>
+        <div class="card">
+          <h4>📦 Küçük Paketlerin Gücü</h4>
+          <p>Küçük paketlerde yalnızca bozulan minik paket tekrar istenir; tıpkı bir kelimeyi anlamayınca tüm konuşmayı değil, yalnızca o kelimeyi istemek gibi.</p>
+        </div>
+      </div>
 
-      <h3><strong>4.2. TCP ve UDP</strong></h3>
-      <p>Bu katmanda çalışan iki ana protokol vardır: TCP ve UDP.</p>
-      <p><strong>UDP:</strong> Çok basit ve bağlantısız (connectionless) bir protokoldür (RFC 768 standardı). Ön hazırlık yapmaz, başlık yükü azdır (hızlıdır). UDP'deki veri parçalarına “datagram” denir. (Örnek: Pul yapıştırıp posta kutusuna attığınız kartpostal gibidir; ulaşıp ulaşmadığına dair imza almazsınız.)</p>
-      <p><strong>TCP:</strong> Bağlantı kurarak çalışan (connection-oriented), veriyi sıraya koyan, kayıp olursa tekrar gönderen, akış kontrolü yapan tam garantili protokoldür. Bu kadar kontrol yaptığı için paket başlığı 20 bayt büyüklüğündedir (UDP ise sadece 8 bayt). Web, e-posta ve dosya indirmede (FTP) kullanılır. (Örnek: İmza karşılığı teslim edilen takipli kargo gibidir.)</p>
+      <h3>4.1. Transport Katmanı Haberleşmesi</h3>
+      <div class="grid2">
+        <div class="card">
+          <h4>Segmentasyon ve Yeniden Birleştirme</h4>
+          <p>Her ağın taşıyabileceği maksimum bir paket boyutu vardır. Veri göndericide parçalara <strong>(PDU)</strong> bölünür, alıcıda tekrar eski hâline birleştirilir.</p>
+        </div>
+        <div class="card">
+          <h4>Çoklu Haberleşme <span style="color:var(--sub)">(Multiplexing)</span></h4>
+          <p>Aynı anda müzik dinleyip mail atabilmek için her programa ayrı bir kapı numarası <strong>(port)</strong> verilir; böylece veriler birbirine karışmaz.</p>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <p><strong>Transport katmanının 4 temel yeteneği:</strong> Bağlantı kurarak haberleşme (Connection-oriented), güvenli dağıtım (Reliable delivery), veriyi sıraya dizme ve akış hızını kontrol etme.</p>
+      </div>
+
+      <h4>4.1.1. Haberleşme Kontrolü</h4>
+      <div class="grid2">
+        <div class="card">
+          <h4>🤝 Session Establish</h4>
+          <p><strong>Oturum Kurma:</strong> Veriyi fırlatmadan önce karşı tarafa “Müsait misin, başlıyorum” deyip ön anlaşma yapılır.</p>
+        </div>
+        <div class="card">
+          <h4>✅ Reliable Delivery</h4>
+          <p><strong>Güvenli Dağıtım:</strong> Yolda kaybolan veya bozulan parça varsa bunun hedefe kesin ulaşması sağlanır.</p>
+        </div>
+        <div class="card">
+          <h4>📬 Acknowledgement <span style="color:var(--sub)">(ACK)</span></h4>
+          <p><strong>Onay:</strong> Alıcı “Tamam, gönderdiğin kutuyu sağ salim aldım” diye mesaj döner.</p>
+        </div>
+        <div class="card">
+          <h4>🔁 Retransmitting</h4>
+          <p><strong>Yeniden Gönderim:</strong> Onay gelmeyen kayıp kutu tekrar gönderilir.</p>
+        </div>
+        <div class="card">
+          <h4>🔢 Sıralı Dağıtım</h4>
+          <p>Paketler farklı yollardan gider; 3. kutu 2. kutudan önce gelebilir. Sıra numaraları sayesinde alıcı bunları 1-2-3 şeklinde doğru dizer.</p>
+        </div>
+        <div class="card">
+          <h4>🌊 Flow Control</h4>
+          <p><strong>Akış Kontrolü:</strong> Trafik sıkışınca gönderici hızı yavaşlatır. Karşıdaki not tutarken çok hızlı konuşulduğunda “biraz yavaşla” denmesine benzer.</p>
+        </div>
+      </div>
+
+      <h3>4.2. TCP ve UDP</h3>
+      <p>Bu katmanda çalışan iki ana protokol vardır: <strong>TCP</strong> ve <strong>UDP</strong>.</p>
+      <div class="grid2">
+        <div class="card">
+          <div class="example-header"><span>TCP — Takipli Kargo</span></div>
+          <p>Bağlantı kurarak çalışan (connection-oriented), veriyi sıraya koyan, kayıp olursa tekrar gönderen, akış kontrolü yapan <strong>tam garantili protokoldür.</strong></p>
+          <p>Paket başlığı <strong>20 bayt</strong> büyüklüğündedir. Web, e-posta ve dosya indirmede (FTP) kullanılır.</p>
+          <p><strong>Örnek:</strong> İmza karşılığı teslim edilen takipli kargo gibidir.</p>
+        </div>
+        <div class="card">
+          <div class="example-header"><span>UDP — Kartpostal</span></div>
+          <p><strong>UDP:</strong> Çok basit ve bağlantısız (connectionless) bir protokoldür <strong>(RFC 768 standardı).</strong> Ön hazırlık yapmaz ve başlık yükü küçüktür, bu nedenle hızlıdır.</p>
+          <p>UDP'deki veri parçalarına <strong>“datagram”</strong> denir.</p>
+          <p><strong>Örnek:</strong> Pul yapıştırıp posta kutusuna attığınız kartpostal gibidir; ulaşıp ulaşmadığına dair imza almazsınız.</p>
+        </div>
+      </div>
+
       <div class="wrap"><table>
         <tr><th>Özellik</th><th>TCP</th><th>UDP</th></tr>
         <tr><td>Güvenilirlik</td><td>Garantilidir (Reliable).</td><td>Garantisizdir (Unreliable).</td></tr>
@@ -762,48 +819,99 @@ button{font:inherit}
         <tr><td>Kullananlar</td><td>HTTP (Web), SMTP (Mail), Telnet, DNS.</td><td>VoIP (Sesli görüşme), Canlı Video, DNS.</td></tr>
       </table></div>
 
-      <h3><strong>4.3. Port Adresleme</strong></h3>
-      <p>Bir IP adresi bilgisayarınızın apartman adresi gibidir; ama o apartmanın içinde aynı anda internet tarayıcısı, mail programı ve oyun çalışıyor. Gelen verinin hangi programa gideceğini belirleyen daire kapı numarasına “Port” denir!</p>
-      <ul>
-        <li><strong>Source Port:</strong> Gönderen programın kapı numarası.</li>
-        <li><strong>Destination Port:</strong> Alıcı programın kapı numarası.</li>
-        <li><strong>Soket (Socket) Numarası:</strong> IP adresi ile Port numarasının iki nokta üst üste ile birleşmiş hâlidir. Örnek: 192.168.100.10:80 (Hem binayı hem daireyi söyler).</li>
-      </ul>
-      <p>Port numaralarını dünyadaki IANA kurumu dağıtır ve portlar 3 gruba ayrılır:</p>
-      <ol>
-        <li><strong>Well-known Ports (İyi Bilinen Portlar: 0–1023):</strong> Web (80), Mail gibi standart sunucu servislerine ayrılmış sabit kapılardır.</li>
-        <li><strong>Registered Ports (Kaydedilmiş Portlar: 1024–49151):</strong> Şirketlerin/kullanıcıların kurduğu özel yazılımlara (MSN, SQL vb.) ayrılan aralıklardır.</li>
-        <li><strong>Dynamic / Private Ports (49152–65535):</strong> Geçici portlardır. Siz Chrome'da yeni bir sekme açtığınızda bilgisayarınız o sekme için bu aralıktan geçici bir kapı numarası seçer, iş bitince kapatır.</li>
-      </ol>
-      <p><strong>Hangi Servis Hangi Portta?</strong></p>
-      <ul>
-        <li><strong>TCP:</strong> 21 FTP, 23 Telnet, 25 SMTP (Mail gönderme), 80 HTTP (Web), 110 POP3 (Mail alma), 194 IRC, 443 HTTPS (Güvenli Web), 1863 MSN.</li>
-        <li><strong>UDP:</strong> 69 TFTP, 520 RIP; kayıtlı olanlar: 1812 RADIUS, 2000 Cisco SCCP, 5004 RTP, 5060 SIP (VoIP).</li>
-        <li><strong>Hem TCP hem UDP:</strong> 53 DNS, 161 SNMP, 1433 MS SQL.</li>
-      </ul>
+      <h3>4.3. Port Adresleme</h3>
+      <div class="highlight-box">
+        <p>Bir IP adresi apartman adresi gibidir. Aynı apartmanda tarayıcı, mail programı ve oyun gibi pek çok program çalıştığı için gelen verinin hangi programa gideceğini belirleyen daire kapı numarasına <strong>Port</strong> denir.</p>
+      </div>
 
-      <h4><strong>4.3.1. Kullanılan Portları Öğrenme (netstat)</strong></h4>
-      <p>Bilgisayarınızda şu an hangi kapılar açık, kimlerle konuşuyorsunuz diye görmek için komut satırına <code>netstat</code> yazarsınız. Eğer listede hiç bilmediğiniz, açıklayamadığınız garip bir bağlantı görürseniz, bilgisayarınızda güvenlik açığı / virüs olabilir!</p>
+      <div class="grid3">
+        <div class="card"><h4>Source Port</h4><p>Gönderen programın kapı numarasıdır.</p></div>
+        <div class="card"><h4>Destination Port</h4><p>Alıcı programın kapı numarasıdır.</p></div>
+        <div class="card"><h4>Soket (Socket)</h4><p>IP adresi ile Port numarasının birleşimidir.<br><code>192.168.100.10:80</code><br>Hem binayı hem daireyi söyler.</p></div>
+      </div>
 
-      <h3><strong>4.5. UDP (Düşük Ek Yük — Düşük Güvenilirlik)</strong></h3>
-      <p>UDP'de sıra no, onay (ACK), yeniden gönderim veya akış kontrolü yoktur. Bu “kötü” olduğu anlamına gelmez; sadece bu kontrolleri yapmadığı için çok hızlı ve gecikmesizdir.</p>
-      <p><strong>Kimler kullanır?</strong> DNS, SNMP, DHCP, RIP, TFTP ile özellikle Online Oyunlar ve VoIP (Ses/Video arama).</p>
-      <h4><strong>UDP Datagram Birleştirme</strong></h4>
-      <p>Ön anlaşma (el sıkışma) yoktur. Büyük veriler datagram denilen parçalara bölünür.</p>
-      <p>Görselin TCP'den farkına dikkat edin! Datagram 1–6 yola çıkıyor, Datagram 3 yolda kayboluyor! Alıcıya 1, 2, 6, 5, 4 sırasıyla varıyorlar. UDP bozuk sırayı düzeltmez (geldiği gibi birleştirir) ve kaybolan 3 numaralı datagramı asla tekrar istemez!</p>
-      <p><strong>UDP Dinamik Port:</strong> Tıpkı TCP'deki gibi, UDP'de de istemci (client) kendi tarafında dinamik port aralığından (49152–65535) bir port açar.</p>
+      <p>Port numaralarını dünyadaki <strong>IANA</strong> kurumu dağıtır. Portlar 3 gruba ayrılır:</p>
+      <div class="grid3">
+        <div class="card">
+          <h4>Well-known Ports</h4>
+          <p><strong>0–1023</strong></p>
+          <p>Web ve mail gibi standart sunucu servislerine ayrılmış sabit kapılardır. Örnek: 80 (Web).</p>
+        </div>
+        <div class="card">
+          <h4>Registered Ports</h4>
+          <p><strong>1024–49151</strong></p>
+          <p>Şirketlerin veya kullanıcıların kurduğu özel yazılımlara ayrılır. Örnek: MSN, SQL.</p>
+        </div>
+        <div class="card">
+          <h4>Dynamic / Private Ports</h4>
+          <p><strong>49152–65535</strong></p>
+          <p>Geçici portlar. Chrome yeni sekme açınca bu aralıktan bir port seçer ve iş bitince kapatır.</p>
+        </div>
+      </div>
 
-      <h3><strong>4.6. netstat ile Port ve Bağlantı Durumu Görüntüleme</strong></h3>
-      <p><strong>Bağlantı Durumlarının Anlamları:</strong></p>
-      <ul>
-        <li><strong>LISTEN:</strong> Dükkanı açmış, dışarıdan müşteri (bağlantı isteği) bekliyor.</li>
-        <li><strong>ESTABLISHED:</strong> El sıkışma bitmiş, kapı açık, şu an aktif veri alışverişi yapılıyor.</li>
-        <li><strong>TIME-WAIT:</strong> Kapatma isteği gönderildi, son paketler de gelsin diye kapatmadan önce kısa bir süre bekliyor.</li>
-        <li><strong>CLOSE-WAIT:</strong> Karşı taraf kapattı, bizim bilgisayardaki programın da kapatmayı onaylamasını bekliyor.</li>
-        <li><strong>SYN-SENT:</strong> Karşıya “Konuşalım mı?” (SYN) mesajı atıldı, cevap bekleniyor.</li>
-        <li><strong>SYN-RECEIVED:</strong> Karşıdan “Konuşalım mı?” isteği geldi, biz onayladık, şimdi karşıdan son ACK cevabını bekliyoruz.</li>
-      </ul>
-      <p><strong>Güvenlik İpucu:</strong> Eğer netstat ekranında yüzlerce SYN-RECEIVED görüyorsanız, bir hacker bilgisayarınıza/sunucunuza TCP SYN Atağı (DDoS saldırısı) yapıyor demektir! (Yani binlerce kez zilinize basıp “Konuşalım mı?” diyor ama siz “Buyur” deyince cevap vermeyip kapınızı meşgul bırakarak sistemi kilitliyor!)</p>
+      <h4>Hangi Servis Hangi Portta?</h4>
+      <div class="grid3">
+        <div class="card">
+          <h4>TCP Portları</h4>
+          <ul>
+            <li>21 — FTP</li><li>23 — Telnet</li><li>25 — SMTP</li>
+            <li>80 — HTTP</li><li>110 — POP3</li><li>194 — IRC</li>
+            <li>443 — HTTPS</li><li>1863 — MSN</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>UDP Portları</h4>
+          <ul>
+            <li>69 — TFTP</li><li>520 — RIP</li>
+            <li>1812 — RADIUS</li><li>2000 — Cisco SCCP</li>
+            <li>5004 — RTP</li><li>5060 — SIP (VoIP)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>TCP ve UDP Ortak</h4>
+          <ul>
+            <li>53 — DNS</li>
+            <li>161 — SNMP</li>
+            <li>1433 — MS SQL</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>4.3.1. Kullanılan Portları Öğrenme <span style="color:var(--sub)">(netstat)</span></h4>
+      <div class="highlight-box">
+        <p>Bilgisayarınızda hangi kapılar açık ve kimlerle konuşulduğunu görmek için komut satırına <code style="color: red;">netstat</code> yazılır. Listede açıklayamadığınız garip bir bağlantı görünürse; bilgisayarınızda güvenlik açığı veya virüs olabilir.</p>
+      </div>
+
+      <h3>4.5. UDP <span style="color:var(--sub)">(Düşük Ek Yük — Düşük Güvenilirlik)</span></h3>
+      <p>UDP'de sıra no, onay (ACK), yeniden gönderim veya akış kontrolü yoktur. Bu “kötü” olduğu anlamına gelmez; yalnızca bu kontrolleri yapmadığı için çok hızlı ve gecikmesizdir.</p>
+
+      <h4>Kullananlar</h4>
+      <div class="grid3">
+        <div class="card"><h4>İnternet Servisleri</h4><p>DNS, SNMP, DHCP, RIP ve TFTP</p></div>
+        <div class="card"><h4>Online Oyunlar</h4><p>Hızlı ve gecikmesiz veri gönderimi</p></div>
+        <div class="card"><h4>Ses/Video</h4><p>VoIP, ses ve canlı video arama</p></div>
+      </div>
+
+    
+
+      <div class="highlight-box">
+        <p><strong>UDP Dinamik Port:</strong> TCP'de olduğu gibi UDP'de de istemci (client) kendi tarafında dinamik port aralığından <strong>49152–65535</strong> bir port açar.</p>
+      </div>
+
+      <h3>4.6. netstat ile Port ve Bağlantı Durumu Görüntüleme</h3>
+      <h4>Bağlantı Durumlarının Anlamları</h4>
+      <div class="grid2">
+        <div class="card"><h4>LISTEN</h4><p>Dükkanı açmış; dışarıdan müşteri (bağlantı isteği) bekliyor.</p></div>
+        <div class="card"><h4>ESTABLISHED</h4><p>El sıkışma bitmiş, kapı açık; aktif veri alışverişi yapılıyor.</p></div>
+        <div class="card"><h4>TIME-WAIT</h4><p>Kapatma isteği gönderildi; son paketler gelsin diye kapatmadan önce kısa süre bekleniyor.</p></div>
+        <div class="card"><h4>CLOSE-WAIT</h4><p>Karşı taraf kapattı; bilgisayardaki programın da kapatmayı onaylaması bekleniyor.</p></div>
+        <div class="card"><h4>SYN-SENT</h4><p>Karşıya “Konuşalım mı?” (SYN) mesajı atıldı, cevap bekleniyor.</p></div>
+        <div class="card"><h4>SYN-RECEIVED</h4><p>Karşıdan “Konuşalım mı?” isteği geldi ve onayladık. Şimdi karşıdan son ACK cevabı bekleniyor.</p></div>
+      </div>
+
+      <div class="highlight-box" style="border-left-color:var(--danger-border)">
+        <p><strong>Güvenlik İpucu:</strong> netstat ekranında yüzlerce <strong>SYN-RECEIVED</strong> görülüyorsa, bir hacker bilgisayarınıza/sunucunuza <strong>TCP SYN Atağı (DDoS saldırısı)</strong> yapıyor olabilir. Binlerce kez “Konuşalım mı?” (SYN) isteği gönderilir ancak son ACK cevabı verilmez; bu da sistemi meşgul edip kilitleyebilir.</p>
+      </div>
     </section>
 
     <section class="unit" id="unit5">
